@@ -821,7 +821,16 @@ export function StagePage() {
     }
 
     // FINISHED: Full-Stage Grand Pixel-Arcade Award Ceremony!
-    return <AwardCeremonyStage state={state} playAudio={soundOn} />;
+    if (state.round === 'FINISHED') {
+      return <AwardCeremonyStage state={state} playAudio={soundOn} />;
+    }
+
+    return (
+      <div className="arcade-panel mx-auto my-auto max-w-md p-6 text-center">
+        <div className="font-pixel text-xs uppercase text-[#ffd166]">ĐANG TẢI NỘI DUNG VÒNG...</div>
+        <p className="mt-2 text-xs text-slate-300">Chờ MC chọn câu hỏi hoặc mở lượt thi đấu.</p>
+      </div>
+    );
   };
 
   return (

@@ -2648,7 +2648,12 @@ export function PlayerPage() {
       );
     }
 
-    return null;
+    return (
+      <div className="arcade-panel mx-auto my-8 max-w-md p-6 text-center">
+        <div className="font-pixel text-xs uppercase text-[#ffd166]">ĐANG TẢI NỘI DUNG VÒNG...</div>
+        <p className="mt-2 text-xs text-slate-300">Chờ MC mở câu hỏi hoặc lượt thi đấu.</p>
+      </div>
+    );
   };
 
   return (

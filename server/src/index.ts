@@ -437,7 +437,7 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
     socket.on('host:soulburnJudge', (p: { correct?: boolean }, ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostSoulburnJudge(Boolean(p?.correct))); });
     socket.on('host:soulburnSkip', (ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostSoulburnSkip()); });
     socket.on('host:soulburnNext', (ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostSoulburnNextSlot()); });
-    socket.on('soulburn:steal', (_p, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerSoulburnStealBuzz(id)); });
+    socket.on('soulburn:steal', (_p, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSoulburnStealBuzz(id)); });
     socket.on('host:soulburnOpenSteal', (ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostSoulburnOpenSteal()); });
     socket.on('host:soulburnSelectStealer', (p: { pairId?: string }, ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostSoulburnSelectStealer(p?.pairId ?? '')); });
     socket.on('host:soulburnCloseSteal', (ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostSoulburnCloseSteal()); });

@@ -5,7 +5,7 @@ cd /d "%~dp0"
 
 echo ============================================================
 echo   OUTLAWYER'S WINTER DUO (27.12) - KHOI DONG LIVE WEB
-echo   Ma phong: OTLYCHRISTMAS   ^|   Host PIN: 2712
+echo   Ma phong: OTLYCHRISTMAS   ^|   Host PIN: 0406
 echo ============================================================
 echo.
 
