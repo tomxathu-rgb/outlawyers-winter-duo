@@ -204,6 +204,8 @@ export interface RosterConfig {
   eventDate?: string;
   pairs: RosterPairEntry[];
   solos?: RosterMemberEntry[];
+  /** Optional predetermined draw order for hostSummonPair (names or discord usernames) */
+  summonOrder?: [string, string][];
 }
 
 export interface Pair {

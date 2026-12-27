@@ -123,6 +123,23 @@
       "avatar": "npc1212",
       "discordId": "",
       "discordUsername": "0_huynhkhiem_0"
+    },
+    {
+      "name": "Mizu",
+      "avatar": "npc1214",
+      "discordId": "",
+      "discordUsername": "mizusheep"
+    },
+    {
+      "name": "Evanescia",
+      "avatar": "npc1223",
+      "discordId": "",
+      "discordUsername": "justtown"
     }
+  ],
+  "summonOrder": [
+    ["supervn", "TamalBesta"],
+    ["NamGungBiAh", "GnuWH"],
+    ["Mizu", "YuiYuiR"]
   ]
 }

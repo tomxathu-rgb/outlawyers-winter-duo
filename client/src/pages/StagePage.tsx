@@ -180,7 +180,7 @@ export function StagePage() {
   useEffect(() => {
     const socket = getSocket();
     const onState = (s: ClientGameState) => setState(s);
-    const onSummon = (payload: SummonRevealPayload) => { setActiveSummon(payload); soundFX.summon(); };
+    const onSummon = (payload: SummonRevealPayload) => { setActiveSummon(payload); };
     const onSoulburnAudio = (payload: { playing?: boolean }) => {
       soundFX.setExternalDuck(Boolean(payload?.playing));
     };
@@ -949,7 +949,14 @@ export function StagePage() {
           </motion.div>
         )}
       </AnimatePresence>
-      <SummonModal summon={activeSummon} onDismiss={() => setActiveSummon(null)} />
+      <SummonModal
+        summon={activeSummon}
+        playAudio={soundOn}
+        candidates={state.players
+          .filter((p) => !p.isBot)
+          .map((p) => ({ id: p.id, name: p.name, avatar: p.avatar }))}
+        onDismiss={() => setActiveSummon(null)}
+      />
       <RoundCutscene
         open={showCutscene}
         round={state.round}
