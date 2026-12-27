@@ -515,7 +515,7 @@ export function PlayerPage() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-bold uppercase text-slate-300">
-              <span>CHỌN BIỂU TƯỢNG NPC ({HERO_AVATARS.length} NHÂN VẬT)</span>
+              <span>CHỌN AVATAR ({HERO_AVATARS.length} NHÂN VẬT)</span>
               <span className="font-pixel text-[10px]" style={{ color: pal.color }}>
                 {HERO_AVATARS.find((h) => h.id === pickedAvatar)?.name}
               </span>
@@ -644,18 +644,27 @@ export function PlayerPage() {
           {/* Right Command Column: Compact Pair Card + Always-Open Lobby All-Chat */}
           <div className="flex flex-col gap-2.5 lg:col-span-4 xl:col-span-3 lg:h-[clamp(380px,70vh,700px)]">
             {pair ? (
-              <div style={{ borderColor: pair.color }} className="arcade-panel shrink-0 space-y-2 p-3">
+              <div style={{ borderColor: pair.color }} className="arcade-panel shrink-0 space-y-2.5 p-3">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <HeroAvatar id={pair.avatar} size={42} borderColor={pair.color} />
-                    <div className="min-w-0">
-                      <div className="truncate font-pixel text-[9px] uppercase" style={{ color: pair.color }}>
-                        CẶP CỦA BẠN • SLOT {self.slot}
-                      </div>
-                      <div className="truncate font-display text-base font-extrabold text-white">{pair.name}</div>
-                      <div className="truncate text-[11px] text-slate-300">
-                        Đồng đội: <strong className="text-white">{partner ? partner.name : 'Đang chờ...'}</strong>
-                      </div>
+                  <span
+                    className={`border px-1.5 py-0.5 font-pixel text-[8px] uppercase ${
+                      partner
+                        ? 'border-[#10e58f] bg-[#10e58f]/15 text-[#10e58f]'
+                        : 'border-[#ffd166] bg-[#ffd166]/15 text-[#ffd166]'
+                    }`}
+                  >
+                    {partner ? '✓ ĐÃ ĐỦ 2 NGƯỜI' : '⏳ ĐANG CHỜ 1 NGƯỜI'}
+                  </span>
+                  <span className="font-pixel text-[8px] uppercase" style={{ color: pair.color }}>
+                    SLOT {self.slot}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <HeroAvatar id={pair.avatar} size={44} borderColor={pair.color} />
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate font-display text-base font-extrabold text-white">{pair.name}</div>
+                    <div className="truncate text-[11px] text-slate-300">
+                      Đồng đội: <strong className="text-white">{partner ? partner.name : 'Chưa có — chờ bạn vào'}</strong>
                     </div>
                   </div>
                 </div>
@@ -665,14 +674,14 @@ export function PlayerPage() {
                     onClick={() => setChangingAvatar((v) => !v)}
                     className="kahoot-btn kahoot-yellow py-1.5 text-[10px] uppercase"
                   >
-                    {changingAvatar ? 'ĐÓNG NPC' : 'ĐỔI NPC CẶP'}
+                    {changingAvatar ? 'ĐÓNG' : 'ĐỔI AVATAR ĐỘI'}
                   </button>
                   <button
                     type="button"
                     onClick={() => emitWithAck('pair:leave')}
-                    className="border-2 border-[#223863] bg-[#040710] py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-[#ff2e74] hover:text-white"
+                    className="border-2 border-[#ff2e74]/60 bg-[#2a0818] py-1.5 text-[10px] font-bold uppercase text-[#ff8fb4] hover:border-[#ff2e74] hover:bg-[#ff2e74] hover:text-white"
                   >
-                    RỜI CẶP
+                    RỜI ĐỘI
                   </button>
                 </div>
                 {changingAvatar && (
@@ -689,9 +698,9 @@ export function PlayerPage() {
                           title={isTaken ? `${h.name} (Đã có người/cặp khác chọn)` : h.name}
                           onClick={async () => {
                             const res = await emitWithAck('player:setAvatar', { avatar: h.id });
-                            if (!res.ok) return notify(res.error || 'Không thể đổi NPC.', true);
+                            if (!res.ok) return notify(res.error || 'Không thể đổi avatar.', true);
                             setChangingAvatar(false);
-                            notify(`Đã đổi NPC ${h.name} & màu thích ứng cho cả cặp!`);
+                            notify(`Đã đổi avatar ${h.name} & màu thích ứng cho cả đội!`);
                           }}
                           style={{
                             borderColor: active ? '#ffffff' : isTaken ? '#223863' : hp.color,
@@ -722,26 +731,49 @@ export function PlayerPage() {
               </div>
             ) : (
               <div className="arcade-panel-cyan shrink-0 space-y-2.5 p-3">
-                <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+                {/* Clear solo status header */}
+                <div className="flex items-center justify-between gap-2 border-b border-[#223863] pb-2">
+                  <div className="min-w-0">
+                    <div
+                      className={`font-pixel text-[9px] uppercase ${
+                        self.inSoloPool ? 'text-[#10e58f]' : 'text-[#ffd166]'
+                      }`}
+                    >
+                      {self.inSoloPool ? '🎲 ĐANG CHỜ GHÉP ĐÔI (SOLO)' : '● BẠN CHƯA CÓ ĐỘI'}
+                    </div>
+                    <div className="mt-0.5 text-[11px] font-bold text-slate-300">
+                      {self.inSoloPool
+                        ? 'Đã đăng ký bể quay Summon — có thể tự chọn đội bất cứ lúc nào.'
+                        : 'Hãy chọn 1 trong các cách bên dưới để vào đội:'}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Compact NPC Avatar row (clearly separated from team selection) */}
+                <div className="flex items-center justify-between gap-2 border border-[#223863] bg-[#040710] px-2.5 py-1.5">
                   <div className="flex min-w-0 items-center gap-2">
-                    <HeroAvatar id={self.avatar} size={34} borderColor={myPairColor} />
+                    <HeroAvatar id={self.avatar} size={28} borderColor={myPairColor} />
                     <div className="min-w-0">
-                      <div className="truncate font-pixel text-[8px] uppercase text-[#00e5ff]">SOLO • NPC CỦA BẠN</div>
-                      <div className="truncate text-xs font-bold text-white">
+                      <div className="font-pixel text-[7px] uppercase text-slate-400">AVATAR CỦA BẠN</div>
+                      <div className="truncate text-[11px] font-bold text-white">
                         {HERO_AVATARS.find((h) => h.id === self.avatar)?.name ?? self.avatar}
                       </div>
                     </div>
                   </div>
                   <button
                     type="button"
-                    onClick={() => setChangingAvatar((v) => !v)}
-                    className="shrink-0 border border-[#00e5ff] bg-[#040710] px-2 py-1 font-pixel text-[9px] uppercase text-[#00e5ff] hover:bg-[#00e5ff] hover:text-[#040710]"
+                    onClick={() => {
+                      setCreatingPair(false);
+                      setChangingAvatar((v) => !v);
+                    }}
+                    className="shrink-0 border border-[#00e5ff] bg-[#06182c] px-2 py-1 font-pixel text-[9px] uppercase text-[#00e5ff] hover:bg-[#00e5ff] hover:text-[#040710]"
                   >
-                    {changingAvatar ? 'ĐÓNG' : 'ĐỔI NPC'}
+                    {changingAvatar ? 'ĐÓNG' : 'ĐỔI AVATAR'}
                   </button>
                 </div>
+
                 {changingAvatar && (
-                  <div className="grid max-h-44 grid-cols-3 gap-1.5 overflow-y-auto border border-white/15 bg-[#040710] p-1.5">
+                  <div className="grid max-h-44 grid-cols-3 gap-1.5 overflow-y-auto border border-[#00e5ff]/50 bg-[#040710] p-1.5">
                     {HERO_AVATARS.map((h) => {
                       const hp = getHeroPalette(h.id);
                       const active = self.avatar === h.id;
@@ -754,9 +786,9 @@ export function PlayerPage() {
                           title={isTaken ? `${h.name} (Đã có người/cặp khác chọn)` : h.name}
                           onClick={async () => {
                             const res = await emitWithAck('player:setAvatar', { avatar: h.id });
-                            if (!res.ok) return notify(res.error || 'Không thể đổi NPC.', true);
+                            if (!res.ok) return notify(res.error || 'Không thể đổi avatar.', true);
                             setChangingAvatar(false);
-                            notify(`Đã đổi NPC ${h.name}!`);
+                            notify(`Đã đổi avatar ${h.name}!`);
                           }}
                           style={{
                             borderColor: active ? '#ffffff' : isTaken ? '#223863' : hp.color,
@@ -784,33 +816,69 @@ export function PlayerPage() {
                     })}
                   </div>
                 )}
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => { setNewPairAvatar(self.avatar); setCreatingPair((v) => !v); }}
-                    className="kahoot-btn kahoot-yellow py-2 text-[11px] uppercase"
-                  >
-                    + TẠO CẶP MỚI
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => emitWithAck('pair:soloPool', { join: !self.inSoloPool })}
-                    className={`kahoot-btn py-2 text-[11px] uppercase ${self.inSoloPool ? 'kahoot-cyan' : 'kahoot-blue'}`}
-                  >
-                    {self.inSoloPool ? '✓ BỂ SUMMON' : '🎲 RANDOM'}
-                  </button>
-                </div>
+
+                <div className="krillion-divider">CHỌN CÁCH LẬP ĐỘI</div>
+
+                {/* Option 1: Join an existing open pair */}
+                {openPairs.length > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="font-pixel text-[9px] uppercase text-[#10e58f]">
+                      ĐỘI ĐANG THIẾU 1 NGƯỜI ({openPairs.length})
+                    </div>
+                    <div className="max-h-32 space-y-1.5 overflow-y-auto pr-0.5">
+                      {openPairs.map((op) => (
+                        <button
+                          key={op.id}
+                          type="button"
+                          onClick={() => emitWithAck('pair:join', { pairId: op.id })}
+                          style={{ borderColor: op.color }}
+                          className="arcade-card-hover flex w-full items-center justify-between gap-2 border-2 bg-[#040710] px-2.5 py-2 text-left text-xs hover:bg-white/5"
+                        >
+                          <span className="flex min-w-0 items-center gap-2 font-bold text-white">
+                            <HeroAvatar id={op.avatar} size={28} borderColor={op.color} />
+                            <span className="truncate">{op.name}</span>
+                          </span>
+                          <span className="shrink-0 border border-[#10e58f] bg-[#10e58f]/15 px-1.5 py-0.5 font-pixel text-[8px] text-[#10e58f]">
+                            VÀO ĐỘI →
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Option 2: Create a new pair */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setChangingAvatar(false);
+                    setNewPairAvatar(self.avatar);
+                    setCreatingPair((v) => !v);
+                  }}
+                  className="kahoot-btn kahoot-yellow w-full py-2.5 text-[11px] uppercase"
+                >
+                  {creatingPair ? '✕ ĐÓNG FORM TẠO ĐỘI' : '+ TẠO ĐỘI MỚI (TỰ ĐẶT TÊN)'}
+                </button>
+
                 {creatingPair && (
                   <form
                     onSubmit={async (e) => {
                       e.preventDefault();
                       const res = await emitWithAck('pair:create', { name: newPairName.trim(), avatar: newPairAvatar });
                       if (!res.ok) return notify(res.error || 'Lỗi.', true);
-                      setCreatingPair(false); setNewPairName('');
+                      setCreatingPair(false);
+                      setNewPairName('');
                     }}
                     className="space-y-2 border-2 border-[#ffd166] bg-[#040710] p-2.5"
                   >
-                    <input value={newPairName} onChange={(e) => setNewPairName(e.target.value)} placeholder="Tên đội của 2 bạn..." className="w-full border border-[#223863] bg-[#0a1224] px-2.5 py-1.5 text-xs font-bold text-white outline-none focus:border-[#ffd166]" />
+                    <div className="font-pixel text-[9px] uppercase text-[#ffd166]">1. TÊN ĐỘI CỦA 2 BẠN</div>
+                    <input
+                      value={newPairName}
+                      onChange={(e) => setNewPairName(e.target.value)}
+                      placeholder="Nhập tên đội..."
+                      className="w-full border border-[#223863] bg-[#0a1224] px-2.5 py-2 text-xs font-bold text-white outline-none focus:border-[#ffd166]"
+                    />
+                    <div className="font-pixel text-[9px] uppercase text-slate-300">2. CHỌN AVATAR ĐỘI</div>
                     <div className="grid max-h-36 grid-cols-3 gap-1 overflow-y-auto border border-white/10 p-1">
                       {HERO_AVATARS.map((h) => {
                         const hp = getHeroPalette(h.id);
@@ -848,29 +916,40 @@ export function PlayerPage() {
                         );
                       })}
                     </div>
-                    <button type="submit" className="kahoot-btn kahoot-green w-full py-1.5 text-xs uppercase">TẠO ĐỘI</button>
+                    <div className="grid grid-cols-3 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setCreatingPair(false)}
+                        className="border-2 border-[#223863] bg-[#0a1224] py-1.5 text-[10px] font-bold uppercase text-slate-300 hover:border-white"
+                      >
+                        HỦY
+                      </button>
+                      <button type="submit" className="kahoot-btn kahoot-green col-span-2 py-1.5 text-xs uppercase">
+                        XÁC NHẬN TẠO ĐỘI
+                      </button>
+                    </div>
                   </form>
                 )}
-                {openPairs.length > 0 && (
-                  <div className="max-h-32 space-y-1.5 overflow-y-auto border-t border-white/10 pt-2">
-                    <div className="font-pixel text-[9px] uppercase text-[#ffd166]">CẶP ĐANG THIẾU 1 NGƯỜI:</div>
-                    {openPairs.map((op) => (
-                      <button
-                        key={op.id}
-                        type="button"
-                        onClick={() => emitWithAck('pair:join', { pairId: op.id })}
-                        style={{ borderColor: op.color }}
-                        className="arcade-card-hover flex w-full items-center justify-between border-2 bg-[#040710] px-2.5 py-1.5 text-left text-xs hover:bg-white/5"
-                      >
-                        <span className="flex min-w-0 items-center gap-2 font-bold text-white">
-                          <HeroAvatar id={op.avatar} size={28} borderColor={op.color} />
-                          <span className="truncate">{op.name}</span>
-                        </span>
-                        <span className="shrink-0 font-pixel text-[9px] text-[#10e58f]">VÀO →</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
+
+                {/* Option 3: Join / leave solo random pool (Summon) */}
+                <div className="space-y-1 border-t border-white/10 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => emitWithAck('pair:soloPool', { join: !self.inSoloPool })}
+                    className={`kahoot-btn w-full py-2.5 text-[11px] uppercase ${
+                      self.inSoloPool ? 'kahoot-cyan' : 'kahoot-blue'
+                    }`}
+                  >
+                    {self.inSoloPool
+                      ? '✓ ĐÃ ĐĂNG KÝ GHÉP ĐÔI (BẤM ĐỂ HỦY)'
+                      : '🎲 CHƠI ĐƠN — CHỜ GHÉP NGẪU NHIÊN'}
+                  </button>
+                  <p className="text-center text-[10px] font-semibold leading-snug text-slate-400">
+                    {self.inSoloPool
+                      ? 'Bạn đang nằm trong danh sách BTC quay Summon ghép cặp.'
+                      : 'Chưa có đồng đội? Bấm để vào danh sách BTC ghép đôi ngẫu nhiên.'}
+                  </p>
+                </div>
               </div>
             )}
 
