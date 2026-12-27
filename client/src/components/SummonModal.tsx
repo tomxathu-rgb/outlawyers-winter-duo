@@ -267,7 +267,7 @@ export function SummonModal({
             }
             exit={{ scale: 0.88, opacity: 0 }}
             transition={{ duration: phase === 'flash' ? 0.34 : 0.24 }}
-            className={`relative z-50 w-full max-w-2xl p-6 text-center sm:p-8 ${
+            className={`relative z-50 max-h-[92dvh] w-full max-w-2xl overflow-y-auto p-6 text-center sm:p-8 ${
               isRevealed || phase === 'flash' ? 'arcade-panel-gold' : 'arcade-panel-cyan'
             }`}
           >

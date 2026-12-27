@@ -10,6 +10,7 @@ import {
   type HeroAvatarId,
   type SoulburnTier,
   type SplitStealChoice,
+  type SummonRevealPayload,
 } from '../../../shared/types';
 import { emitWithAck, getSocket } from '../lib/socket';
 import { soundFX } from '../lib/sound';
@@ -29,6 +30,7 @@ import { VideoRushStage } from '../components/VideoRushStage';
 import { SplitStealStage } from '../components/SplitStealStage';
 import { RoundCutscene } from '../components/RoundCutscene';
 import { RoundRulesModal } from '../components/RoundRulesModal';
+import { SummonModal } from '../components/SummonModal';
 import { AwardCeremonyStage } from '../components/AwardCeremonyStage';
 import { PxEmoji } from '../components/PxEmoji';
 
@@ -88,6 +90,7 @@ export function PlayerPage() {
   const [visibleToast, setVisibleToast] = useState<ClientGameState['recentToast']>(null);
   const [showCutscene, setShowCutscene] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [activeSummon, setActiveSummon] = useState<SummonRevealPayload | null>(null);
   const [stunTick, setStunTick] = useState(0);
   const serverOffsetRef = useRef(0);
   const feedbackTimerRef = useRef<number | null>(null);
@@ -244,11 +247,13 @@ export function PlayerPage() {
   useEffect(() => {
     const socket = getSocket();
     const onState = (s: ClientGameState) => setState(s);
+    const onSummon = (payload: SummonRevealPayload) => { setActiveSummon(payload); };
     const onSkipCutscene = () => {
       setShowCutscene(false);
       setRulesOpen(false);
     };
     socket.on('state:update', onState);
+    socket.on('summon:reveal', onSummon);
     socket.on('cutscene:skip', onSkipCutscene);
 
     const autoJoin = searchParams.get('autoJoin') === '1';
@@ -298,10 +303,15 @@ export function PlayerPage() {
 
     return () => {
       socket.off('state:update', onState);
+      socket.off('summon:reveal', onSummon);
       socket.off('cutscene:skip', onSkipCutscene);
       socket.off('connect', syncSession);
     };
   }, []);
+
+  useEffect(() => {
+    if (state && state.lastSummon === null) setActiveSummon(null);
+  }, [state?.lastSummon]);
 
   // Load pre-registered roster & Discord OAuth status on join screen
   useEffect(() => {
@@ -2506,6 +2516,14 @@ export function PlayerPage() {
           </div>
         </div>
       )}
+      <SummonModal
+        summon={activeSummon}
+        playAudio={sfxOn && !muteGlobalToasts}
+        candidates={state.players
+          .filter((p) => !p.isBot)
+          .map((p) => ({ id: p.id, name: p.name, avatar: p.avatar }))}
+        onDismiss={() => setActiveSummon(null)}
+      />
       <RoundCutscene
         open={showCutscene}
         round={state.round}
