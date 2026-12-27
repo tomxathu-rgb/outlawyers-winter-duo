@@ -1940,6 +1940,41 @@ export class GameEngine {
     this.emitChange(); return { ok: true };
   }
 
+  public playerObstacleBuzzDraft(playerId: string, guessText: string): void {
+    if (this.paused) return;
+    const p = this.content.obstacles[this.obstacle.puzzleIndex];
+    const buzz = this.obstacle.activeBuzz;
+    if (this.round !== 'OBSTACLE' || !p || this.obstacle.keywordRevealed || !buzz) return;
+    const player = this.players[playerId];
+    if (!player?.pairId || player.pairId !== buzz.pairId) return;
+    const cleaned = String(guessText ?? '').slice(0, 80);
+    const nextText = cleaned.trim().length > 0 ? cleaned : undefined;
+    if (buzz.answerText !== nextText) {
+      buzz.answerText = nextText;
+      buzz.autoMatched = nextText ? isAnswerMatch(nextText.trim(), p.acceptedKeywords, p.mainKeyword) : false;
+      this.emitChange(false);
+    }
+  }
+
+  public playerSubmitObstacleKeywordAnswer(playerId: string, guessText: string): AckResult {
+    if (this.paused) return { ok: false, error: 'Trò chơi đang tạm dừng.' };
+    const p = this.content.obstacles[this.obstacle.puzzleIndex];
+    const buzz = this.obstacle.activeBuzz;
+    if (this.round !== 'OBSTACLE' || !p || this.obstacle.keywordRevealed || !buzz) {
+      return { ok: false, error: 'Hiện không ở lượt trả lời CNV.' };
+    }
+    const player = this.players[playerId];
+    if (!player?.pairId || player.pairId !== buzz.pairId) {
+      return { ok: false, error: 'Không phải lượt đội bạn.' };
+    }
+    const cleanGuess = String(guessText ?? '').trim().slice(0, 80);
+    if (!cleanGuess) return { ok: false, error: 'Vui lòng nhập từ khóa trước khi gửi!' };
+    buzz.answerText = cleanGuess;
+    buzz.autoMatched = isAnswerMatch(cleanGuess, p.acceptedKeywords, p.mainKeyword);
+    this.emitChange();
+    return { ok: true };
+  }
+
   public hostObstacleJudgeKeywordBuzz(correct: boolean): AckResult {
     const p = this.content.obstacles[this.obstacle.puzzleIndex];
     const buzz = this.obstacle.activeBuzz;

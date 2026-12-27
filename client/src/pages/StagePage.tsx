@@ -869,7 +869,15 @@ export function StagePage() {
             <div className="border-2 border-[#ffd166] bg-[#040710] px-2 py-0.5 font-pixel text-[10px] text-[#ffd166]">
               #{state.roomCode}
             </div>
-            <button onClick={() => setSnowOn((v) => !v)} title="Bật/Tắt Tuyết" className={`arcade-btn-hover border p-1.5 ${snowOn ? 'border-[#00e5ff] text-[#00e5ff]' : 'border-[#223863] text-slate-500'}`}>
+            <button
+              onClick={() => setSnowOn((v) => !v)}
+              title="Bật/Tắt Tuyết"
+              className={`arcade-btn-hover border-2 p-1.5 ${
+                snowOn
+                  ? 'border-[#00e5ff] bg-[#06182c] text-[#00e5ff]'
+                  : 'border-[#223863] bg-[#040710] text-slate-400 hover:border-[#00e5ff]/60'
+              }`}
+            >
               <Snowflake className="h-3.5 w-3.5" />
             </button>
             <button
@@ -879,8 +887,10 @@ export function StagePage() {
                 setBgmOn(n);
               }}
               title={bgmOn ? 'Tắt nhạc nền tự động theo vòng' : 'Bật nhạc nền tự động theo vòng'}
-              className={`arcade-btn-hover flex items-center gap-1 border px-2 py-1 text-[10px] font-bold uppercase ${
-                bgmOn ? 'border-[#10e58f] bg-[#10e58f]/15 text-[#10e58f]' : 'border-[#223863] text-slate-300'
+              className={`arcade-btn-hover flex items-center gap-1 border-2 px-2 py-1 text-[10px] font-bold uppercase ${
+                bgmOn
+                  ? 'border-[#10e58f] bg-[#06241a] text-[#10e58f]'
+                  : 'border-[#223863] bg-[#040710] text-slate-300 hover:border-[#10e58f]/60'
               }`}
             >
               <Music className="h-3.5 w-3.5" /> <span className="hidden sm:inline">{bgmOn ? 'BGM ON' : 'BGM'}</span>
@@ -890,19 +900,23 @@ export function StagePage() {
                 type="button"
                 onClick={() => setShowMixer((v) => !v)}
                 title="Chỉnh âm lượng SFX / BGM cho livestream"
-                className={`arcade-btn-hover flex items-center gap-1 border px-2 py-1 text-[10px] font-bold uppercase ${
-                  showMixer ? 'border-[#00e5ff] bg-[#00e5ff]/20 text-[#00e5ff]' : 'border-[#223863] text-slate-300'
+                className={`arcade-btn-hover flex items-center gap-1 border-2 px-2 py-1 text-[10px] font-bold uppercase ${
+                  showMixer
+                    ? 'border-[#00e5ff] bg-[#00e5ff] text-[#040710]'
+                    : 'border-[#223863] bg-[#040710] text-slate-300 hover:border-[#00e5ff]/60'
                 }`}
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
               </button>
               {showMixer && (
-                <div className="arcade-panel-cyan absolute right-0 top-full z-50 mt-1.5 w-56 space-y-2.5 p-3">
-                  <div className="krillion-divider">MIXER STREAM</div>
-                  <label className="block space-y-1 text-[10px] font-bold uppercase text-[#ffd166]">
-                    <div className="flex justify-between">
-                      <span>SFX</span>
-                      <span className="font-pixel text-[9px]">{sfxVol}%</span>
+                <div className="arcade-panel-cyan !bg-[#071224] absolute right-0 top-full z-50 mt-2 w-60 space-y-2.5 p-3">
+                  <div className="krillion-divider text-[#00e5ff]">MIXER STREAM</div>
+                  <label className="block space-y-2 border border-[#223863] bg-[#040710] p-2.5 text-[10px] font-bold uppercase text-[#ffd166]">
+                    <div className="flex items-center justify-between">
+                      <span className="font-pixel text-[10px]">SFX</span>
+                      <span className="border border-[#ffd166]/40 bg-[#241b06] px-1.5 py-0.5 font-pixel text-[9px] text-[#ffd166]">
+                        {sfxVol}%
+                      </span>
                     </div>
                     <input
                       type="range"
@@ -914,13 +928,16 @@ export function StagePage() {
                         setSfxVol(v);
                         soundFX.setSfxVolume(v / 100);
                       }}
-                      className="w-full accent-[#ffd166]"
+                      style={{ '--slider-color': '#ffd166', '--slider-pct': `${sfxVol}%` } as React.CSSProperties}
+                      className="arcade-slider"
                     />
                   </label>
-                  <label className="block space-y-1 text-[10px] font-bold uppercase text-[#10e58f]">
-                    <div className="flex justify-between">
-                      <span>BGM</span>
-                      <span className="font-pixel text-[9px]">{bgmVol}%</span>
+                  <label className="block space-y-2 border border-[#223863] bg-[#040710] p-2.5 text-[10px] font-bold uppercase text-[#10e58f]">
+                    <div className="flex items-center justify-between">
+                      <span className="font-pixel text-[10px]">BGM</span>
+                      <span className="border border-[#10e58f]/40 bg-[#06241a] px-1.5 py-0.5 font-pixel text-[9px] text-[#10e58f]">
+                        {bgmVol}%
+                      </span>
                     </div>
                     <input
                       type="range"
@@ -932,7 +949,8 @@ export function StagePage() {
                         setBgmVol(v);
                         soundFX.setBgmVolume(v / 100);
                       }}
-                      className="w-full accent-[#10e58f]"
+                      style={{ '--slider-color': '#10e58f', '--slider-pct': `${bgmVol}%` } as React.CSSProperties}
+                      className="arcade-slider"
                     />
                   </label>
                 </div>
@@ -945,12 +963,12 @@ export function StagePage() {
                 setSoundOn(n);
                 if (n) setAudioUnlocked(true);
               }}
-              className={`arcade-btn-hover flex items-center gap-1 border px-2 py-1 text-[10px] font-bold ${
+              className={`arcade-btn-hover flex items-center gap-1 border-2 px-2 py-1 text-[10px] font-bold ${
                 soundOn
                   ? audioUnlocked
-                    ? 'border-[#ffd166] bg-[#ffd166]/15 text-[#ffd166]'
-                    : 'animate-pulse border-[#00e5ff] bg-[#00e5ff]/20 text-[#00e5ff]'
-                  : 'border-[#223863] text-slate-400'
+                    ? 'border-[#ffd166] bg-[#241b06] text-[#ffd166]'
+                    : 'animate-pulse border-[#00e5ff] bg-[#06182c] text-[#00e5ff]'
+                  : 'border-[#223863] bg-[#040710] text-slate-400 hover:border-[#ffd166]/60'
               }`}
             >
               {soundOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
@@ -959,18 +977,9 @@ export function StagePage() {
           </div>
         </header>
         <main className="relative z-10 flex min-h-0 flex-1 flex-col">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={state.round}
-              initial={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
-              animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
-              exit={{ opacity: 0, clipPath: 'inset(100% 0% 0% 0%)' }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="flex min-h-0 flex-1 flex-col"
-            >
-              {renderMain()}
-            </motion.div>
-          </AnimatePresence>
+          <div key={state.round} className="flex min-h-0 flex-1 flex-col">
+            {renderMain()}
+          </div>
         </main>
       </div>
       <UrgentCountdownOverlay remainingSec={countdown} active={Boolean(activeEndsAt && countdown > 0 && countdown <= 5)} />

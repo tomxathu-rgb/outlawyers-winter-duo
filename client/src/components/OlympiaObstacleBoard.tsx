@@ -147,11 +147,15 @@ export function OlympiaObstacleBoard({ state, selfPairId = null }: OlympiaObstac
               </div>
             </div>
           </div>
-          {obs.activeBuzz.answerText && (
-            <div className="border-2 border-[#ffd166] bg-[#040710] px-3.5 py-1.5 font-display text-lg font-extrabold uppercase text-[#ffd166]">
-              "{obs.activeBuzz.answerText}"
-            </div>
-          )}
+          <div className="min-w-[200px] border-2 border-[#ffd166] bg-[#040710] px-4 py-2 text-center font-display text-lg font-extrabold uppercase sm:text-2xl">
+            {obs.activeBuzz.answerText?.trim() ? (
+              <span className="text-[#ffd166]">"{obs.activeBuzz.answerText}"</span>
+            ) : (
+              <span className="animate-pulse font-pixel text-[11px] text-slate-400">
+                ĐANG GÕ ĐÁP ÁN...
+              </span>
+            )}
+          </div>
         </div>
       )}
 

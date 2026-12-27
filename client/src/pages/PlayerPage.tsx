@@ -1019,7 +1019,7 @@ export function PlayerPage() {
                         key={idx}
                         disabled={rt.status !== 'OPEN'}
                         onClick={() => { soundFX.pop(); void emitWithAck('quiz:submit', { optionIndex: idx }); }}
-                        className={`kahoot-btn ${KAHOOT_BTN[idx]} relative flex min-h-[72px] flex-col justify-between p-2.5 text-left sm:min-h-[84px] sm:p-3 ${
+                        className={`kahoot-btn ${KAHOOT_BTN[idx]} relative flex min-h-[78px] w-full min-w-0 flex-col items-stretch justify-between p-2.5 text-left sm:min-h-[88px] sm:p-3 ${
                           isRevealedCorrect
                             ? 'ring-4 ring-[#10e58f] brightness-110'
                             : isRevealedWrong
@@ -1031,15 +1031,15 @@ export function PlayerPage() {
                             : ''
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-1.5">
-                          <span className="inline-flex h-6 w-6 items-center justify-center border-2 border-black/40 bg-black/25 font-pixel text-xs">
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center border-2 border-black/40 bg-black/25 font-pixel text-xs leading-none">
                             {OPT_SHAPES[idx]}
                           </span>
-                          <span className="font-pixel text-[9px] opacity-90">
-                            {isRevealedCorrect ? '✓ ĐÚNG!' : isPicked ? '✓ ĐÃ CHỌN' : OPT_LETTERS[idx]}
+                          <span className="shrink-0 border border-black/30 bg-black/20 px-1.5 py-0.5 font-pixel text-[9px] leading-none">
+                            {isRevealedCorrect ? '✓ ĐÚNG!' : isPicked ? '✓ CHỌN' : OPT_LETTERS[idx]}
                           </span>
                         </div>
-                        <span className="mt-1.5 font-display text-sm font-extrabold leading-tight sm:text-base">
+                        <span className="mt-2 w-full break-words font-display text-sm font-extrabold leading-tight sm:text-base">
                           {opt}
                         </span>
                       </button>
@@ -1089,6 +1089,8 @@ export function PlayerPage() {
       const row = obs.activeRowIndex !== null ? obs.rows[obs.activeRowIndex] : null;
       const myTip = self.slot === 'A' ? row?.clueA : row?.clueB;
       const isLockedBuzz = obs.lockedBuzzPairIds.includes(pair.id);
+      const isMyActiveBuzz = Boolean(obs.activeBuzz && obs.activeBuzz.pairId === pair.id);
+      const isOtherActiveBuzz = Boolean(obs.activeBuzz && obs.activeBuzz.pairId !== pair.id);
       const cleanTyped = obsRowText.replace(/\s+/g, '');
 
       const keywordRaw = obs.keywordRevealed && obs.mainKeyword ? obs.mainKeyword.toUpperCase() : null;
@@ -1367,7 +1369,28 @@ export function PlayerPage() {
                     Đoán ra từ khóa ({obs.mainKeywordLength} chữ cái) bất cứ lúc nào để bấm chuông ăn trọn điểm!
                   </p>
                 </div>
-                <div className="space-y-2">
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    if (isLockedBuzz || isOtherActiveBuzz) return;
+                    if (isMyActiveBuzz) {
+                      const res = await emitWithAck('obstacle:buzzAnswer', { guessText: keywordGuess });
+                      if (!res.ok) return notify(res.error || 'Không gửi được đáp án!', true);
+                      soundFX.pop();
+                      notify('Đã gửi đáp án CNV lên màn hình!');
+                      return;
+                    }
+                    const res = await emitWithAck('obstacle:buzzKeyword', { guessText: keywordGuess });
+                    if (!res.ok) return notify(res.error || 'Không bấm được!', true);
+                    soundFX.buzzer();
+                    notify(
+                      obs.myPairPendingBuzz && obs.myPairPendingBuzz.playerId !== self.id
+                        ? '🔔 ĐÃ NỔ CHUÔNG 2/2!'
+                        : 'Đã gửi tín hiệu bấm chuông!'
+                    );
+                  }}
+                  className="space-y-2"
+                >
                   {!isLockedBuzz && obs.myPairPendingBuzz && !obs.activeBuzz && (
                     <div className={`border-2 px-2.5 py-1.5 text-[11px] font-bold ${obs.myPairPendingBuzz.playerId === self.id ? 'border-[#ffd166] bg-[#ffd166]/15 text-[#ffd166]' : 'animate-pulse border-[#10e58f] bg-[#10e58f]/15 text-[#10e58f]'}`}>
                       {obs.myPairPendingBuzz.playerId === self.id
@@ -1375,36 +1398,44 @@ export function PlayerPage() {
                         : `🔔 ${obs.myPairPendingBuzz.playerName} muốn bấm chuông${obs.myPairPendingBuzz.guessText ? `: "${obs.myPairPendingBuzz.guessText}"` : ''}! Bấm theo để NỔ CHUÔNG!`}
                     </div>
                   )}
+                  {isMyActiveBuzz && (
+                    <div className="border-2 border-[#10e58f] bg-[#10e58f]/15 px-2.5 py-1.5 text-[11px] font-bold text-[#10e58f]">
+                      🔔 ĐỘI BẠN ĐÃ NỔ CHUÔNG! Gõ từ khóa bên dưới (hiển thị trực tiếp trên sân khấu) & nhấn Enter để gửi!
+                    </div>
+                  )}
                   <input
                     value={keywordGuess}
-                    onChange={(e) => setKeywordGuess(e.target.value)}
-                    disabled={isLockedBuzz}
-                    placeholder={`Nhập từ khóa (${obs.mainKeywordLength} chữ cái)...`}
+                    onChange={(e) => {
+                      const v = e.target.value;
+                      setKeywordGuess(v);
+                      if (isMyActiveBuzz) {
+                        getSocket().emit('obstacle:buzzDraft', { guessText: v });
+                      }
+                    }}
+                    disabled={isLockedBuzz || isOtherActiveBuzz}
+                    placeholder={
+                      isMyActiveBuzz
+                        ? 'Gõ từ khóa CNV & nhấn Enter gửi...'
+                        : `Nhập từ khóa (${obs.mainKeywordLength} chữ cái)...`
+                    }
                     className="min-h-[44px] w-full border-2 border-[#ff2e74] bg-[#040710] px-3 py-2 text-base font-extrabold uppercase text-white disabled:opacity-50 sm:text-sm"
                   />
                   <button
-                    disabled={isLockedBuzz || Boolean(obs.activeBuzz)}
-                    onClick={async () => {
-                      const res = await emitWithAck('obstacle:buzzKeyword', { guessText: keywordGuess });
-                      if (!res.ok) return notify(res.error || 'Không bấm được!', true);
-                      soundFX.buzzer();
-                      notify(
-                        obs.myPairPendingBuzz && obs.myPairPendingBuzz.playerId !== self.id
-                          ? '🔔 ĐÃ NỔ CHUÔNG 2/2!'
-                          : 'Đã gửi tín hiệu bấm chuông!'
-                      );
-                    }}
-                    className="kahoot-btn kahoot-red w-full py-3.5 text-sm uppercase"
+                    type="submit"
+                    disabled={isLockedBuzz || isOtherActiveBuzz}
+                    className={`kahoot-btn w-full py-3.5 text-sm uppercase ${isMyActiveBuzz ? 'kahoot-green' : 'kahoot-red'}`}
                   >
                     {isLockedBuzz
                       ? '🔒 ĐÃ HẾT QUYỀN BẤM CHUÔNG'
+                      : isMyActiveBuzz
+                      ? '📨 GỬI / CẬP NHẬT ĐÁP ÁN CNV'
                       : obs.activeBuzz
                       ? `${obs.activeBuzz.pairName} ĐANG TRẢ LỜI...`
                       : obs.myPairPendingBuzz && obs.myPairPendingBuzz.playerId !== self.id
                       ? '🔔 XÁC NHẬN BẤM CHUÔNG (2/2)!'
                       : '🔔 BẤM CHUÔNG GIẢI CNV!'}
                   </button>
-                </div>
+                </form>
               </div>
             ) : (
               <div className="arcade-panel-gold flex flex-col items-center justify-center p-5 text-center">
@@ -1480,15 +1511,17 @@ export function PlayerPage() {
                           if (blitzFlashTimerRef.current) window.clearTimeout(blitzFlashTimerRef.current);
                           blitzFlashTimerRef.current = window.setTimeout(() => setBlitzFlash(null), 1000);
                         }}
-                        className={`kahoot-btn ${KAHOOT_BTN[idx]} flex min-h-[72px] flex-col justify-between p-2.5 text-left sm:min-h-[82px]`}
+                        className={`kahoot-btn ${KAHOOT_BTN[idx]} flex min-h-[76px] w-full min-w-0 flex-col items-stretch justify-between p-2.5 text-left sm:min-h-[84px] sm:p-3`}
                       >
-                        <div className="flex items-center justify-between">
-                          <span className="inline-flex h-6 w-6 items-center justify-center border border-black/40 bg-black/25 font-pixel text-[10px]">
+                        <div className="flex w-full items-center justify-between gap-2">
+                          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center border-2 border-black/40 bg-black/25 font-pixel text-xs leading-none">
                             {OPT_SHAPES[idx]}
                           </span>
-                          <span className="font-pixel text-[9px] opacity-85">{OPT_LETTERS[idx]}</span>
+                          <span className="shrink-0 border border-black/30 bg-black/20 px-1.5 py-0.5 font-pixel text-[9px] leading-none">
+                            {OPT_LETTERS[idx]}
+                          </span>
                         </div>
-                        <span className="mt-1 font-display text-xs font-extrabold leading-tight sm:text-sm">{opt}</span>
+                        <span className="mt-2 w-full break-words font-display text-xs font-extrabold leading-tight sm:text-sm">{opt}</span>
                       </button>
                     ))}
                   </div>
@@ -1769,15 +1802,17 @@ export function PlayerPage() {
                                   notify('Sai rồi! Bạn bị choáng 1.5s!', true);
                                 }
                               }}
-                              className={`kahoot-btn ${KAHOOT_BTN[idx]} flex min-h-[68px] flex-col justify-between p-2.5 text-left`}
+                              className={`kahoot-btn ${KAHOOT_BTN[idx]} flex min-h-[74px] w-full min-w-0 flex-col items-stretch justify-between p-2.5 text-left sm:p-3`}
                             >
-                              <div className="flex items-center justify-between">
-                                <span className="inline-flex h-6 w-6 items-center justify-center border border-black/40 bg-black/25 font-pixel text-[10px]">
+                              <div className="flex w-full items-center justify-between gap-2">
+                                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center border-2 border-black/40 bg-black/25 font-pixel text-xs leading-none">
                                   {OPT_SHAPES[idx]}
                                 </span>
-                                <span className="font-pixel text-[9px] opacity-85">{OPT_LETTERS[idx]}</span>
+                                <span className="shrink-0 border border-black/30 bg-black/20 px-1.5 py-0.5 font-pixel text-[9px] leading-none">
+                                  {OPT_LETTERS[idx]}
+                                </span>
                               </div>
-                              <span className="mt-1 font-display text-xs font-extrabold leading-tight sm:text-sm">{opt}</span>
+                              <span className="mt-2 w-full break-words font-display text-xs font-extrabold leading-tight sm:text-sm">{opt}</span>
                             </button>
                           ))}
                         </div>
@@ -1989,11 +2024,11 @@ export function PlayerPage() {
                       ? `0 0 0 3px ${card.activeBorder}, 0 6px 0 #040710`
                       : '0 4px 0 #040710',
                   }}
-                  className={`kahoot-btn ${card.btnClass} relative flex min-h-[120px] flex-col justify-between p-4 text-left transition-transform active:translate-y-0.5 disabled:cursor-not-allowed sm:min-h-[146px] ${
+                  className={`kahoot-btn ${card.btnClass} relative flex min-h-[120px] w-full min-w-0 flex-col items-stretch justify-between p-4 text-left transition-transform active:translate-y-0.5 disabled:cursor-not-allowed sm:min-h-[146px] ${
                     !canChoose && !isAgreed ? 'opacity-50' : ''
                   } ${isHighlighted ? 'scale-[1.01]' : ''}`}
                 >
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex w-full items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span className="text-2xl sm:text-3xl">{card.emoji}</span>
                       <span className="font-display text-lg font-extrabold uppercase tracking-wide sm:text-xl">

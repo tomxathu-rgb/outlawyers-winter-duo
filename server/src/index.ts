@@ -328,6 +328,8 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
     socket.on('quiz:submit', (p: { optionIndex?: number }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSubmitQuiz(id, Number(p?.optionIndex))); });
     socket.on('obstacle:submitRow', (p: { rowIndex?: number; text?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSubmitObstacleRow(id, Number(p?.rowIndex), p?.text ?? '')); });
     socket.on('obstacle:buzzKeyword', (p: { guessText?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerBuzzObstacleKeyword(id, p?.guessText)); });
+    socket.on('obstacle:buzzDraft', (p: { guessText?: string }) => { const id = reqPlayer(socket); if (!id) return; engine.playerObstacleBuzzDraft(id, p?.guessText ?? ''); });
+    socket.on('obstacle:buzzAnswer', (p: { guessText?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSubmitObstacleKeywordAnswer(id, p?.guessText ?? '')); });
     socket.on('territory:answer', (p: { optionIndex?: number }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerAnswerTerritoryBlitz(id, Number(p?.optionIndex))); });
     socket.on('video:submit', (p: { text?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSubmitVideoAnswer(id, p?.text ?? '')); });
     socket.on('bomb:target', (p: { targetPairId?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSelectBombTarget(id, String(p?.targetPairId ?? ''))); });
