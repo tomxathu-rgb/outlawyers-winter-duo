@@ -40,7 +40,6 @@ export function ArcadeAudioPlayer({
   accent?: 'gold' | 'cyan';
 }) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);

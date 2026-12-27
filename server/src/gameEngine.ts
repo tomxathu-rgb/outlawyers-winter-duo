@@ -598,8 +598,6 @@ export class GameEngine {
   public reloadContentFromDisk(): AckResult<{ quiz: number; territory: number; videoRush: number }> {
     try {
       this.content = loadContent();
-    this.round8LoadedMtimeMs = getRound8MtimeMs();
-    this.round8LastStatAt = Date.now();
       this.round8LoadedMtimeMs = getRound8MtimeMs();
       this.round8LastStatAt = Date.now();
       if (this.quiz.questionIndex >= this.content.quizQuestions.length) this.quiz.questionIndex = 0;
@@ -1350,6 +1348,7 @@ export class GameEngine {
   public hostAdjustScore(pairId: string, delta: number, absolute = false): AckResult {
     const pair = this.pairs[pairId];
     if (!pair) return { ok: false, error: 'Không thấy cặp.' };
+    if (!Number.isFinite(delta)) return { ok: false, error: 'Điểm không hợp lệ.' };
     const prev = pair.score;
     const nextScore = absolute ? Math.round(delta) : Math.round(pair.score + delta);
     const diff = nextScore - prev;
@@ -2424,7 +2423,7 @@ export class GameEngine {
     // Random Golden Gift Box morphing & reverting tick (bombs can turn Golden AND Golden can revert back to Bomb!)
     const isGoldenWave = Boolean(waveEvent.hasGoldenGift);
     this.bombMorphTimer = setInterval(() => {
-      if (this.round !== 'BOMB_PASS' || this.bombPass.phase !== 'ACTIVE') return;
+      if (this.paused || this.round !== 'BOMB_PASS' || this.bombPass.phase !== 'ACTIVE') return;
       const tickNow = Date.now();
       let changed = false;
       for (const b of this.bombPass.bombs) {
@@ -3043,7 +3042,7 @@ export class GameEngine {
 
   public hostBridgeOpenStep(): AckResult {
     const cfg = this.content.glassBridge;
-    if (this.glassBridge.safeSides.length === 0) this.hostBridgeStart();
+    if (this.glassBridge.safeSides.length === 0) return this.hostBridgeStart();
     if (this.glassBridge.phase === 'FINISHED' || this.glassBridge.currentStep >= cfg.totalSteps || this.glassBridge.alivePairIds.length === 0) {
       return { ok: false, error: 'Cầu băng đã kết thúc! Bấm Khởi Tạo Lại để chơi ván mới.' };
     }
@@ -3964,13 +3963,13 @@ export class GameEngine {
       : clean;
     this.soulburnFinale.submittedBy = subs.map((s) => s.playerName).join(' & ');
 
-    player.emote = { text: conflict ? '⚠️ LỆCH ĐÁP ÁN!' : 'ĐÃ TRẢ LỜI!', expiresAt: Date.now() + 2500 };
+    player.emote = { text: 'ĐÃ TRẢ LỜI!', expiresAt: Date.now() + 2500 };
     const activePair = this.pairs[player.pairId];
     if (activePair) {
       this.pushToast(
-        conflict ? 'warning' : 'info',
-        conflict ? `⚠️ ${activePair.name} LỆCH ĐÁP ÁN (1 ĐÚNG 1 SAI)!` : `📨 ${activePair.name} ĐÃ CHỐT`,
-        `"${clean}"`,
+        'info',
+        `📨 ${activePair.name} ĐÃ CHỐT`,
+        `${player.name} đã gửi đáp án`,
         'lock'
       );
     }

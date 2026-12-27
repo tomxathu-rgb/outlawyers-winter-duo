@@ -1866,13 +1866,16 @@ export function PlayerPage() {
                             <button
                               key={idx}
                               onClick={async () => {
-                                const res = await emitWithAck<{ correct: boolean; passedTo?: string; lockCleared?: boolean; locksDone?: number; locksRequired?: number }>('bomb:answer', {
+                                const res = await emitWithAck<{ correct: boolean; passedTo?: string; lockCleared?: boolean; locksDone?: number; locksRequired?: number; selectingTarget?: boolean }>('bomb:answer', {
                                   optionIndex: idx,
                                 });
                                 if (!res.ok) return notify(res.error || 'Lỗi!', true);
                                 if (res.data?.passedTo) {
                                   soundFX.correct();
                                   notify(`💣 Đã ném bom sang ${res.data.passedTo}! +${bp.passReward} SS!`);
+                                } else if (res.data?.selectingTarget) {
+                                  soundFX.correct();
+                                  notify('🎯 Đã gỡ hết chốt! Chọn đội để ném bom trong 3s!');
                                 } else if (res.data?.lockCleared) {
                                   soundFX.pop();
                                   notify(`✓ Đã gỡ chốt ${res.data.locksDone}/${res.data.locksRequired}! Chờ đồng đội!`);
@@ -2339,6 +2342,8 @@ export function PlayerPage() {
                           if (res.ok) {
                             soundFX.pop();
                             notify(partnerOnline && !partnerApproved ? 'Đã bấm đồng ý (1/2) — chờ đồng đội xác nhận!' : `Đã chốt gói ${rt.pack.join('-')}!`);
+                          } else {
+                            notify(res.error || 'Không thể chốt gói!', true);
                           }
                         }}
                         className={`kahoot-btn w-full py-4 text-sm uppercase ${
@@ -2378,6 +2383,8 @@ export function PlayerPage() {
                               ? `🔥 ĐÃ BẬT SOULBURN CHO CÂU #${rt.currentSlotIndex + 1}!`
                               : 'Đã tắt Soulburn'
                           );
+                        } else {
+                          notify(res.error || 'Không thể bật/tắt Soulburn!', true);
                         }
                       }}
                       className={`kahoot-btn w-full py-5 text-base uppercase ${
@@ -2411,6 +2418,8 @@ export function PlayerPage() {
                           soundFX.pop();
                           setSoulburnText('');
                           notify('Đã gửi đáp án cho MC!');
+                        } else {
+                          notify(res.error || 'Không gửi được đáp án!', true);
                         }
                       }}
                       className="space-y-3"
@@ -2462,6 +2471,7 @@ export function PlayerPage() {
                           if (!soulburnText.trim()) return;
                           const res = await emitWithAck('soulburn:submit', { text: soulburnText });
                           if (res.ok) { soundFX.pop(); setSoulburnText(''); notify('Đã gửi đáp án cướp cho MC!'); }
+                          else notify(res.error || 'Không gửi được đáp án cướp!', true);
                         }}
                         className="flex gap-2"
                       >
