@@ -1159,38 +1159,15 @@ export class GameEngine {
   }
 
   public hostSummonPair(): AckResult<SummonRevealPayload> {
-    const solo = Object.values(this.players).filter((p) => p.inSoloPool && !p.pairId);
-    if (solo.length < 2) return { ok: false, error: 'Cần ít nhất 2 người trong bể Summon.' };
+    const solo = Object.values(this.players).filter((p) => p.inSoloPool && !p.pairId && p.connected);
+    if (solo.length < 2) return { ok: false, error: 'Cần ít nhất 2 người đang có mặt trong bể Summon ở sảnh chờ.' };
 
-    const matchSolo = (key: string, excludeId?: string) => {
-      const norm = key.trim().toLowerCase();
-      return solo.find((p) => {
-        if (excludeId && p.id === excludeId) return false;
-        return (
-          p.name.trim().toLowerCase() === norm ||
-          (p.discordUsername && p.discordUsername.trim().toLowerCase() === norm)
-        );
-      });
-    };
-
-    let pA: Player | undefined;
-    let pB: Player | undefined;
-    const presetOrder = loadRoster()?.summonOrder ?? [];
-    for (const entry of presetOrder) {
-      if (!Array.isArray(entry) || entry.length < 2) continue;
-      const candA = matchSolo(entry[0]);
-      const candB = candA ? matchSolo(entry[1], candA.id) : undefined;
-      if (candA && candB) {
-        pA = candA;
-        pB = candB;
-        break;
-      }
+    const pool = [...solo];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
     }
-
-    if (!pA || !pB) {
-      const pool = [...solo].sort(() => Math.random() - 0.5);
-      [pA, pB] = [pool[0], pool[1]];
-    }
+    const [pA, pB] = [pool[0], pool[1]];
 
     const preset = PAIR_EMBLEMS[Object.keys(this.pairs).length % PAIR_EMBLEMS.length];
     const sharedAvatar = this.pickUniqueHeroAvatar(pA.avatar);
