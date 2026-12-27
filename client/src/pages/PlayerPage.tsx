@@ -224,6 +224,12 @@ export function PlayerPage() {
   }, [state]);
 
   const playerCountdown = useCountdown(activeEndsAt, state?.serverTime);
+  const myBombHoldSec = useCountdown(
+    state?.round === 'BOMB_PASS' && state.bombPass.runtime.phase === 'ACTIVE'
+      ? (state.bombPass.runtime.myBombHoldExpiresAt ?? null)
+      : null,
+    state?.serverTime
+  );
   useEffect(() => {
     if (!state) return;
     const isUrgent = Boolean(activeEndsAt && playerCountdown > 0 && playerCountdown <= 7);
@@ -1826,8 +1832,8 @@ export function PlayerPage() {
                       💣 ĐỘI BẠN ĐANG ÔM BOM! GỠ CHỐT ({rt.locksDone ?? 0}/{rt.locksRequired ?? 1}) ĐỂ NÉM (+{bp.passReward} <SSIcon size={12} />)
                     </div>
                     {rt.myBombHoldExpiresAt && (
-                      <div className="border-2 border-[#ffd166] bg-[#040710] px-2.5 py-1 font-pixel text-[10px] font-bold text-[#ffd166]">
-                        ⏱️ QUÁ {rt.maxHoldSec ?? 10}S NỔ NGAY: {Math.max(0, Math.ceil((rt.myBombHoldExpiresAt - approxServerNow) / 1000))}S!
+                      <div className={`border-2 bg-[#040710] px-2.5 py-1 font-pixel text-[10px] font-bold ${myBombHoldSec <= 4 ? 'animate-pulse border-[#ff2e74] text-[#ff2e74]' : 'border-[#ffd166] text-[#ffd166]'}`}>
+                        ⏱️ QUÁ {rt.maxHoldSec ?? 10}S NỔ NGAY: {myBombHoldSec}S!
                       </div>
                     )}
                   </div>

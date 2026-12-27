@@ -5007,15 +5007,15 @@ export class GameEngine {
         },
       },
       survivalCircle: {
-        topics: KRILLION_TOPICS.map((t) => {
+        topics: KRILLION_TOPICS.map((t, arrIdx) => {
           const isUnlocked =
             isHost ||
-            t.index < this.survivalCircle.topicIndex ||
-            (t.index === this.survivalCircle.topicIndex && this.survivalCircle.phase !== 'IDLE');
+            arrIdx < this.survivalCircle.topicIndex ||
+            (arrIdx === this.survivalCircle.topicIndex && this.survivalCircle.phase !== 'IDLE');
           return {
             id: t.id,
             index: t.index,
-            title: isUnlocked ? t.title : `Chủ đề #${t.index + 1} (Chưa mở)`,
+            title: isUnlocked ? t.title : `Chủ đề #${t.index} (Chưa mở)`,
             rule: isUnlocked ? t.rule : 'MC sẽ công bố luật khi bắt đầu lượt!',
             totalItems: t.items.length,
           };

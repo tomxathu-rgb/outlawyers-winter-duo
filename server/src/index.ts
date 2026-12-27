@@ -372,7 +372,14 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
     socket.on('host:summonPair', (ack) => { if (!hg(ack)) return; const r = engine.hostSummonPair(); if (r.ok && r.data) io.emit('summon:reveal', r.data); ackOk(ack, r); });
     socket.on('host:dismissSummon', (ack) => { if (!hg(ack)) return; engine.hostDismissSummon(); ackOk(ack, { ok: true }); });
     socket.on('host:deletePair', (p: { pairId?: string }, ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostDeletePair(p?.pairId ?? '')); });
-    socket.on('host:adjustScore', (p: { pairId?: string; delta?: number; absolute?: boolean }, ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostAdjustScore(p?.pairId ?? '', Number(p?.delta ?? 0), Boolean(p?.absolute))); });
+    socket.on('host:adjustScore', (p: { pairId?: string; delta?: number; absolute?: boolean }, ack) => {
+      if (!hg(ack)) return;
+      if (p?.delta === null || p?.delta === undefined) {
+        ackOk(ack, { ok: false, error: 'Thiếu giá trị điểm.' });
+        return;
+      }
+      ackOk(ack, engine.hostAdjustScore(p?.pairId ?? '', Number(p.delta), Boolean(p?.absolute)));
+    });
     socket.on('host:undo', (ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostUndo()); });
     socket.on('host:assignFactions', (p: { mode?: 'snake' | 'random' }, ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostAssignFactions(p?.mode === 'random' ? 'random' : 'snake')); });
     socket.on('host:setPairFaction', (p: { pairId?: string; faction?: FactionId | null }, ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostSetPairFaction(p?.pairId ?? '', p?.faction ?? null)); });

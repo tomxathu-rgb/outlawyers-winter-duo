@@ -846,7 +846,7 @@ class SoundFX {
           this.bgmAudio = new Audio(this.getTrackSrc(this.currentTrack));
           this.bgmAudio.loop = true;
         }
-        this.bgmAudio.volume = this.bgmVolume;
+        this.bgmAudio.volume = this.externalDucked ? 0 : this.bgmVolume;
         void this.bgmAudio.play().catch(() => {});
       } catch {
         // ignore autoplay refusal
