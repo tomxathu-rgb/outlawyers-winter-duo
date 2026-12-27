@@ -1,0 +1,17 @@
+{
+  "name": "orbis-winter-games",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Orbis Winter Games: Covenant of Two - Epic Seven x Christmas Discord Event Web Game",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n SERVER,CLIENT -c yellow,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client run build && npm --prefix server run build",
+    "start": "node server/dist/server/src/index.js",
+    "verify": "npm --prefix server run verify",
+    "validate:round8": "node scripts/validate_round8.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

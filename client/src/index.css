@@ -1,0 +1,841 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  html,
+  body {
+    background-color: #050a14;
+    font-family: 'Be Vietnam Pro', 'JetBrains Mono', sans-serif;
+    color: #f0f6ff;
+    overflow-x: hidden;
+  }
+
+  .font-pixel {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  button,
+  [role='button'],
+  a {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 140ms var(--ease-out),
+      box-shadow 140ms var(--ease-out),
+      border-color 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease,
+      filter 140ms ease;
+  }
+}
+
+/* Subtle horizontal CRT scanlines (Krillion.io signature) */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  pointer-events: none;
+}
+
+/* Crisp retro pixel-arcade glitch title (Krillion.io signature) */
+.pixel-glitch-title {
+  color: #f8fafc;
+  text-shadow:
+    -2px 0 0 #00e5ff,
+    2px 0 0 #ff2e74,
+    0 4px 0 #040710;
+  letter-spacing: 0.04em;
+}
+
+.pixel-glitch-sm {
+  color: #f8fafc;
+  text-shadow:
+    -1px 0 0 #00e5ff,
+    1px 0 0 #ff2e74,
+    0 2px 0 #040710;
+}
+
+/* Sharp pixel-arcade panels (Krillion.io style: 0px radius, solid borders, hard drop shadows) */
+.arcade-panel {
+  background: rgba(10, 18, 36, 0.94);
+  border: 2px solid #223863;
+  box-shadow: 0 4px 0 #040710, inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.arcade-panel-cyan {
+  background: rgba(7, 18, 36, 0.95);
+  border: 2px solid #00e5ff;
+  box-shadow: 0 4px 0 #040710, 0 0 18px rgba(0, 229, 255, 0.16);
+}
+
+.arcade-panel-pink {
+  background: rgba(24, 10, 24, 0.95);
+  border: 2px solid #ff2e74;
+  box-shadow: 0 4px 0 #040710, 0 0 18px rgba(255, 46, 116, 0.16);
+}
+
+.arcade-panel-gold {
+  background: rgba(22, 16, 8, 0.95);
+  border: 2px solid #ffd166;
+  box-shadow: 0 4px 0 #040710, 0 0 18px rgba(255, 209, 102, 0.16);
+}
+
+/* Tactile arcade-pixel buttons (sharp 0px corners, thick bottom bevel + prominent hover lift & neon sheen) */
+.kahoot-btn {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #040710;
+  box-shadow: 0 4px 0 #040710;
+  transition:
+    transform 130ms var(--ease-out),
+    box-shadow 130ms var(--ease-out),
+    filter 140ms ease,
+    border-color 140ms ease;
+  font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+  font-weight: 800;
+  cursor: pointer;
+  will-change: transform;
+}
+.kahoot-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.32) 50%, transparent 78%);
+  transform: translate3d(-130%, 0, 0);
+  transition: transform 360ms var(--ease-out);
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .kahoot-btn:hover:not(:disabled) {
+    filter: brightness(1.12);
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 7px 0 #040710, 0 0 20px rgba(0, 229, 255, 0.35);
+  }
+  .kahoot-btn:hover:not(:disabled)::after {
+    transform: translate3d(130%, 0, 0);
+  }
+  .kahoot-red:hover:not(:disabled) {
+    box-shadow: 0 7px 0 #040710, 0 0 22px rgba(255, 46, 116, 0.65);
+  }
+  .kahoot-blue:hover:not(:disabled) {
+    box-shadow: 0 7px 0 #040710, 0 0 22px rgba(59, 130, 246, 0.65);
+  }
+  .kahoot-yellow:hover:not(:disabled) {
+    box-shadow: 0 7px 0 #040710, 0 0 22px rgba(255, 209, 102, 0.65);
+  }
+  .kahoot-green:hover:not(:disabled) {
+    box-shadow: 0 7px 0 #040710, 0 0 22px rgba(16, 229, 143, 0.65);
+  }
+  .kahoot-cyan:hover:not(:disabled) {
+    box-shadow: 0 7px 0 #040710, 0 0 22px rgba(0, 229, 255, 0.7);
+  }
+  .kahoot-violet:hover:not(:disabled) {
+    box-shadow: 0 7px 0 #040710, 0 0 22px rgba(168, 85, 247, 0.65);
+  }
+}
+.kahoot-btn:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 2px;
+}
+.kahoot-btn:active:not(:disabled) {
+  transform: translate3d(0, 3px, 0);
+  box-shadow: 0 1px 0 #040710;
+}
+.kahoot-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kahoot-red {
+  background: #ff2e74;
+  border-color: #9f1239;
+  color: #ffffff;
+}
+.kahoot-blue {
+  background: #2563eb;
+  border-color: #1e3a8a;
+  color: #ffffff;
+}
+.kahoot-yellow {
+  background: #ffd166;
+  border-color: #b45309;
+  color: #040710;
+}
+.kahoot-green {
+  background: #10e58f;
+  border-color: #047857;
+  color: #040710;
+}
+.kahoot-cyan {
+  background: #00e5ff;
+  border-color: #0e7490;
+  color: #040710;
+}
+.kahoot-violet {
+  background: #a855f7;
+  border-color: #6b21a8;
+  color: #ffffff;
+}
+
+/* Krillion dashed label divider */
+.krillion-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8ba3c7;
+}
+.krillion-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed #2a436e;
+}
+
+/* Pixel mosaic overlay for Olympia slow-reveal */
+.pixel-grid-mask {
+  background-image:
+    linear-gradient(to right, rgba(5, 10, 20, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(5, 10, 20, 0.35) 1px, transparent 1px);
+  background-size: 12px 12px;
+  pointer-events: none;
+}
+
+.image-pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Crisp pixel scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050a14;
+}
+::-webkit-scrollbar-thumb {
+  background: #223863;
+  border: 1px solid #00e5ff;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00e5ff;
+}
+
+@keyframes arenaShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-6px, 3px, 0); }
+  30% { transform: translate3d(6px, -3px, 0); }
+  45% { transform: translate3d(-5px, -2px, 0); }
+  60% { transform: translate3d(5px, 2px, 0); }
+  75% { transform: translate3d(-3px, 1px, 0); }
+}
+.animate-arena-shake {
+  animation: arenaShake 0.42s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes cheerRise {
+  0% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(0.9); }
+  20% { transform: translate3d(-50%, -18px, 0) scale(1.08); }
+  100% { opacity: 0; transform: translate3d(-50%, -110px, 0) scale(1); }
+}
+.animate-cheer-rise {
+  animation: cheerRise 2.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes confettiDrop {
+  0% { opacity: 1; transform: translate3d(0, -10px, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate3d(var(--drift-x, 20px), 360px, 0) rotate(360deg); }
+}
+.animate-confetti {
+  animation: confettiDrop 1.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes garlandBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.84); }
+}
+.animate-garland-blink {
+  animation: garlandBlink 1.8s ease-in-out infinite;
+}
+
+@keyframes urgentPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+.animate-urgent-pulse {
+  animation: urgentPulse 0.65s ease-in-out infinite;
+}
+
+@keyframes burstPop {
+  0% { opacity: 0; transform: scale(0.45); }
+  30% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+.animate-burst-pop {
+  animation: burstPop 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes tileFlash {
+  0% { transform: scale(1.18); filter: brightness(1.6); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+.animate-tile-flash {
+  animation: tileFlash 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Living Chibi Hero Character Animations (GPU transform/opacity only) */
+@keyframes chibiIdle {
+  0%, 100% { transform: translate3d(0, 0, 0) scaleY(1); }
+  50% { transform: translate3d(0, -2.5px, 0) scaleY(1.03); }
+}
+.animate-chibi-idle {
+  animation: chibiIdle 1.9s ease-in-out infinite;
+}
+
+@keyframes chibiWalk {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  25% { transform: translate3d(0, -7px, 0) rotate(0deg); }
+  50% { transform: translate3d(0, 0, 0) rotate(3deg); }
+  75% { transform: translate3d(0, -7px, 0) rotate(0deg); }
+}
+.animate-chibi-walk {
+  animation: chibiWalk 0.36s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+@keyframes chibiCheer {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  35% { transform: translate3d(0, -12px, 0) scale(1.08); }
+  65% { transform: translate3d(0, -4px, 0) scale(0.97); }
+}
+.animate-chibi-cheer {
+  animation: chibiCheer 0.72s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+@keyframes chibiPanic {
+  0%, 100% { transform: translate3d(-2px, 0, 0) rotate(-4deg); }
+  25% { transform: translate3d(2px, -3px, 0) rotate(4deg); }
+  50% { transform: translate3d(-2px, 1px, 0) rotate(-3deg); }
+  75% { transform: translate3d(2px, -2px, 0) rotate(3deg); }
+}
+.animate-chibi-panic {
+  animation: chibiPanic 0.24s linear infinite;
+}
+
+@keyframes chibiAttack {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  35% { transform: translate3d(18px, -6px, 0) scale(1.16) rotate(8deg); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+.animate-chibi-attack {
+  animation: chibiAttack 0.42s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes chibiDizzy {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-7deg); }
+  50% { transform: translate3d(0, 1px, 0) rotate(7deg); }
+}
+.animate-chibi-dizzy {
+  animation: chibiDizzy 0.85s ease-in-out infinite;
+}
+
+@keyframes chibiFall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); opacity: 1; }
+  75% { transform: translate3d(0, 34px, 0) rotate(28deg) scale(0.76); opacity: 0.75; }
+  100% { transform: translate3d(0, 44px, 0) rotate(36deg) scale(0.68); opacity: 0.55; }
+}
+.animate-chibi-fall {
+  animation: chibiFall 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes footSwingLeft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes footSwingRight {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(0px); }
+}
+.animate-foot-l { animation: footSwingLeft 0.26s linear infinite; }
+.animate-foot-r { animation: footSwingRight 0.26s linear infinite; }
+
+@keyframes dmgFloat {
+  0% { opacity: 0; transform: translate3d(-50%, 6px, 0) scale(0.85); }
+  18% { opacity: 1; transform: translate3d(-50%, -14px, 0) scale(1.12); }
+  80% { opacity: 1; transform: translate3d(-50%, -44px, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(-50%, -62px, 0) scale(0.95); }
+}
+.animate-dmg-float {
+  animation: dmgFloat 1.15s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes bossHit {
+  0%, 100% { transform: translate3d(0, 0, 0); filter: brightness(1); }
+  20% { transform: translate3d(10px, -4px, 0) scale(0.95); filter: brightness(2.1); }
+  55% { transform: translate3d(-6px, 2px, 0); filter: brightness(1.3); }
+}
+.animate-boss-hit {
+  animation: bossHit 0.32s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes bossHitHeavy {
+  0% { transform: translate3d(0, 0, 0) scale(1); filter: brightness(1); }
+  12% { transform: translate3d(-16px, -8px, 0) scale(1.06); filter: brightness(2.7) saturate(1.4); }
+  28% { transform: translate3d(14px, 6px, 0) scale(0.98); filter: brightness(1.9) hue-rotate(-18deg); }
+  48% { transform: translate3d(-10px, -3px, 0) scale(1.02); filter: brightness(1.35); }
+  72% { transform: translate3d(6px, 2px, 0); filter: brightness(1.1); }
+  100% { transform: translate3d(0, 0, 0) scale(1); filter: brightness(1); }
+}
+.animate-boss-hit-heavy {
+  animation: bossHitHeavy 0.52s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes bossBreathe {
+  0%, 100% { transform: scale(1.02) translate3d(0, 0, 0); }
+  50% { transform: scale(1.055) translate3d(0, -6px, 0); }
+}
+.animate-boss-breathe {
+  animation: bossBreathe 4.2s ease-in-out infinite;
+}
+
+@keyframes bossEnrageBreathe {
+  0%, 100% { transform: scale(1.04) translate3d(0, 0, 0); filter: contrast(1.18) saturate(1.28); }
+  50% { transform: scale(1.085) translate3d(-4px, -6px, 0); filter: contrast(1.28) saturate(1.48) brightness(1.12); }
+}
+.animate-boss-enrage {
+  animation: bossEnrageBreathe 2.1s ease-in-out infinite;
+}
+
+@keyframes bossCutIn {
+  0% { opacity: 0; transform: translate3d(-110%, 0, 0) skewX(-8deg); }
+  14% { opacity: 1; transform: translate3d(0, 0, 0) skewX(-8deg); }
+  80% { opacity: 1; transform: translate3d(0, 0, 0) skewX(-8deg); }
+  100% { opacity: 0; transform: translate3d(110%, 0, 0) skewX(-8deg); }
+}
+.animate-boss-cutin {
+  animation: bossCutIn 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bossSlashArc {
+  0% { opacity: 0; stroke-dashoffset: 180; }
+  25% { opacity: 1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: -90; }
+}
+.animate-boss-slash {
+  stroke-dasharray: 180;
+  animation: bossSlashArc 0.42s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes bossShockwave {
+  0% { opacity: 0.95; transform: translate3d(-50%, -50%, 0) scale(0.2); }
+  100% { opacity: 0; transform: translate3d(-50%, -50%, 0) scale(2.4); }
+}
+.animate-boss-shockwave {
+  animation: bossShockwave 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bossHover {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+.animate-boss-hover {
+  animation: bossHover 2.6s ease-in-out infinite;
+}
+
+@keyframes beamStrike {
+  0% { opacity: 0; transform: scaleX(0.15); }
+  25% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1.06); }
+}
+.animate-beam-strike {
+  animation: beamStrike 0.48s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes bombPulseRing {
+  0% { transform: translate3d(-50%, -50%, 0) scale(0.8); opacity: 0.9; }
+  100% { transform: translate3d(-50%, -50%, 0) scale(1.85); opacity: 0; }
+}
+.animate-bomb-ring {
+  animation: bombPulseRing 0.95s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+}
+
+@keyframes glassCrack {
+  0% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.04) rotate(-2deg); opacity: 0.9; }
+  100% { transform: scale(0.92) translateY(8px); opacity: 0.35; }
+}
+.animate-glass-crack {
+  animation: glassCrack 0.55s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes spotlightSweep {
+  0%, 100% { transform: rotate(-10deg); opacity: 0.22; }
+  50% { transform: rotate(10deg); opacity: 0.38; }
+}
+.animate-spotlight {
+  animation: spotlightSweep 4.2s ease-in-out infinite;
+}
+
+@keyframes bombShockwave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.18);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+.animate-bomb-shockwave {
+  animation: bombShockwave 0.85s cubic-bezier(0.12, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes bombFlash {
+  0% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.animate-bomb-flash {
+  animation: bombFlash 0.45s ease-out forwards;
+}
+
+@keyframes bombSpark {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--sx, 80px), var(--sy, -60px)) scale(0.2);
+    opacity: 0;
+  }
+}
+.animate-bomb-spark {
+  animation: bombSpark 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Crisp retro arcade hover micro-interactions (0px corners, prominent upward pixel lift + neon glow) */
+.arcade-card-hover {
+  transition:
+    transform 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out),
+    border-color 150ms ease,
+    filter 150ms ease;
+  will-change: transform;
+}
+.arcade-btn-hover {
+  transition:
+    transform 130ms var(--ease-out),
+    box-shadow 130ms var(--ease-out),
+    border-color 130ms ease,
+    background-color 130ms ease,
+    color 130ms ease,
+    filter 130ms ease;
+  will-change: transform;
+}
+.arcade-rule-card {
+  transition:
+    transform 140ms var(--ease-out),
+    box-shadow 140ms var(--ease-out),
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .arcade-card-hover:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 8px 0 #040710, 0 0 24px rgba(0, 229, 255, 0.36);
+    border-color: #00e5ff;
+    filter: brightness(1.08);
+  }
+  .arcade-btn-hover:hover:not(:disabled) {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 5px 0 #040710, 0 0 16px rgba(0, 229, 255, 0.38);
+    filter: brightness(1.1);
+  }
+  .arcade-rule-card:hover {
+    transform: translate3d(4px, 0, 0);
+    border-color: #ffd166;
+    box-shadow: -3px 0 0 #ffd166, 0 4px 14px rgba(0, 0, 0, 0.55);
+  }
+}
+.arcade-card-hover:active,
+.arcade-btn-hover:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0);
+  box-shadow: 0 2px 0 #040710;
+}
+
+/* Gift Box & Split/Steal Explosive Animations */
+@keyframes giftFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -6px, 0) scale(1.03); }
+}
+.animate-gift-float {
+  animation: giftFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes giftRumble {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.03); }
+  15% { transform: translate3d(-4px, -2px, 0) rotate(-4deg) scale(1.06); }
+  30% { transform: translate3d(4px, 1px, 0) rotate(4deg) scale(1.04); }
+  45% { transform: translate3d(-4px, 2px, 0) rotate(-3deg) scale(1.07); }
+  60% { transform: translate3d(4px, -2px, 0) rotate(3deg) scale(1.05); }
+  75% { transform: translate3d(-2px, 1px, 0) rotate(-2deg) scale(1.06); }
+}
+.animate-gift-rumble {
+  animation: giftRumble 0.42s linear infinite;
+}
+
+@keyframes giftLidPop {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  40% { transform: translate3d(0, -14px, 0) rotate(-14deg); }
+  100% { transform: translate3d(6px, -10px, 0) rotate(12deg); }
+}
+.animate-gift-lid-pop {
+  transform-origin: center;
+  animation: giftLidPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes giftSparkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+.animate-gift-sparkle {
+  animation: giftSparkle 1.3s ease-in-out infinite;
+}
+
+@keyframes fireEmber {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.25);
+  }
+  65% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--fx, 0px), var(--fy, -190px), 0) scale(0.3);
+  }
+}
+.animate-fire-ember {
+  animation: fireEmber var(--fdur, 1.35s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes betrayalFlash {
+  0% { opacity: 0.9; }
+  35% { opacity: 0.45; }
+  100% { opacity: 0; }
+}
+.animate-betrayal-flash {
+  animation: betrayalFlash 0.85s ease-out forwards;
+}
+
+@keyframes flameBorder {
+  0%, 100% {
+    box-shadow: 0 6px 0 #040710, 0 0 28px rgba(255, 46, 116, 0.65), inset 0 0 28px rgba(249, 115, 22, 0.32);
+    border-color: #ff2e74;
+  }
+  50% {
+    box-shadow: 0 6px 0 #040710, 0 0 46px rgba(249, 115, 22, 0.92), inset 0 0 42px rgba(255, 209, 102, 0.38);
+    border-color: #f97316;
+  }
+}
+.animate-flame-border {
+  animation: flameBorder 0.72s ease-in-out infinite;
+}
+
+@keyframes fireworkSpark {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1.3);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(var(--sx, 90px), var(--sy, -90px), 0) scale(0.25);
+  }
+}
+.animate-firework-spark {
+  animation: fireworkSpark 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes chaosGlitch {
+  0%, 100% { transform: translate3d(0, 0, 0); filter: hue-rotate(0deg); }
+  20% { transform: translate3d(-5px, 2px, 0); filter: hue-rotate(-25deg) contrast(1.25); }
+  40% { transform: translate3d(5px, -2px, 0); filter: hue-rotate(25deg) contrast(1.3); }
+  60% { transform: translate3d(-3px, -1px, 0); filter: contrast(1.15); }
+  80% { transform: translate3d(3px, 1px, 0); filter: hue-rotate(-10deg); }
+}
+.animate-chaos-glitch {
+  animation: chaosGlitch 0.48s steps(2) 2;
+}
+
+/* Cyber-HUD / Retro Pixel-Arcade Tech Staggered Reveal Effects */
+@keyframes techScanSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-115%, 0, 0) skewX(-18deg);
+  }
+  18% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(215%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes techVerticalScan {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10%, 0);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+@keyframes techLockFlash {
+  0% {
+    box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.95), 0 0 18px rgba(0, 229, 255, 0.45);
+  }
+  100% {
+    box-shadow: inset 0 0 0 0 rgba(0, 229, 255, 0), 0 0 0 rgba(0, 229, 255, 0);
+  }
+}
+
+.tech-tile-reveal {
+  position: relative;
+  overflow: hidden;
+  animation: techLockFlash 420ms var(--ease-out) var(--reveal-delay, 0ms) backwards;
+}
+
+.tech-tile-reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--tech-glow, rgba(0, 229, 255, 0.42)) 48%,
+    rgba(255, 255, 255, 0.72) 52%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  animation: techScanSweep 460ms var(--ease-snappy) var(--reveal-delay, 0ms) forwards;
+}
+
+.tech-hud-scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.tech-hud-scanline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 36px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--tech-glow, rgba(0, 229, 255, 0.24)) 70%,
+    var(--tech-beam, #00e5ff) 100%
+  );
+  box-shadow: 0 2px 14px var(--tech-glow, rgba(0, 229, 255, 0.65));
+  opacity: 0;
+  animation: techVerticalScan 780ms var(--ease-snappy) 60ms forwards;
+}
+
+/* Hand-crafted 16x16 pixel-art emoji sprites (ported from Farming Game) */
+.pxe {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  vertical-align: -0.24em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.pxe-run {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-arena-shake,
+  .animate-cheer-rise,
+  .animate-confetti,
+  .animate-garland-blink,
+  .animate-urgent-pulse,
+  .animate-burst-pop,
+  .animate-tile-flash,
+  .animate-chibi-idle,
+  .animate-chibi-walk,
+  .animate-chibi-cheer,
+  .animate-chibi-panic,
+  .animate-chibi-attack,
+  .animate-chibi-dizzy,
+  .animate-chibi-fall,
+  .animate-foot-l,
+  .animate-foot-r,
+  .animate-dmg-float,
+  .animate-boss-hit,
+  .animate-boss-hit-heavy,
+  .animate-boss-breathe,
+  .animate-boss-enrage,
+  .animate-boss-cutin,
+  .animate-boss-slash,
+  .animate-boss-shockwave,
+  .animate-boss-hover,
+  .animate-beam-strike,
+  .animate-bomb-ring,
+  .animate-glass-crack,
+  .animate-spotlight,
+  .animate-gift-float,
+  .animate-gift-rumble,
+  .animate-gift-lid-pop,
+  .animate-gift-sparkle,
+  .animate-fire-ember,
+  .animate-betrayal-flash,
+  .animate-flame-border,
+  .animate-firework-spark,
+  .animate-chaos-glitch,
+  .tech-tile-reveal,
+  .tech-tile-reveal::after,
+  .tech-hud-scanline::before {
+    animation: none;
+  }
+}

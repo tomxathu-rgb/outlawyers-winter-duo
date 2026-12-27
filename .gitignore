@@ -1,0 +1,12 @@
+node_modules/
+dist/
+server/dist/
+client/dist/
+server/data/state-snapshot.json
+.env
+*.log
+.DS_Store
+Thumbs.db
+promo/
+christmas-event-source.zip
+outlawyers-winter-duo-promo-16x9.mp4

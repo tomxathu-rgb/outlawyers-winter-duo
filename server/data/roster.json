@@ -1,0 +1,128 @@
+{
+  "eventName": "Outlawyer's Winter Duo",
+  "eventDate": "27.12.2026",
+  "pairs": [
+    {
+      "id": "reg_pair_1",
+      "name": "Kiro - ksp",
+      "avatar": "npc1155",
+      "emblem": "crest_wolf",
+      "members": [
+        { "name": "Kiro", "discordId": "", "discordUsername": "kiro1612" },
+        { "name": "ksp", "discordId": "", "discordUsername": "kspvn" }
+      ]
+    },
+    {
+      "id": "reg_pair_2",
+      "name": "tennkuro - Yorushikon",
+      "avatar": "npc1167",
+      "emblem": "crest_dragon",
+      "members": [
+        { "name": "tennkuro", "discordId": "", "discordUsername": "tennnkuro" },
+        { "name": "Yorushikon", "discordId": "", "discordUsername": "yorushikon" }
+      ]
+    },
+    {
+      "id": "reg_pair_3",
+      "name": "Kazuma - Kodudon",
+      "avatar": "npc1185",
+      "emblem": "crest_wings",
+      "members": [
+        { "name": "Kazuma", "discordId": "", "discordUsername": "kazuma0607_" },
+        { "name": "Kodudon", "discordId": "", "discordUsername": "concusaurus" }
+      ]
+    },
+    {
+      "id": "reg_pair_4",
+      "name": "KASHTIRA - abc1402",
+      "avatar": "npc1186",
+      "emblem": "crest_spartan",
+      "members": [
+        { "name": "KASHTIRA", "discordId": "", "discordUsername": "kazkiko" },
+        { "name": "abc1402", "discordId": "", "discordUsername": "nnt1402" }
+      ]
+    },
+    {
+      "id": "reg_pair_5",
+      "name": "Tenharu - Lờ Mờ Mờ",
+      "avatar": "npc1212",
+      "emblem": "crest_bunny",
+      "members": [
+        { "name": "Tenharu", "discordId": "", "discordUsername": "tenharu_quy" },
+        { "name": "Lờ Mờ Mờ", "discordId": "", "discordUsername": "" }
+      ]
+    },
+    {
+      "id": "reg_pair_6",
+      "name": "DukTayyy - Shinoko",
+      "avatar": "npc1214",
+      "emblem": "crest_wolf",
+      "members": [
+        { "name": "DukTayyy", "discordId": "", "discordUsername": "duktai" },
+        { "name": "Shinoko", "discordId": "", "discordUsername": "" }
+      ]
+    }
+  ],
+  "solos": [
+    {
+      "name": "TamalBesta",
+      "avatar": "npc1214",
+      "discordId": "",
+      "discordUsername": "tama05032"
+    },
+    {
+      "name": "NamGungBiAh",
+      "avatar": "npc1223",
+      "discordId": "",
+      "discordUsername": "bao01860"
+    },
+    {
+      "name": "supervn",
+      "avatar": "npc1240",
+      "discordId": "",
+      "discordUsername": "hnt9668"
+    },
+    {
+      "name": "YuiYuiR",
+      "avatar": "npc1242",
+      "discordId": "",
+      "discordUsername": "yuiarayaki"
+    },
+    {
+      "name": "Ayla冥",
+      "avatar": "npc1282",
+      "discordId": "",
+      "discordUsername": "ddd444s"
+    },
+    {
+      "name": "GnuWH",
+      "avatar": "npc1155",
+      "discordId": "",
+      "discordUsername": "meromcom"
+    },
+    {
+      "name": "Eternary",
+      "avatar": "npc1167",
+      "discordId": "",
+      "discordUsername": "thesylph"
+    },
+    {
+      "name": "thanhbbc2008",
+      "avatar": "npc1185",
+      "discordId": "",
+      "discordUsername": "thanhbbc2008"
+    },
+    {
+      "name": "yeutranzxipp",
+      "avatar": "npc1186",
+      "discordId": "",
+      "discordUsername": "yeutranzxipp"
+    },
+    {
+      "name": "Lobiz",
+      "avatar": "npc1212",
+      "discordId": "",
+      "discordUsername": "0_huynhkhiem_0"
+    }
+  ]
+}

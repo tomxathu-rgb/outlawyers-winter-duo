@@ -1,0 +1,2453 @@
+{
+  "meta": {
+    "round": "Vòng 8 — Về Đích Soulburn",
+    "version": "1.0.0",
+    "total_questions": 135,
+    "tiers": {
+      "200": {
+        "count": 45,
+        "timer_sec": 12
+      },
+      "400": {
+        "count": 45,
+        "timer_sec": 15
+      },
+      "600": {
+        "count": 45,
+        "timer_sec": 18
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "Q200_01",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Ảnh Pixel Hero",
+      "media_type": "image_pixel",
+      "media_file": "media/round8/tier200/pixel_krau.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Krau",
+      "accepted_answers": [
+        "krau",
+        "ice krau",
+        "blue krau"
+      ],
+      "host_note": "Hero 5★ Knight hệ Ice. Chấp nhận Krau.",
+      "reveal_file": "media/round8/reveal/q200_01_c1070.webp",
+      "reveal_focus": {
+        "xPct": 85,
+        "yPct": 62.4,
+        "zoom": 3.34
+      }
+    },
+    {
+      "id": "Q200_02",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Ảnh Pixel Hero",
+      "media_type": "image_pixel",
+      "media_file": "media/round8/tier200/pixel_cermia.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Cermia",
+      "accepted_answers": [
+        "cermia",
+        "fire cermia"
+      ],
+      "host_note": "Hero 5★ Warrior hệ Fire, nổi tiếng mê cờ bạc.",
+      "reveal_file": "media/round8/reveal/q200_02_c1079.webp",
+      "reveal_focus": {
+        "xPct": 47.4,
+        "yPct": 62.9,
+        "zoom": 3.53
+      }
+    },
+    {
+      "id": "Q200_03",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Ảnh Pixel Hero",
+      "media_type": "image_pixel",
+      "media_file": "media/round8/tier200/pixel_violet.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Violet",
+      "accepted_answers": [
+        "violet",
+        "green violet",
+        "earth violet"
+      ],
+      "host_note": "Hero 5★ Thief hệ Earth, chuyên né và phản đòn.",
+      "reveal_file": "media/round8/reveal/q200_03_c1074.webp",
+      "reveal_focus": {
+        "xPct": 70.5,
+        "yPct": 72.8,
+        "zoom": 3.23
+      }
+    },
+    {
+      "id": "Q200_04",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Ảnh Pixel Hero",
+      "media_type": "image_pixel",
+      "media_file": "media/round8/tier200/pixel_kayron.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Kayron",
+      "accepted_answers": [
+        "kayron",
+        "fire kayron"
+      ],
+      "host_note": "Hero 5★ Thief hệ Fire, Acolyte của Archdemon.",
+      "reveal_file": "media/round8/reveal/q200_04_c1023.webp",
+      "reveal_focus": {
+        "xPct": 42,
+        "yPct": 52.2,
+        "zoom": 3.81
+      }
+    },
+    {
+      "id": "Q200_05",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Ảnh Pixel Hero",
+      "media_type": "image_pixel",
+      "media_file": "media/round8/tier200/pixel_bellona.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Bellona",
+      "accepted_answers": [
+        "bellona",
+        "green bellona",
+        "earth bellona"
+      ],
+      "host_note": "Hero 5★ Ranger hệ Earth cầm quạt. Slot bổ sung chờ Host duyệt.",
+      "needs_host_review": true,
+      "reveal_file": "media/round8/reveal/q200_05_c1071.webp",
+      "reveal_focus": {
+        "xPct": 69.8,
+        "yPct": 72.7,
+        "zoom": 3.36
+      }
+    },
+    {
+      "id": "Q200_06",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Ảnh Pixel Hero",
+      "media_type": "image_pixel",
+      "media_file": "media/round8/tier200/pixel_celine.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Celine",
+      "accepted_answers": [
+        "celine",
+        "green celine",
+        "earth celine"
+      ],
+      "host_note": "Hero 5★ Thief hệ Earth, cô của Karin. Slot bổ sung chờ Host duyệt.",
+      "needs_host_review": true,
+      "reveal_file": "media/round8/reveal/q200_06_c1103.webp",
+      "reveal_focus": {
+        "xPct": 32.5,
+        "yPct": 46,
+        "zoom": 3.35
+      }
+    },
+    {
+      "id": "Q200_07",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Ảnh Pixel Hero",
+      "media_type": "image_pixel",
+      "media_file": "media/round8/tier200/pixel_luna.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Luna",
+      "accepted_answers": [
+        "luna",
+        "ice luna",
+        "blue luna"
+      ],
+      "host_note": "Hero 5★ Limited Warrior hệ Ice. Slot bổ sung chờ Host duyệt.",
+      "needs_host_review": true,
+      "reveal_file": "media/round8/reveal/q200_07_c1066.webp",
+      "reveal_focus": {
+        "xPct": 75.5,
+        "yPct": 54.1,
+        "zoom": 3.36
+      }
+    },
+    {
+      "id": "Q200_08",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Ảnh Pixel Hero",
+      "media_type": "image_pixel",
+      "media_file": "media/round8/tier200/pixel_iseria.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Iseria",
+      "accepted_answers": [
+        "iseria",
+        "green iseria",
+        "earth iseria"
+      ],
+      "host_note": "Hero 5★ Ranger hệ Earth, reset cooldown đồng đội. Slot bổ sung chờ Host duyệt.",
+      "needs_host_review": true,
+      "reveal_file": "media/round8/reveal/q200_08_c1024.webp",
+      "reveal_focus": {
+        "xPct": 25.9,
+        "yPct": 59.3,
+        "zoom": 4.18
+      }
+    },
+    {
+      "id": "Q200_09",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Góc Cận Làm Mờ",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/blur_ran.png",
+      "question": "Nhìn góc ảnh cận cảnh làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Ran",
+      "accepted_answers": [
+        "ran"
+      ],
+      "host_note": "Hero 5★ Thief hệ Ice, sư phụ của Vildred — góc cận làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_09_c1118.webp",
+      "reveal_focus": {
+        "xPct": 54,
+        "yPct": 80.7,
+        "zoom": 3.92
+      }
+    },
+    {
+      "id": "Q200_10",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Góc Cận Làm Mờ",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/blur_peira.png",
+      "question": "Nhìn góc ảnh cận cảnh làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Peira",
+      "accepted_answers": [
+        "peira",
+        "ice peira",
+        "blue peira"
+      ],
+      "host_note": "Hero 5★ Thief hệ Ice — góc cận làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_10_c1125.webp",
+      "reveal_focus": {
+        "xPct": 60,
+        "yPct": 66.9,
+        "zoom": 4.35
+      }
+    },
+    {
+      "id": "Q200_11",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Góc Cận Làm Mờ",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/blur_choux.png",
+      "question": "Nhìn góc ảnh cận cảnh làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Choux",
+      "accepted_answers": [
+        "choux",
+        "ice choux",
+        "blue choux"
+      ],
+      "host_note": "Hero 5★ Warrior hệ Ice — góc cận làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_11_c1101.webp",
+      "reveal_focus": {
+        "xPct": 51.7,
+        "yPct": 61.8,
+        "zoom": 14.12
+      }
+    },
+    {
+      "id": "Q200_12",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Góc Cận Làm Mờ",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/blur_charles.png",
+      "question": "Nhìn góc ảnh cận cảnh làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Charles",
+      "accepted_answers": [
+        "charles",
+        "green charles",
+        "earth charles"
+      ],
+      "host_note": "Hero 5★ Knight hệ Earth — góc cận làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_12_c1027.webp",
+      "reveal_focus": {
+        "xPct": 36.3,
+        "yPct": 86.8,
+        "zoom": 3.87
+      }
+    },
+    {
+      "id": "Q200_13",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Góc Cận Làm Mờ",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/blur_school_nurse_yulha.png",
+      "question": "Nhìn góc ảnh cận cảnh làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "School Nurse Yulha",
+      "accepted_answers": [
+        "school nurse yulha",
+        "sn yulha",
+        "yulha y ta",
+        "nurse yulha"
+      ],
+      "host_note": "Yêu cầu gọi rõ phiên bản School Nurse Yulha — góc cận làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_13_c2131.webp",
+      "reveal_focus": {
+        "xPct": 86.8,
+        "yPct": 84.4,
+        "zoom": 3.78
+      }
+    },
+    {
+      "id": "Q200_14",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Góc Cận Làm Mờ",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/blur_vivian.png",
+      "question": "Nhìn góc ảnh cận cảnh làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Vivian",
+      "accepted_answers": [
+        "vivian",
+        "green vivian",
+        "earth vivian"
+      ],
+      "host_note": "Hero 5★ Mage hệ Earth — góc cận làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_14_c1088.webp",
+      "reveal_focus": {
+        "xPct": 20.2,
+        "yPct": 68,
+        "zoom": 3.87
+      }
+    },
+    {
+      "id": "Q200_15",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Góc Cận Làm Mờ",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/blur_landy.png",
+      "question": "Nhìn góc ảnh cận cảnh làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Landy",
+      "accepted_answers": [
+        "landy",
+        "green landy",
+        "earth landy"
+      ],
+      "host_note": "Hero 5★ Limited Ranger hệ Earth — góc cận làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_15_c1109.webp",
+      "reveal_focus": {
+        "xPct": 77.5,
+        "yPct": 90.8,
+        "zoom": 4.36
+      }
+    },
+    {
+      "id": "Q200_16",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Trang Bị Độc Quyền (EE)",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier200/ee_sigret.png",
+      "question": "Trang bị độc quyền (Exclusive Equipment) trong hình thuộc về Hero nào?",
+      "answer": "Sigret",
+      "accepted_answers": [
+        "sigret",
+        "ice sigret"
+      ],
+      "host_note": "EE của Sigret (cặp kính / Glass of Severance). Slot bổ sung chờ Host duyệt.",
+      "needs_host_review": true
+    },
+    {
+      "id": "Q200_17",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Trang Bị Độc Quyền (EE)",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier200/ee_yufine.png",
+      "question": "Trang bị độc quyền (Exclusive Equipment) trong hình thuộc về Hero nào?",
+      "answer": "Yufine",
+      "accepted_answers": [
+        "yufine",
+        "green yufine",
+        "earth yufine"
+      ],
+      "host_note": "EE của Yufine (vòng cổ / Dragon's Necklace). Slot bổ sung chờ Host duyệt.",
+      "needs_host_review": true
+    },
+    {
+      "id": "Q200_18",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Trang Bị Độc Quyền (EE)",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier200/ee_luluca.png",
+      "question": "Trang bị độc quyền (Exclusive Equipment) trong hình thuộc về Hero nào?",
+      "answer": "Luluca",
+      "accepted_answers": [
+        "luluca",
+        "ice luluca"
+      ],
+      "host_note": "EE của Luluca. Slot bổ sung chờ Host duyệt.",
+      "needs_host_review": true
+    },
+    {
+      "id": "Q200_19",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Trang Bị Độc Quyền (EE)",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier200/ee_pavel.png",
+      "question": "Trang bị độc quyền (Exclusive Equipment) trong hình thuộc về Hero nào?",
+      "answer": "Pavel",
+      "accepted_answers": [
+        "pavel",
+        "green pavel",
+        "earth pavel"
+      ],
+      "host_note": "EE của Pavel. Slot bổ sung chờ Host duyệt.",
+      "needs_host_review": true
+    },
+    {
+      "id": "Q200_20",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Cộng Đồng Creator",
+      "media_type": "image_creator",
+      "media_file": "media/round8/tier200/creator_ydcb.png",
+      "question": "Đây là YouTuber Epic Seven nào?",
+      "answer": "YDCB",
+      "accepted_answers": [
+        "ydcb",
+        "ydcb games",
+        "yd"
+      ],
+      "host_note": "Duy nhất 1 YouTuber trong toàn bộ bộ câu hỏi Vòng 8."
+    },
+    {
+      "id": "Q200_21",
+      "tier": 200,
+      "timer_sec": 16,
+      "category": "Toán Epic Seven",
+      "media_type": "math_anim",
+      "media_file": "anim/q200_21_speed_debuff",
+      "question": "Một Hero có 108 Base Speed, mang Speed Set (+25% Base Speed) và +45 Speed từ dòng phụ trang bị. Khi vào trận, Hero bị dính debuff Decrease Speed (-30%). Speed hiệu dụng lúc này là bao nhiêu?",
+      "answer": "126",
+      "accepted_answers": [
+        "126",
+        "126 speed",
+        "126 spd"
+      ],
+      "host_note": "Speed Set tính trên Base: 108 + (108 × 25%) + 45 = 108 + 27 + 45 = 180. Dính Decrease Speed (-30%): 180 × 0.7 = 126."
+    },
+    {
+      "id": "Q200_22",
+      "tier": 200,
+      "timer_sec": 16,
+      "category": "Toán Epic Seven",
+      "media_type": "math_anim",
+      "media_file": "anim/q200_22_cr_race",
+      "question": "Hero A có 210 Speed và bắt đầu ở 15% thanh Combat Readiness (CR); Hero B có 300 Speed và bắt đầu ở 0% CR (bỏ qua RNG Speed). Khi Hero B vừa chạm 100% CR, Hero A đang ở bao nhiêu % CR?",
+      "answer": "85%",
+      "accepted_answers": [
+        "85",
+        "85%",
+        "85% cr",
+        "85 cr"
+      ],
+      "host_note": "Khi B (300 Spd) chạy hết 100% CR, A (210 Spd) chạy thêm 210/300 × 100% = 70% CR -> 15% + 70% = 85%."
+    },
+    {
+      "id": "Q200_23",
+      "tier": 200,
+      "timer_sec": 16,
+      "category": "Toán Epic Seven",
+      "media_type": "math_anim",
+      "media_file": "anim/q200_23_atk_stack",
+      "question": "Một Hero có 3.000 Attack đang đồng thời có buff Increase Attack (+50%), Vigor (+30%) và bị dính debuff Decrease Attack (-50%). Attack hiệu dụng hiện tại của Hero là bao nhiêu?",
+      "answer": "3900",
+      "accepted_answers": [
+        "3900",
+        "3,900",
+        "3.900",
+        "3900 atk",
+        "3900 attack"
+      ],
+      "host_note": "Buff/debuff Attack cộng dồn tuyến tính trong E7: 3.000 × (1 + 0.5 + 0.3 - 0.5) = 3.000 × 1.3 = 3.900."
+    },
+    {
+      "id": "Q200_24",
+      "tier": 200,
+      "timer_sec": 16,
+      "category": "Toán Epic Seven",
+      "media_type": "math_anim",
+      "media_file": "anim/q200_24_eff_er_15",
+      "question": "Một kỹ năng có 100% tỉ lệ gây debuff từ Hero có 180% Effectiveness đánh vào mục tiêu có 150% Effect Resistance (không có hiệu ứng Bỏ qua Kháng). Xác suất dính debuff thực tế tối đa là bao nhiêu %?",
+      "answer": "85%",
+      "accepted_answers": [
+        "85",
+        "85%",
+        "85 phan tram"
+      ],
+      "host_note": "Bẫy 15% Kháng Tuyệt Đối (Absolute Resistance): min(85%, 100% + 180% - 150%) = 85%."
+    },
+    {
+      "id": "Q200_25",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier200/s3_straze.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
+      "answer": "Straze",
+      "accepted_answers": [
+        "straze"
+      ],
+      "host_note": "Boss Episode 2 — S3 Star Extinction (chuyển từ 400 SS xuống 200 SS)."
+    },
+    {
+      "id": "Q200_26",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Ảnh Pixel Hero",
+      "media_type": "image_pixel",
+      "media_file": "media/round8/tier200/pixel_avildred.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Arbiter Vildred",
+      "accepted_answers": [
+        "arbiter vildred",
+        "arby",
+        "a vildred",
+        "a.vildred",
+        "ml vildred"
+      ],
+      "host_note": "ML 5★ Dark Thief (Arby) — góc ảnh phóng to làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_26_c2007.webp",
+      "reveal_focus": {
+        "xPct": 69.4,
+        "yPct": 61.6,
+        "zoom": 3.47
+      }
+    },
+    {
+      "id": "Q200_27",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Lore Orbis",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Thành phố công nghệ cao của các búp bê máy (Automatic Dolls) ở lục địa Eureka tên là gì?",
+      "answer": "Politia",
+      "accepted_answers": [
+        "politia",
+        "thanh pho politia"
+      ],
+      "host_note": "Politia được Politis sáng lập tại Episode 3."
+    },
+    {
+      "id": "Q200_28",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Lore Orbis",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Thành phố tương lai không tì vết trong vũ trụ Moonlight — nơi diễn ra câu chuyện của Last Rider Krau và Operator Sigret — tên là gì?",
+      "answer": "Zero-Defects City",
+      "accepted_answers": [
+        "zero-defects city",
+        "zero defects city",
+        "zero defect city",
+        "zero-defect city"
+      ],
+      "host_note": "Thuộc Moonlight Theater: Zero-Defects City."
+    },
+    {
+      "id": "Q200_29",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Lore Orbis",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Nữ Người Thừa Kế (Heir) của Tinh Linh Vương Destina đã hy sinh trong trận chiến cuối cùng của Thế giới thứ 6 tên là gì?",
+      "answer": "Ruele",
+      "accepted_answers": [
+        "ruele",
+        "ruele of light"
+      ],
+      "host_note": "Ruele of Light, người bạn thân thiết của Ras và Judge Kise."
+    },
+    {
+      "id": "Q200_30",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Ảnh Pixel Hero",
+      "media_type": "image_pixel",
+      "media_file": "media/round8/tier200/pixel_maken.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Martial Artist Ken",
+      "accepted_answers": [
+        "martial artist ken",
+        "ml ken",
+        "ma ken",
+        "m.a.ken",
+        "maken"
+      ],
+      "host_note": "ML 5★ Dark Warrior (ML Ken) — góc ảnh phóng to làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_30_c2047.webp",
+      "reveal_focus": {
+        "xPct": 37.7,
+        "yPct": 70.5,
+        "zoom": 3.46
+      }
+    },
+    {
+      "id": "Q200_31",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Ảnh Pixel Hero",
+      "media_type": "image_pixel",
+      "media_file": "media/round8/tier200/pixel_tamarinne.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Tamarinne",
+      "accepted_answers": [
+        "tamarinne",
+        "tama",
+        "tamarine"
+      ],
+      "host_note": "Hero 5★ Soul Weaver hệ Fire (Idol) — góc ảnh phóng to làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_31_c1067.webp",
+      "reveal_focus": {
+        "xPct": 80.8,
+        "yPct": 45.6,
+        "zoom": 3.35
+      }
+    },
+    {
+      "id": "Q200_32",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Lore Orbis",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Tổ chức điều tra dị thường do Aramintha sáng lập, với các thành viên quen thuộc như Sez và Lots, có tên là gì?",
+      "answer": "Phantom CIC",
+      "accepted_answers": [
+        "phantom cic",
+        "phantom"
+      ],
+      "host_note": "Phantom CIC (Central Intelligence Center)."
+    },
+    {
+      "id": "Q200_33",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Hệ Thống Game",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Boss Hunt Azimanak rơi nguyên liệu chế tạo 3 bộ trang bị (Set) nào?",
+      "answer": "Immunity, Rage, Unity",
+      "accepted_answers": [
+        "immunity rage unity",
+        "immunity, rage, unity",
+        "rage immunity unity",
+        "unity rage immunity",
+        "immunity, unity, rage",
+        "immunity unity rage",
+        "rage, immunity, unity",
+        "rage, unity, immunity",
+        "rage unity immunity",
+        "unity, immunity, rage",
+        "unity immunity rage",
+        "unity, rage, immunity"
+      ],
+      "host_note": "Phải kể đủ cả 3 set: Immunity, Rage và Unity (không phân biệt thứ tự)."
+    },
+    {
+      "id": "Q200_34",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Kỹ Năng & Buff",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier200/buff_mindseye.png",
+      "question": "Buff độc quyền trong hình thuộc về Hero nào?",
+      "answer": "Alencia",
+      "accepted_answers": [
+        "alencia"
+      ],
+      "host_note": "Buff độc quyền Mind's Eye của Alencia (Hero 5★ Warrior hệ Earth)."
+    },
+    {
+      "id": "Q200_35",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Góc Cận Làm Mờ",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/blur_diene.png",
+      "question": "Nhìn góc ảnh cận cảnh làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Diene",
+      "accepted_answers": [
+        "diene",
+        "ice diene",
+        "blue diene"
+      ],
+      "host_note": "Hero 5★ Limited Soul Weaver hệ Ice — góc cận làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_35_c1076.webp",
+      "reveal_focus": {
+        "xPct": 55.4,
+        "yPct": 82.5,
+        "zoom": 3.73
+      }
+    },
+    {
+      "id": "Q200_36",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Nghe Nhạc OST",
+      "media_type": "audio_ost",
+      "media_file": "media/round8/tier200/ost_promise.mp3",
+      "question": "Nghe đoạn nhạc nền (OST) Epic Seven này và cho biết tên bài hát!",
+      "answer": "Promise",
+      "accepted_answers": [
+        "promise"
+      ],
+      "host_note": "OST chủ đề nổi tiếng của Epic Seven (Younha trình bày) — chuyển từ 400 SS xuống 200 SS."
+    },
+    {
+      "id": "Q200_37",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Hệ Thống Game",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Loại nguyên liệu nâng kỹ năng cấp cao màu đỏ từng tồn tại trong Epic Seven (tương đương 4 MolaGora thường, sau này đã bỏ để quy đổi) tên là gì?",
+      "answer": "MolaGoraGo",
+      "accepted_answers": [
+        "molagorago",
+        "mola gora go",
+        "molagora go"
+      ],
+      "host_note": "Kỷ niệm đời đầu E7: MolaGoraGo."
+    },
+    {
+      "id": "Q200_38",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Hệ Thống Game",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Chế tạo 1 món trang bị Lv.85 tại Xưởng Rèn (Steel Workshop) tốn bao nhiêu nguyên liệu Hunt?",
+      "answer": "55",
+      "accepted_answers": [
+        "55",
+        "55 nguyen lieu",
+        "55 mats"
+      ],
+      "host_note": "Hiện tại không còn nâng cấp giảm chi phí Xưởng Rèn; chế tạo đồ Lv.85 luôn tốn 55 nguyên liệu Hunt."
+    },
+    {
+      "id": "Q200_39",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Hệ Thống Game",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Vé đổi tên tài khoản (Nickname Change Ticket) trong Shop tốn bao nhiêu Skystone?",
+      "answer": "1200 Skystone",
+      "accepted_answers": [
+        "1200",
+        "1200 ss",
+        "1200 skystone",
+        "1,200",
+        "1.200"
+      ],
+      "host_note": "Giá niêm yết trong Shop là 1200 Skystone."
+    },
+    {
+      "id": "Q200_40",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Góc Cận Làm Mờ",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/blur_fceci.png",
+      "question": "Nhìn góc ảnh cận cảnh làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Fallen Cecilia",
+      "accepted_answers": [
+        "fallen cecilia",
+        "f ceci",
+        "f.ceci",
+        "fceci",
+        "fcc",
+        "ml cecilia"
+      ],
+      "host_note": "ML 5★ Dark Knight (FCC) — góc cận làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_40_c2002.webp",
+      "reveal_focus": {
+        "xPct": 76.5,
+        "yPct": 72,
+        "zoom": 4.13
+      }
+    },
+    {
+      "id": "Q200_41",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier200/s3_clarissa.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero 4★ này!",
+      "answer": "Clarissa",
+      "accepted_answers": [
+        "clarissa"
+      ],
+      "host_note": "Hero 4★ Ice Warrior — Clarissa (không trùng vòng trước).",
+      "needs_host_review": false
+    },
+    {
+      "id": "Q200_42",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Góc Cận Làm Mờ",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/blur_jkise.png",
+      "question": "Nhìn góc ảnh cận cảnh làm mờ và gọi tên Hero Epic Seven này!",
+      "answer": "Judge Kise",
+      "accepted_answers": [
+        "judge kise",
+        "j kise",
+        "j.kise",
+        "jkise",
+        "ml kise"
+      ],
+      "host_note": "ML 5★ Light Warrior (Judge Kise) — góc cận làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_42_c2006.webp",
+      "reveal_focus": {
+        "xPct": 41,
+        "yPct": 90.8,
+        "zoom": 3.85
+      }
+    },
+    {
+      "id": "Q200_43",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Zoom Cận Cảnh Artifact",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/zoom_arti_aurius.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ này và gọi tên Artifact Epic Seven!",
+      "answer": "Aurius",
+      "accepted_answers": [
+        "aurius"
+      ],
+      "host_note": "Artifact 4★ Knight chia sẻ sát thương nổi tiếng — góc ảnh phóng to làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_43_art5_6.webp",
+      "reveal_focus": {
+        "xPct": 29,
+        "yPct": 76.5,
+        "zoom": 3.35
+      }
+    },
+    {
+      "id": "Q200_44",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Zoom Cận Cảnh Artifact",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/zoom_arti_boss_dignity.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ này và gọi tên Artifact Epic Seven!",
+      "answer": "A Boss's Dignity",
+      "accepted_answers": [
+        "a boss's dignity",
+        "a boss dignity",
+        "boss dignity",
+        "boss's dignity"
+      ],
+      "host_note": "Artifact 5★ mới của Boss Arunka — thay thế R&L.",
+      "reveal_file": "media/round8/reveal/q200_44_art0251.webp",
+      "reveal_focus": {
+        "xPct": 71,
+        "yPct": 23.5,
+        "zoom": 3.35
+      }
+    },
+    {
+      "id": "Q200_45",
+      "tier": 200,
+      "timer_sec": 12,
+      "category": "Zoom Cận Cảnh Artifact",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier200/zoom_arti_uberius.png",
+      "question": "Nhìn góc ảnh phóng to làm mờ này và gọi tên Artifact Epic Seven!",
+      "answer": "Uberius's Tooth",
+      "accepted_answers": [
+        "uberius's tooth",
+        "uberius tooth",
+        "uberius",
+        "tooth"
+      ],
+      "host_note": "Artifact 5★ Warrior gây thêm sát thương xuyên giáp — góc ảnh phóng to làm mờ từ e7codex.",
+      "reveal_file": "media/round8/reveal/q200_45_art0030.webp",
+      "reveal_focus": {
+        "xPct": 71,
+        "yPct": 76.5,
+        "zoom": 3.35
+      }
+    },
+    {
+      "id": "Q400_01",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_singelica.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"It's time to tear them to pieces.\")",
+      "answer": "Sinful Angelica",
+      "accepted_answers": [
+        "sinful angelica",
+        "singelica",
+        "ml angelica"
+      ],
+      "host_note": "Hero ML 4★ Dark Soul Weaver — Sinful Angelica (không trùng vòng trước).",
+      "needs_host_review": false
+    },
+    {
+      "id": "Q400_02",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_taeyou.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Your interruption will grant you eternal sleep!\")",
+      "answer": "Taeyou",
+      "accepted_answers": [
+        "taeyou"
+      ],
+      "host_note": "Hero 5★ Ice Warrior — voice S3 clean từ e7codex."
+    },
+    {
+      "id": "Q400_03",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_lp_karin.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"Those who wish to surpass themselves must be willing to pay the price.\")",
+      "answer": "Last Piece Karin",
+      "accepted_answers": [
+        "last piece karin",
+        "lp karin",
+        "lpk"
+      ],
+      "host_note": "Hero ML 4★ Light Thief — Last Piece Karin (không trùng vòng trước).",
+      "needs_host_review": false
+    },
+    {
+      "id": "Q400_04",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_b_hwayoung.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Are you the punk who chased Tora away? Huh?\")",
+      "answer": "Bystander Hwayoung",
+      "accepted_answers": [
+        "bystander hwayoung",
+        "b hwayoung",
+        "b.hwayoung",
+        "ml hwayoung",
+        "bhwayoung"
+      ],
+      "host_note": "Phiên bản ML 5★ Dark Warrior của Hwayoung."
+    },
+    {
+      "id": "Q400_05",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_ih_achates.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"This whole plastic world is just waiting to be reshaped.\")",
+      "answer": "Infinite Horizon Achates",
+      "accepted_answers": [
+        "infinite horizon achates",
+        "ih achates",
+        "light achates"
+      ],
+      "host_note": "Hero ML 4★ Light Soul Weaver — Infinite Horizon Achates (không trùng vòng trước).",
+      "needs_host_review": false
+    },
+    {
+      "id": "Q400_06",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_opsig.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Initiating protocol. Beginning extermination.\")",
+      "answer": "Operator Sigret",
+      "accepted_answers": [
+        "operator sigret",
+        "op sigret",
+        "opsig",
+        "ml sigret"
+      ],
+      "host_note": "ML 5★ Dark Ranger (OpSig) — voice S3 clean từ e7codex."
+    },
+    {
+      "id": "Q400_07",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_tmluluca.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"This is just perfect! I've been waiting to try out these new clothes!\")",
+      "answer": "Top Model Luluca",
+      "accepted_answers": [
+        "top model luluca",
+        "tm luluca",
+        "tomoca",
+        "ml luluca"
+      ],
+      "host_note": "ML 5★ Dark Mage (Tomoca) — voice S3 clean từ e7codex."
+    },
+    {
+      "id": "Q400_08",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_ccharles.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"The end is a new beginning!\")",
+      "answer": "Closer Charles",
+      "accepted_answers": [
+        "closer charles",
+        "c charles",
+        "ml charles"
+      ],
+      "host_note": "ML 5★ Dark Thief — voice S3 clean từ e7codex."
+    },
+    {
+      "id": "Q400_09",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_dilibet.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Let me give you a makeover! You'll look prettier after this!\")",
+      "answer": "Designer Lilibet",
+      "accepted_answers": [
+        "designer lilibet",
+        "dilibet",
+        "d lilibet",
+        "ml lilibet"
+      ],
+      "host_note": "ML 5★ Dark Warrior (Dilibet) — voice S3 clean từ e7codex."
+    },
+    {
+      "id": "Q400_10",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_flidica.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"I'm never going back! Stop chasing me!\")",
+      "answer": "Faithless Lidica",
+      "accepted_answers": [
+        "faithless lidica",
+        "flidica",
+        "f lidica",
+        "ml lidica"
+      ],
+      "host_note": "ML 5★ Light Ranger (FLidica) — voice S3 clean từ e7codex."
+    },
+    {
+      "id": "Q400_11",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_pm_furious.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"You're not getting out of here alive.\")",
+      "answer": "Peacemaker Furious",
+      "accepted_answers": [
+        "peacemaker furious",
+        "pm furious",
+        "ml furious"
+      ],
+      "host_note": "Hero ML 4★ Light Ranger — Peacemaker Furious (không trùng vòng trước).",
+      "needs_host_review": false
+    },
+    {
+      "id": "Q400_12",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_ssvivian.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"By the majesty of nature, be humbled!\")",
+      "answer": "Sylvan Sage Vivian",
+      "accepted_answers": [
+        "sylvan sage vivian",
+        "ss vivian",
+        "s vivian",
+        "ml vivian"
+      ],
+      "host_note": "ML 5★ Light Mage (S.Vivian) — voice S3 clean từ e7codex."
+    },
+    {
+      "id": "Q400_13",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_db_senya.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Like I promised, I'll stand by your side until death do us part.\")",
+      "answer": "Dragon Bride Senya",
+      "accepted_answers": [
+        "dragon bride senya",
+        "db senya",
+        "dbsenya",
+        "ml senya",
+        "bride senya"
+      ],
+      "host_note": "ML 5★ Light Knight. Slot bổ sung chờ Host duyệt.",
+      "needs_host_review": true
+    },
+    {
+      "id": "Q400_14",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_as_flan.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"There's no use fighting it. You've already been reeled in.\")",
+      "answer": "Afternoon Soak Flan",
+      "accepted_answers": [
+        "afternoon soak flan",
+        "as flan",
+        "asflan",
+        "fire flan",
+        "summer flan"
+      ],
+      "host_note": "Limited 5★ Fire Ranger. Slot bổ sung chờ Host duyệt.",
+      "needs_host_review": true
+    },
+    {
+      "id": "Q400_15",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_bmhaste.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Is that all you're capable of? Then you're better off dead.\")",
+      "answer": "Blood Moon Haste",
+      "accepted_answers": [
+        "blood moon haste",
+        "bm haste",
+        "bmh",
+        "ml haste"
+      ],
+      "host_note": "ML 5★ Dark Soul Weaver (BM Haste) — voice S3 clean từ e7codex."
+    },
+    {
+      "id": "Q400_16",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_c_zerato.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"I'll do everything I can.\")",
+      "answer": "Champion Zerato",
+      "accepted_answers": [
+        "champion zerato",
+        "c zerato",
+        "czerato",
+        "ml zerato"
+      ],
+      "host_note": "Hero ML 4★ Dark Mage — Champion Zerato (không trùng vòng trước).",
+      "needs_host_review": false
+    },
+    {
+      "id": "Q400_17",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Lore Vũ Trụ",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Vị thần Mặt Trời — anh em song sinh đối lập với Nữ thần Diche, kẻ đã tạo ra Archdemon tấn công thế giới Orbis — tên là gì?",
+      "answer": "Ilryos",
+      "accepted_answers": [
+        "ilryos",
+        "god ilryos"
+      ],
+      "host_note": "Ilryos là vị thần hủy diệt muốn kéo Diche rời khỏi Orbis. (Đã hoán đổi từ Q600_33 xuống Q400_17 để nhường slot 600 cho OST tiếng Hàn)."
+    },
+    {
+      "id": "Q400_18",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Nhạc OST",
+      "media_type": "audio_ost",
+      "media_file": "media/round8/tier400/ost_desperate.mp3",
+      "question": "Nghe đoạn nhạc nền (OST) Epic Seven này và cho biết tên bài hát!",
+      "answer": "Desperate",
+      "accepted_answers": [
+        "desperate"
+      ],
+      "host_note": "OST chủ đề E7WC 2022 (Raon trình bày)."
+    },
+    {
+      "id": "Q400_19",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Nhạc OST",
+      "media_type": "audio_ost",
+      "media_file": "media/round8/tier400/ost_frozen_eclipse.mp3",
+      "question": "Nghe đoạn nhạc nền (OST) Epic Seven này và cho biết tên bài hát!",
+      "answer": "Frozen Eclipse",
+      "accepted_answers": [
+        "frozen eclipse"
+      ],
+      "host_note": "OST chủ đề E7WC 2024."
+    },
+    {
+      "id": "Q400_20",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Chủ Đề Đặc Biệt",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Hero 5★ đầu tiên trong lịch sử Epic Seven sở hữu cơ chế \"Extinction\" (tiêu diệt mục tiêu và cấm hồi sinh vĩnh viễn) là ai?",
+      "answer": "Lilibet",
+      "accepted_answers": [
+        "lilibet",
+        "green lilibet",
+        "earth lilibet"
+      ],
+      "host_note": "Lilibet hệ Earth ra mắt để khắc chế Arbiter Vildred. (Đã hoán đổi từ Q600_43 xuống Q400_20 để nhường slot 600 cho OST tiếng Hàn)."
+    },
+    {
+      "id": "Q400_21",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Chủ Đề Đặc Biệt",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Quán rượu quen thuộc ở màn hình sảnh chính (Lobby) do Garo làm chủ tên chính thức là gì?",
+      "answer": "World's End Pub",
+      "accepted_answers": [
+        "world's end pub",
+        "worlds end pub",
+        "world end pub"
+      ],
+      "host_note": "World's End Pub — nơi các Hero ngồi quanh bàn ăn. (Đã hoán đổi từ Q600_44 xuống Q400_21 để nhường slot 600 cho OST tiếng Hàn)."
+    },
+    {
+      "id": "Q400_22",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Tên S3",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Kỹ năng S3 mang tên \"Busted!\" thuộc về Hero nào?",
+      "answer": "Moro",
+      "accepted_answers": [
+        "moro"
+      ],
+      "host_note": "S3 \"Busted!\" của Moro (theo danh sách chốt của Host)."
+    },
+    {
+      "id": "Q400_23",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Tên S3",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Kỹ năng S3 mang tên \"Fanatic Ball\" thuộc về Hero nào?",
+      "answer": "Sea Phantom Politis",
+      "accepted_answers": [
+        "sea phantom politis",
+        "spp",
+        "sp politis",
+        "sppolitis",
+        "ml politis"
+      ],
+      "host_note": "Chấp nhận Sea Phantom Politis hoặc viết tắt SPP / ML Politis."
+    },
+    {
+      "id": "Q400_24",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Icon Kỹ Năng",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier400/icon_skill_aravi.png",
+      "question": "Biểu tượng kỹ năng (Skill Icon) này thuộc về Hero nào?",
+      "answer": "Apocalypse Ravi",
+      "accepted_answers": [
+        "apocalypse ravi",
+        "aravi",
+        "a ravi",
+        "a.ravi",
+        "ml ravi"
+      ],
+      "host_note": "Icon kỹ năng S3 của Apocalypse Ravi (ML 5★ Dark Warrior)."
+    },
+    {
+      "id": "Q400_25",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Icon Kỹ Năng",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier400/icon_skill_belian.png",
+      "question": "Biểu tượng kỹ năng (Skill Icon) này thuộc về Hero nào?",
+      "answer": "Belian",
+      "accepted_answers": [
+        "belian"
+      ],
+      "host_note": "Icon kỹ năng S3 của Belian (ML 5★ Light Knight)."
+    },
+    {
+      "id": "Q400_26",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Tên S3",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Kỹ năng S3 mang tên \"Mirror of the Abyss\" thuộc về Hero nào?",
+      "answer": "Witch of the Mere Tenebria",
+      "accepted_answers": [
+        "witch of the mere tenebria",
+        "w.tenebria",
+        "w tenebria",
+        "wm tenebria",
+        "wmtenebria",
+        "witch tenebria"
+      ],
+      "host_note": "Chấp nhận Witch of the Mere Tenebria / W.Tenebria."
+    },
+    {
+      "id": "Q400_27",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Tên S3",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Kỹ năng S3 mang tên \"Clumsy Finish\" thuộc về Hero nào?",
+      "answer": "Rinak",
+      "accepted_answers": [
+        "rinak"
+      ],
+      "host_note": "S3 của Rinak là Clumsy Finish."
+    },
+    {
+      "id": "Q400_28",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Tên S3",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Kỹ năng S3 mang tên \"Inescapable Demise\" thuộc về Hero nào?",
+      "answer": "Hecate",
+      "accepted_answers": [
+        "hecate"
+      ],
+      "host_note": "S3 của Hecate là Inescapable Demise."
+    },
+    {
+      "id": "Q400_29",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Tên S3",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Kỹ năng S3 mang tên \"Endless Darkness\" thuộc về Hero nào?",
+      "answer": "Shepherd of the Dark Diene",
+      "accepted_answers": [
+        "shepherd of the dark diene",
+        "s.diene",
+        "s diene",
+        "ml diene",
+        "dark diene",
+        "shepherd diene"
+      ],
+      "host_note": "Chấp nhận Shepherd of the Dark Diene / S.Diene / ML Diene."
+    },
+    {
+      "id": "Q400_30",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Tên S3",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Kỹ năng S3 mang tên \"The Caress of Mercy\" thuộc về Hero nào?",
+      "answer": "Lady of the Scales",
+      "accepted_answers": [
+        "lady of the scales",
+        "l.o.t.s",
+        "lady scales"
+      ],
+      "host_note": "S3 của Lady of the Scales là The Caress of Mercy. (Đã bỏ auto-match 'lots' để tránh trùng tướng 4★ Lots; MC có thể duyệt tay nếu ghi rõ viết tắt LotS.)"
+    },
+    {
+      "id": "Q400_31",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Icon Kỹ Năng",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier400/icon_skill_clilias.png",
+      "question": "Biểu tượng kỹ năng (Skill Icon) này thuộc về Hero nào?",
+      "answer": "Conqueror Lilias",
+      "accepted_answers": [
+        "conqueror lilias",
+        "clilias",
+        "c lilias",
+        "c.lilias",
+        "ml lilias"
+      ],
+      "host_note": "Icon kỹ năng S3 của Conqueror Lilias (ML 5★ Light Warrior)."
+    },
+    {
+      "id": "Q400_32",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Icon Kỹ Năng",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier400/icon_skill_jenua.png",
+      "question": "Biểu tượng kỹ năng (Skill Icon) này thuộc về Hero nào?",
+      "answer": "Jenua",
+      "accepted_answers": [
+        "jenua",
+        "fire jenua"
+      ],
+      "host_note": "Icon nội tại S2 của Jenua (5★ Fire Thief)."
+    },
+    {
+      "id": "Q400_33",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Đoán Icon Kỹ Năng",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier400/icon_skill_ml_kawerik.png",
+      "question": "Biểu tượng kỹ năng (Skill Icon) này thuộc về Hero nào?",
+      "answer": "Mediator Kawerik",
+      "accepted_answers": [
+        "mediator kawerik",
+        "ml kawerik",
+        "handguy",
+        "hand guy",
+        "m.kawerik"
+      ],
+      "host_note": "Icon kỹ năng S3 của Mediator Kawerik (ML 5★ Dark Warrior)."
+    },
+    {
+      "id": "Q400_34",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Toán Epic Seven",
+      "media_type": "math_anim",
+      "media_file": "anim/q400_34_def_pen_formula",
+      "question": "Theo công thức giảm sát thương của Epic Seven (1 / (1 + Def / 300)), một mục tiêu có 1.800 Defense trúng đòn đánh xuyên 50% Defense. Lượng sát thương mục tiêu phải chịu bằng bao nhiêu % so với sát thương gốc trước Defense?",
+      "answer": "25%",
+      "accepted_answers": [
+        "25",
+        "25%",
+        "25 phan tram"
+      ],
+      "host_note": "Def sau xuyên 50% = 1.800 × 0.5 = 900. Hệ số sát thương = 1 / (1 + 900/300) = 1 / 4 = 25%."
+    },
+    {
+      "id": "Q400_35",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Toán Epic Seven",
+      "media_type": "math_anim",
+      "media_file": "anim/q400_35_zio_speed_rng",
+      "question": "Zio có 270 Speed (nội tại +20% CR đầu trận). Tính cả trường hợp xấu nhất của Speed RNG 5% (Zio được +5% CR, đối thủ +0% CR), Hero đối thủ cần tối thiểu bao nhiêu Speed để CHẮC CHẮN 100% đi trước Zio?",
+      "answer": "360",
+      "accepted_answers": [
+        "360",
+        "360 speed",
+        "360 spd"
+      ],
+      "host_note": "Zio bắt đầu ở 20% + 5% = 25% CR -> chỉ cần chạy 75% CR. Speed đối thủ cần = 270 / 0.75 = 360."
+    },
+    {
+      "id": "Q400_36",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Toán Epic Seven",
+      "media_type": "math_anim",
+      "media_file": "anim/q400_36_element_miss_crit",
+      "question": "Một Hero hệ Fire có 80% Critical Hit Chance đánh vào mục tiêu hệ Ice (bất lợi khắc hệ: 50% tỉ lệ bị Miss, không có Anti-Crit). Xác suất để đòn đánh đó vừa KHÔNG bị Miss vừa nổ Chí mạng là bao nhiêu %?",
+      "answer": "40%",
+      "accepted_answers": [
+        "40",
+        "40%",
+        "40 phan tram"
+      ],
+      "host_note": "Đánh ngược hệ có 50% không bị Miss (Miss không thể Crit). Xác suất trúng & Crit = 50% × 80% = 40%."
+    },
+    {
+      "id": "Q400_37",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Lore Orbis",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Nữ hoàng tiền nhiệm của vương quốc Winterberg — mẹ ruột của Cecilia và là người từng săn rồng khét tiếng — tên là gì?",
+      "answer": "Francesca",
+      "accepted_answers": [
+        "francesca",
+        "queen francesca"
+      ],
+      "host_note": "Nhân vật cốt lõi trong cốt truyện Episode 3 (Winterberg & Wintenberg)."
+    },
+    {
+      "id": "Q400_38",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Lore Orbis",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Thực thể hỗn mang ngoài vũ trụ gắn liền với những viên Đá Đỏ (Red Stone) gây ra lời nguyền ở Episode 3 tên là gì?",
+      "answer": "Tiwig",
+      "accepted_answers": [
+        "tiwig"
+      ],
+      "host_note": "Thực thể Tiwig thao túng các thế lực ở Eureka."
+    },
+    {
+      "id": "Q400_39",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_g_purrgis.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"Charge!\")",
+      "answer": "General Purrgis",
+      "accepted_answers": [
+        "general purrgis",
+        "g purrgis",
+        "gpurrgis",
+        "ml purrgis"
+      ],
+      "host_note": "Hero ML 4★ Light Warrior — General Purrgis (không trùng vòng trước).",
+      "needs_host_review": false
+    },
+    {
+      "id": "Q400_40",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Lore Orbis",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Tuyến truyện Moonlight Theater lấy bối cảnh thế giới thời trang rực rỡ với các nhà thiết kế và người mẫu cạnh tranh trên sàn diễn có tên là gì?",
+      "answer": "Runway Fighter",
+      "accepted_answers": [
+        "runway fighter"
+      ],
+      "host_note": "Moonlight Theater: Runway Fighter (thay Fallen Land để không trùng câu V1)."
+    },
+    {
+      "id": "Q400_41",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Lore Orbis",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Lục địa phương Đông — bối cảnh chính của Episode 4 với các kiếm khách và Tứ Mùa Kiếm — có tên là gì?",
+      "answer": "Natalon",
+      "accepted_answers": [
+        "natalon",
+        "luc dia natalon"
+      ],
+      "host_note": "Lục địa Natalon ở Episode 4. Slot bổ sung chờ Host duyệt.",
+      "needs_host_review": true
+    },
+    {
+      "id": "Q400_42",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Buff Độc Quyền",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Buff độc quyền \"Daydream\" (giúp gây thêm hiệu ứng ngẫu nhiên và chặn Focus của địch) thuộc về Hero nào?",
+      "answer": "Solitaria of the Snow",
+      "accepted_answers": [
+        "solitaria",
+        "solitaria of the snow",
+        "ml eda"
+      ],
+      "host_note": "Chấp nhận Solitaria hoặc Solitaria of the Snow."
+    },
+    {
+      "id": "Q400_43",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Buff Độc Quyền",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Buff độc quyền \"Deity\" (giảm sát thương nhận vào và cường hóa kỹ năng S1) thuộc về Hero nào?",
+      "answer": "Zio",
+      "accepted_answers": [
+        "zio"
+      ],
+      "host_note": "Lưu ý quy tắc đề bài: KHÔNG ghi gợi ý \"ML 5★\" trong câu hỏi."
+    },
+    {
+      "id": "Q400_44",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Kỷ Lục Trang Bị",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Trên lý thuyết, chỉ số dòng phụ (Substat) Speed tối đa có thể đạt được trên 1 món trang bị Lv.90 (Reforged) là bao nhiêu?",
+      "answer": "34",
+      "accepted_answers": [
+        "34",
+        "34 speed",
+        "34 spd"
+      ],
+      "host_note": "Base 5 + 5 lần penta-roll 5 = 30, cộng +4 từ Reforge Lv.90 = 34 Speed."
+    },
+    {
+      "id": "Q400_45",
+      "tier": 400,
+      "timer_sec": 15,
+      "category": "Nghe Audio S3",
+      "media_type": "audio_s3",
+      "media_file": "media/round8/tier400/s3_zahhak.mp3",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Death comes at unexpected moments.\")",
+      "answer": "Zahhak",
+      "accepted_answers": [
+        "zahhak"
+      ],
+      "host_note": "Hero 5★ Earth Warrior — voice S3 clean từ e7codex."
+    },
+    {
+      "id": "Q600_01",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_bromann.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Benevolent Romann",
+      "accepted_answers": [
+        "benevolent romann",
+        "bromann",
+        "b romann",
+        "b.romann",
+        "ml romann"
+      ],
+      "host_note": "ML 4★ Light Mage (Bromann) — góc chi tiết cực khó (không lộ mặt).",
+      "reveal_file": "media/round8/reveal/q600_01_c2043.webp",
+      "reveal_focus": {
+        "xPct": 31.1,
+        "yPct": 76.3,
+        "zoom": 4.8
+      }
+    },
+    {
+      "id": "Q600_02",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_badcat_armin.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Bad Cat Armin",
+      "accepted_answers": [
+        "bad cat armin",
+        "badcat armin",
+        "bc armin",
+        "dark armin"
+      ],
+      "host_note": "ML 4★ Dark Warrior (Bad Cat Armin) — góc chi tiết cực khó.",
+      "reveal_file": "media/round8/reveal/q600_02_c6008.webp",
+      "reveal_focus": {
+        "xPct": 65.3,
+        "yPct": 64.8,
+        "zoom": 4.8
+      }
+    },
+    {
+      "id": "Q600_03",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_cm_rin.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Crescent Moon Rin",
+      "accepted_answers": [
+        "crescent moon rin",
+        "cm rin",
+        "c.m.rin",
+        "ml rin"
+      ],
+      "host_note": "ML 4★ Dark Thief (CM Rin) — góc chi tiết cực khó.",
+      "reveal_file": "media/round8/reveal/q600_03_c2054.webp",
+      "reveal_focus": {
+        "xPct": 17.1,
+        "yPct": 58.8,
+        "zoom": 4.8
+      }
+    },
+    {
+      "id": "Q600_04",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_rw_leo.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Roaming Warrior Leo",
+      "accepted_answers": [
+        "roaming warrior leo",
+        "rw leo",
+        "ml leo"
+      ],
+      "host_note": "ML 4★ Dark Ranger (RW Leo) — góc chi tiết cực khó.",
+      "reveal_file": "media/round8/reveal/q600_04_c2029.webp",
+      "reveal_focus": {
+        "xPct": 57.9,
+        "yPct": 59.1,
+        "zoom": 4.8
+      }
+    },
+    {
+      "id": "Q600_05",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_melany.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Melany",
+      "accepted_answers": [
+        "melany"
+      ],
+      "host_note": "Hero 3★ Fire Warrior (Melany) — góc chi tiết siêu khó.",
+      "reveal_file": "media/round8/reveal/q600_05_c3121.webp",
+      "reveal_focus": {
+        "xPct": 43,
+        "yPct": 64.8,
+        "zoom": 5
+      }
+    },
+    {
+      "id": "Q600_06",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_mui.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Mui",
+      "accepted_answers": [
+        "mui"
+      ],
+      "host_note": "Hero 5★ Earth Warrior (Mui) — góc chi tiết cực khó.",
+      "reveal_file": "media/round8/reveal/q600_06_c1044.webp",
+      "reveal_focus": {
+        "xPct": 63.5,
+        "yPct": 57.3,
+        "zoom": 3.24
+      }
+    },
+    {
+      "id": "Q600_07",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_suthan.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Suthan",
+      "accepted_answers": [
+        "suthan"
+      ],
+      "host_note": "Hero 3★ Fire Mage (Suthan) — đã nới góc zoom vừa tầm khó 600 SS.",
+      "reveal_file": "media/round8/reveal/q600_07_c3155.webp",
+      "reveal_focus": {
+        "xPct": 42.4,
+        "yPct": 39.2,
+        "zoom": 4
+      }
+    },
+    {
+      "id": "Q600_08",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_ikha.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Inferno Khawazu",
+      "accepted_answers": [
+        "inferno khawazu",
+        "i khawazu",
+        "ml khawazu",
+        "ricardo"
+      ],
+      "host_note": "ML 4★ Dark Warrior (Inferno Khawazu) — góc chi tiết cực khó.",
+      "reveal_file": "media/round8/reveal/q600_08_c2085.webp",
+      "reveal_focus": {
+        "xPct": 68.5,
+        "yPct": 62.2,
+        "zoom": 4.8
+      }
+    },
+    {
+      "id": "Q600_09",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_yoonryoung.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Yoonryoung",
+      "accepted_answers": [
+        "yoonryoung"
+      ],
+      "host_note": "Hero 3★ Light Knight (Yoonryoung) — góc chi tiết siêu khó.",
+      "reveal_file": "media/round8/reveal/q600_09_c3134.webp",
+      "reveal_focus": {
+        "xPct": 22.1,
+        "yPct": 65.3,
+        "zoom": 5
+      }
+    },
+    {
+      "id": "Q600_10",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_orte.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Orte",
+      "accepted_answers": [
+        "orte"
+      ],
+      "host_note": "Hero 3★ Earth Thief (Orte) — góc chi tiết siêu khó.",
+      "reveal_file": "media/round8/reveal/q600_10_c3133.webp",
+      "reveal_focus": {
+        "xPct": 55.8,
+        "yPct": 58.6,
+        "zoom": 5
+      }
+    },
+    {
+      "id": "Q600_11",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_wsilk.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Wanderer Silk",
+      "accepted_answers": [
+        "wanderer silk",
+        "w silk",
+        "ml silk"
+      ],
+      "host_note": "ML 4★ Light Ranger (Wanderer Silk) — góc chi tiết cực khó.",
+      "reveal_file": "media/round8/reveal/q600_11_c2004.webp",
+      "reveal_focus": {
+        "xPct": 10.2,
+        "yPct": 64.5,
+        "zoom": 4.8
+      }
+    },
+    {
+      "id": "Q600_12",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_romann.png",
+      "question": "Nhìn mảnh ảnh phóng to cực khó này và gọi chính xác tên Hero!",
+      "answer": "Romann",
+      "accepted_answers": [
+        "romann",
+        "ice romann",
+        "blue romann"
+      ],
+      "host_note": "Hero 4★ Ice Mage (Romann thường — không phải ML) — góc chi tiết siêu khó.",
+      "reveal_file": "media/round8/reveal/q600_12_c1043.webp",
+      "reveal_focus": {
+        "xPct": 43.1,
+        "yPct": 90.3,
+        "zoom": 5
+      }
+    },
+    {
+      "id": "Q600_13",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Đoán 1 Icon Skill",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier600/icon_skill_zerato.png",
+      "question": "Biểu tượng kỹ năng (Skill Icon) đơn lẻ này thuộc về Hero nào?",
+      "answer": "Zerato",
+      "accepted_answers": [
+        "zerato",
+        "ice zerato",
+        "blue zerato"
+      ],
+      "host_note": "Icon S2 của Zerato (4★ Ice Mage thường)."
+    },
+    {
+      "id": "Q600_14",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Đoán 1 Icon Skill",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier600/icon_skill_ssachates.png",
+      "question": "Biểu tượng kỹ năng (Skill Icon) đơn lẻ này thuộc về Hero nào?",
+      "answer": "Shooting Star Achates",
+      "accepted_answers": [
+        "shooting star achates",
+        "ss achates",
+        "ssa",
+        "ml achates"
+      ],
+      "host_note": "Icon S2 của Shooting Star Achates (hero niche ít gặp)."
+    },
+    {
+      "id": "Q600_15",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Đoán 1 Icon Skill",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier600/icon_skill_maya.png",
+      "question": "Biểu tượng kỹ năng (Skill Icon) đơn lẻ này thuộc về Hero nào?",
+      "answer": "Maya",
+      "accepted_answers": [
+        "maya",
+        "fire maya"
+      ],
+      "host_note": "Icon S2 của Maya (4★ Fire Knight thường)."
+    },
+    {
+      "id": "Q600_16",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Đoán 1 Icon Skill",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier600/icon_skill_dingo.png",
+      "question": "Biểu tượng kỹ năng (Skill Icon) đơn lẻ này thuộc về Hero nào?",
+      "answer": "Dingo",
+      "accepted_answers": [
+        "dingo",
+        "fire dingo"
+      ],
+      "host_note": "Icon S2 của Dingo (4★ Fire Warrior thường — không phải Blaze Dingo)."
+    },
+    {
+      "id": "Q600_17",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Đoán 1 Icon Skill",
+      "media_type": "image_icon",
+      "media_file": "media/round8/tier600/icon_skill_khawana.png",
+      "question": "Biểu tượng kỹ năng (Skill Icon) đơn lẻ này thuộc về Hero nào?",
+      "answer": "Khawana",
+      "accepted_answers": [
+        "khawana",
+        "fire khawana"
+      ],
+      "host_note": "Icon S2 của Khawana (Fire 4★ Thief)."
+    },
+    {
+      "id": "Q600_18",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Artifact",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_arti_alabastron.png",
+      "question": "Nhìn góc ảnh phóng to cực khó này và gọi tên Artifact Epic Seven!",
+      "answer": "Alabastron",
+      "accepted_answers": [
+        "alabastron"
+      ],
+      "host_note": "Artifact 5★ Thief niche (đi kèm Kise/Assassin Coli).",
+      "reveal_file": "media/round8/reveal/q600_18_art0089.webp",
+      "reveal_focus": {
+        "xPct": 26.7,
+        "yPct": 77.9,
+        "zoom": 3.94
+      }
+    },
+    {
+      "id": "Q600_19",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Artifact",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_arti_circus_fantasia.png",
+      "question": "Nhìn góc ảnh phóng to cực khó này và gọi tên Artifact Epic Seven!",
+      "answer": "Circus Fantasia",
+      "accepted_answers": [
+        "circus fantasia"
+      ],
+      "host_note": "Artifact 5★ Warrior niche (đi kèm Mui).",
+      "reveal_file": "media/round8/reveal/q600_19_art0100.webp",
+      "reveal_focus": {
+        "xPct": 73.3,
+        "yPct": 22.1,
+        "zoom": 3.94
+      }
+    },
+    {
+      "id": "Q600_20",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Artifact",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_arti_cradle_of_life.png",
+      "question": "Nhìn góc ảnh phóng to cực khó này và gọi tên Artifact Epic Seven!",
+      "answer": "Cradle of Life",
+      "accepted_answers": [
+        "cradle of life",
+        "cradle"
+      ],
+      "host_note": "Artifact 5★ Warrior niche (gây debuff ngẫu nhiên khi đánh S1).",
+      "reveal_file": "media/round8/reveal/q600_20_art0093.webp",
+      "reveal_focus": {
+        "xPct": 73.3,
+        "yPct": 77.9,
+        "zoom": 3.94
+      }
+    },
+    {
+      "id": "Q600_21",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Artifact",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_arti_steadfast.png",
+      "question": "Nhìn góc ảnh phóng to cực khó này và gọi tên Artifact Epic Seven!",
+      "answer": "Steadfast Gatekeeper",
+      "accepted_answers": [
+        "steadfast gatekeeper"
+      ],
+      "host_note": "Artifact cực niche (4★) — góc phóng to siêu khó từ e7codex.",
+      "reveal_file": "media/round8/reveal/q600_21_art0073.webp",
+      "reveal_focus": {
+        "xPct": 24.6,
+        "yPct": 79.3,
+        "zoom": 4.72
+      }
+    },
+    {
+      "id": "Q600_22",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Artifact",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_arti_shepherds.png",
+      "question": "Nhìn góc ảnh phóng to cực khó này và gọi tên Artifact Epic Seven!",
+      "answer": "Shepherds of Chaos",
+      "accepted_answers": [
+        "shepherds of chaos",
+        "shepherd of chaos"
+      ],
+      "host_note": "Artifact 5★ Thief niche (đi kèm Kayron).",
+      "reveal_file": "media/round8/reveal/q600_22_art0060.webp",
+      "reveal_focus": {
+        "xPct": 26.7,
+        "yPct": 77.9,
+        "zoom": 3.94
+      }
+    },
+    {
+      "id": "Q600_23",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Artifact",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_arti_knowledge_seed.png",
+      "question": "Nhìn góc ảnh phóng to cực khó này và gọi tên Artifact Epic Seven!",
+      "answer": "Knowledge Seed",
+      "accepted_answers": [
+        "knowledge seed"
+      ],
+      "host_note": "Artifact 5★ Mage niche (đi kèm Politis).",
+      "reveal_file": "media/round8/reveal/q600_23_art0126.webp",
+      "reveal_focus": {
+        "xPct": 73.3,
+        "yPct": 77.9,
+        "zoom": 3.94
+      }
+    },
+    {
+      "id": "Q600_24",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Artifact",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_arti_music_box.png",
+      "question": "Nhìn góc ảnh phóng to cực khó này và gọi tên Artifact Epic Seven!",
+      "answer": "Nostalgic Music Box",
+      "accepted_answers": [
+        "nostalgic music box",
+        "music box"
+      ],
+      "host_note": "Artifact 5★ Soul Weaver niche (đi kèm Elena/Ray).",
+      "reveal_file": "media/round8/reveal/q600_24_art0148.webp",
+      "reveal_focus": {
+        "xPct": 26.7,
+        "yPct": 22.1,
+        "zoom": 3.94
+      }
+    },
+    {
+      "id": "Q600_25",
+      "tier": 600,
+      "timer_sec": 22,
+      "category": "Toán & Cơ Chế",
+      "media_type": "math_anim",
+      "media_file": "anim/q600_25_def_mitigation_chain",
+      "question": "Một mục tiêu có 1.000 Defense đang có buff Increase Defense (+60%) và bị debuff Decrease Defense (-70%), rồi trúng đòn đánh xuyên 50% Defense có sát thương gốc trước Defense là 10.000. Dùng công thức 1 / (1 + Def / 300), mục tiêu nhận bao nhiêu sát thương?",
+      "answer": "4000",
+      "accepted_answers": [
+        "4000",
+        "4,000",
+        "4.000",
+        "4000 dmg",
+        "4000 hp"
+      ],
+      "host_note": "Def = 1.000 × (1 + 0.6 - 0.7) = 900. Xuyên 50% -> 450 Def. Hệ số = 1 / (1 + 450/300) = 1 / 2.5 = 40%. Sát thương = 10.000 × 40% = 4.000."
+    },
+    {
+      "id": "Q600_26",
+      "tier": 600,
+      "timer_sec": 22,
+      "category": "Toán & Cơ Chế",
+      "media_type": "math_anim",
+      "media_file": "anim/q600_26_lifesteal_tsurin_cap",
+      "question": "Một Hero mang Lifesteal Set (20%) và Sigurd Scythe +30 (+50% hút máu khi dưới 50% HP) đang còn 40% HP. Đòn đánh lẽ ra gây 18.000 sát thương, nhưng trúng Tempest Surin có 10.000 Max HP (nội tại giới hạn sát thương tối đa 51% Max HP/đòn). Hero tấn công hồi bao nhiêu HP?",
+      "answer": "3570",
+      "accepted_answers": [
+        "3570",
+        "3,570",
+        "3.570",
+        "3570 hp"
+      ],
+      "host_note": "T.Surin chặn sát thương tối đa 51% × 10.000 = 5.100. Tổng hút máu = 20% + 50% = 70% -> hồi 5.100 × 70% = 3.570 HP."
+    },
+    {
+      "id": "Q600_27",
+      "tier": 600,
+      "timer_sec": 22,
+      "category": "Toán & Cơ Chế",
+      "media_type": "math_anim",
+      "media_file": "anim/q600_27_speed_cancel_trap",
+      "question": "Một Hero có 116 Base Speed, mang Speed Set (+25% Base Speed) và +55 Speed từ dòng phụ. Trong trận, Hero đang có ĐỒNG THỜI buff Increase Speed (+30%) và debuff Decrease Speed (-30%). Speed hiệu dụng của Hero lúc này là bao nhiêu?",
+      "answer": "200",
+      "accepted_answers": [
+        "200",
+        "200 speed",
+        "200 spd"
+      ],
+      "host_note": "Speed bảng = 116 + (116 × 25%) + 55 = 116 + 29 + 55 = 200. Trong E7, Speed Up (+30%) & Speed Down (-30%) triệt tiêu tuyến tính (+0%) -> 200 Speed (bẫy nhân 1.3 × 0.7 = 182!)."
+    },
+    {
+      "id": "Q600_28",
+      "tier": 600,
+      "timer_sec": 22,
+      "category": "Toán & Cơ Chế",
+      "media_type": "math_anim",
+      "media_file": "anim/q600_28_stealth_pov_aurius",
+      "question": "Một đòn AoE có 8.000 sát thương gốc (chưa tính chí mạng) nổ Chí mạng với 250% Crit Damage vào mục tiêu đang có Stealth (-50% AoE), mang Proof of Valor (-30% sát thương) và có đồng đội Knight cầm Aurius +30 (gánh hộ 20%). Mục tiêu tàng hình mất bao nhiêu HP?",
+      "answer": "8000",
+      "accepted_answers": [
+        "8000",
+        "8,000",
+        "8.000",
+        "8000 hp"
+      ],
+      "host_note": "Crit: 8.000 × 250% = 20.000. Giảm sát thương KHÔNG cộng dồn -> lấy cao nhất là Stealth 50% -> 10.000. Aurius gánh 20% -> mục tiêu mất 10.000 × 80% = 8.000 HP."
+    },
+    {
+      "id": "Q600_29",
+      "tier": 600,
+      "timer_sec": 22,
+      "category": "Toán & Cơ Chế",
+      "media_type": "math_anim",
+      "media_file": "anim/q600_29_crit_to_miss",
+      "question": "Một đòn đánh chí mạng bình thường (Crit Damage 250%) gây đúng 10.000 sát thương. Nếu cũng đòn đánh đó bị Miss (không thể chí mạng và giảm 25% sát thương gốc), sát thương thực tế gây ra là bao nhiêu?",
+      "answer": "3000",
+      "accepted_answers": [
+        "3000",
+        "3,000",
+        "3.000",
+        "3000 dmg"
+      ],
+      "host_note": "Bẫy Miss không thể Crit: sát thương gốc không Crit = 10.000 / 2.5 = 4.000. Đòn Miss giảm 25% -> 4.000 × 0.75 = 3.000."
+    },
+    {
+      "id": "Q600_30",
+      "tier": 600,
+      "timer_sec": 22,
+      "category": "Toán & Cơ Chế",
+      "media_type": "math_anim",
+      "media_file": "anim/q600_30_greater_atk_burn",
+      "question": "Một Hero có 4.000 Attack, có buff Increase Attack (Greater) (+75%) nhưng đồng thời bị debuff Decrease Attack (-50%). Nếu Hero gây 1 stack Burn (sát thương gốc = 60% Attack hiện tại, chưa tính Defense), sát thương gốc của 1 stack Burn này là bao nhiêu?",
+      "answer": "3000",
+      "accepted_answers": [
+        "3000",
+        "3,000",
+        "3.000",
+        "3000 dmg"
+      ],
+      "host_note": "Attack hiệu dụng = 4.000 × (1 + 0.75 - 0.50) = 5.000. 1 stack Burn gây 60% Attack = 5.000 × 60% = 3.000."
+    },
+    {
+      "id": "Q600_31",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Toán & Cơ Chế",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Trong Epic Seven, khi hiệu ứng Bomb (Bom) phát nổ (chưa tính xuyên 70% Defense), sát thương gốc của 1 quả Bomb bằng bao nhiêu % Attack của người đặt bom?",
+      "answer": "150%",
+      "accepted_answers": [
+        "150",
+        "150%",
+        "150% atk",
+        "150% attack",
+        "150 phan tram"
+      ],
+      "host_note": "Công thức chuẩn E7: Bomb gây 150% Attack và xuyên 70% Defense (Burn là 60% Attack, Bleed là 30% Attack)."
+    },
+    {
+      "id": "Q600_32",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Hero",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_gckhawana.png",
+      "question": "Nhìn góc ảnh phóng to cực khó này và gọi tên Hero Epic Seven!",
+      "answer": "Great Chief Khawana",
+      "accepted_answers": [
+        "great chief khawana",
+        "gc khawana",
+        "ml khawana",
+        "khawana ml"
+      ],
+      "host_note": "Hero ML 4★ Dark Warrior — Great Chief Khawana (zoom góc cực khó).",
+      "needs_host_review": false
+    },
+    {
+      "id": "Q600_33",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Nghe Nhạc OST",
+      "media_type": "audio_ost",
+      "media_file": "media/round8/tier400/ost_ill_be_your_energy.mp3",
+      "question": "Nghe đoạn nhạc nền (OST) Epic Seven này và cho biết tên bài hát!",
+      "answer": "I'll be your Energy",
+      "accepted_answers": [
+        "i'll be your energy",
+        "ill be your energy",
+        "be your energy"
+      ],
+      "host_note": "OST sự kiện E7WC / Tamarinne. (Bài hát tiếng Hàn — đã nâng từ Q400_17 lên Q600_33)."
+    },
+    {
+      "id": "Q600_34",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Lore Vũ Trụ",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Trong vũ trụ học Epic Seven, vị Thần Nguyên Thủy đại diện cho Ánh Sáng và Trật Tự (đối lập với vị thần Bóng Tối) tên là gì?",
+      "answer": "Noias",
+      "accepted_answers": [
+        "noias"
+      ],
+      "host_note": "Noias — vị thần Ánh Sáng khởi nguyên của vũ trụ E7."
+    },
+    {
+      "id": "Q600_35",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Lore Vũ Trụ",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Trong vũ trụ học Epic Seven, vị Thần Nguyên Thủy đại diện cho Bóng Tối và Hỗn Mang đã tạo ra vô số Ngoại Thần tên là gì?",
+      "answer": "Prima",
+      "accepted_answers": [
+        "prima"
+      ],
+      "host_note": "Prima — đối cực với Noias trong cuộc chiến vũ trụ."
+    },
+    {
+      "id": "Q600_36",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Lore Vũ Trụ",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Cây cổ thụ thần thánh chứa đựng nguồn gốc sự sống và quyền năng cổ đại tại lục địa Erasia (Episode 5) tên là gì?",
+      "answer": "Tree of Genesis",
+      "accepted_answers": [
+        "tree of genesis",
+        "cay khoi nguyen",
+        "genesis tree"
+      ],
+      "host_note": "Tree of Genesis — tâm điểm cốt truyện Episode 5."
+    },
+    {
+      "id": "Q600_37",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Lore Orbis",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Trong nhóm 5 chị em Banshee 3★ của Epic Seven, ngoài Mistychain, Carmainerose, Pearlhorizon và Gloomyrain, chị em còn lại (hệ Dark, class Soul Weaver) tên là gì?",
+      "answer": "Requiemroar",
+      "accepted_answers": [
+        "requiemroar",
+        "requiem roar"
+      ],
+      "host_note": "5 chị em Banshee gồm: Mistychain (Ice), Carmainerose (Fire), Pearlhorizon (Earth), Gloomyrain (Light) và người ít ai biết/nhớ nhất là Requiemroar (Dark, Soul Weaver)."
+    },
+    {
+      "id": "Q600_38",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Chủ Đề Đặc Biệt",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Con Boss trong Mê Cung Azmakalis có cơ chế phân thân thành 3 con côn trùng và sẽ hồi máu + mạnh lên nếu bị dính debuff tên là gì?",
+      "answer": "Juleeve Council",
+      "accepted_answers": [
+        "juleeve council",
+        "juleeve"
+      ],
+      "host_note": "Boss Juleeve Council nổi tiếng ghét debuff trong Labyrinth Raid."
+    },
+    {
+      "id": "Q600_39",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Bẫy Thực Chiến RTA",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Trong Epic Seven, để đạt trần tối đa 85% xác suất gây debuff lên mục tiêu có đúng 100% Effect Resistance (ví dụ Boss Expedition Lv.3 / Nightmare Raid), Hero tấn công chỉ cần tối thiểu bao nhiêu % Effectiveness?",
+      "answer": "85%",
+      "accepted_answers": [
+        "85",
+        "85%",
+        "85 phan tram"
+      ],
+      "host_note": "Công thức chuẩn: Eff cần = Target ER - 15% = 100% - 15% = 85% (bẫy đoán 100% hoặc 115%!)."
+    },
+    {
+      "id": "Q600_40",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Chủ Đề Đặc Biệt",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Bên cạnh chú chuột Cream nổi tiếng, người bạn chuột đồng hành còn lại của Choux tên là gì?",
+      "answer": "Pastry",
+      "accepted_answers": [
+        "pastry"
+      ],
+      "host_note": "Hai chú chuột của Choux tên là Cream và Pastry."
+    },
+    {
+      "id": "Q600_41",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Chủ Đề Đặc Biệt",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Con robot bay (Drone) do Yuna chế tạo và luôn bay lơ lửng hỗ trợ cô trong chiến đấu tên là gì?",
+      "answer": "Tuna",
+      "accepted_answers": [
+        "tuna"
+      ],
+      "host_note": "Drone Tuna luôn xuất hiện cạnh Yuna."
+    },
+    {
+      "id": "Q600_42",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Lore Vũ Trụ",
+      "media_type": "none",
+      "media_file": "",
+      "question": "Tên thủ lĩnh bí mật đứng đầu tổ chức sát thủ Dagger Sicar — người từng chiêu mộ Assassin Cidd và Assassin Coli và sau này ra mắt thành Hero 5★ hệ Fire — là ai?",
+      "answer": "Eligos",
+      "accepted_answers": [
+        "eligos"
+      ],
+      "host_note": "Eligos — thủ lĩnh tổ chức sát thủ Dagger Sicar (5★ Fire Ranger)."
+    },
+    {
+      "id": "Q600_43",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Nghe Nhạc OST",
+      "media_type": "audio_ost",
+      "media_file": "media/round8/tier400/ost_invincible.mp3",
+      "question": "Nghe đoạn nhạc nền (OST) Epic Seven này và cho biết tên bài hát!",
+      "answer": "Invincible",
+      "accepted_answers": [
+        "invincible"
+      ],
+      "host_note": "OST chủ đề E7WC 2023. (Bài hát tiếng Hàn — đã nâng từ Q400_20 lên Q600_43)."
+    },
+    {
+      "id": "Q600_44",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Nghe Nhạc OST",
+      "media_type": "audio_ost",
+      "media_file": "media/round8/tier400/ost_chasing_a_starlight.mp3",
+      "question": "Nghe đoạn nhạc nền (OST) Epic Seven này và cho biết tên bài hát!",
+      "answer": "Chasing a Starlight",
+      "accepted_answers": [
+        "chasing a starlight",
+        "chasing starlight"
+      ],
+      "host_note": "OST chính thức của Epic Seven. (Bài hát tiếng Hàn — đã nâng từ Q400_21 lên Q600_44)."
+    },
+    {
+      "id": "Q600_45",
+      "tier": 600,
+      "timer_sec": 18,
+      "category": "Zoom Cận Cảnh Artifact",
+      "media_type": "image_zoom",
+      "media_file": "media/round8/tier600/zoom_arti_master_nightmare.png",
+      "question": "Nhìn góc ảnh phóng to cực khó này và gọi tên Artifact Epic Seven!",
+      "answer": "Master of the Nightmare",
+      "accepted_answers": [
+        "master of the nightmare",
+        "master of nightmare"
+      ],
+      "host_note": "Artifact 5★ (Master of the Nightmare) — zoom góc cực nhỏ (18%) từ e7codex.",
+      "generated_by": "antigravity_q600_45",
+      "needs_host_review": true,
+      "reveal_file": "media/round8/reveal/q600_45_art0232.webp",
+      "reveal_focus": {
+        "xPct": 76.5,
+        "yPct": 79.9,
+        "zoom": 5
+      }
+    }
+  ]
+}

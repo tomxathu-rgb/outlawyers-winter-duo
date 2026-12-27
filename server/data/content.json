@@ -1,0 +1,2159 @@
+{
+  "meta": {
+    "title": "Outlawyer's Winter Duo",
+    "subtitle": "27.12 — Đêm Giáng Sinh otulowyet",
+    "serverName": "otulowyet",
+    "defaultRoomCode": "OTLYCHRISTMAS",
+    "defaultHostPin": "2712"
+  },
+  "quizQuestions": [
+    {
+      "id": "q1",
+      "prompt": "Con số 'Seven' (7) trong tên game Epic Seven bắt nguồn từ chi tiết cốt truyện nào?",
+      "imageUrl": "/e7/splash/orbis-night.jpg",
+      "relatedImages": [
+        "/e7/faces/ras.png",
+        "/e7/faces/mercedes.png"
+      ],
+      "options": [
+        "7 vị Thần tối cao cùng nhau kiến tạo nên vũ trụ Orbis",
+        "Thế giới Orbis hiện tại là lần tái tạo thứ 7 của Nữ thần Diche sau 6 lần bị hủy diệt",
+        "7 vương quốc lớn liên minh chống lại Archdemon trong Episode 1",
+        "7 Hộ Thần (Guardian) huyền thoại từng đồng hành cùng các Heir"
+      ],
+      "correctIndex": 1,
+      "points": 40,
+      "timeLimitSec": 10,
+      "funFact": "Mỗi lần các Heir thất bại trước Archdemon, Nữ thần Diche lại đảo ngược thời gian và tái tạo thế giới; hành trình trong game mở ra ở Thế giới thứ 7."
+    },
+    {
+      "id": "q2",
+      "prompt": "Trong thế giới Orbis, Celine có mối quan hệ gia đình như thế nào với Karin?",
+      "imageUrl": "/e7/splash/forest-day.jpg",
+      "relatedImages": [
+        "/e7/faces/celine.png",
+        "/e7/faces/karin.png"
+      ],
+      "options": [
+        "Chị gái ruột",
+        "Dì ruột (cô/dì của Karin)",
+        "Sư phụ không cùng huyết thống",
+        "Mẹ ruột"
+      ],
+      "correctIndex": 1,
+      "points": 40,
+      "timeLimitSec": 10,
+      "funFact": "Thanh kiếm Sword of the Righteous Path của Karin là báu vật gia truyền do chính dì Celine truyền lại, trên chuôi kiếm có khắc tên cả hai người."
+    },
+    {
+      "id": "q3",
+      "prompt": "Trong cốt truyện vùng Wintenberg (Episode 3), mối quan hệ huyết thống chính xác giữa Luna và Yufine là gì?",
+      "imageUrl": "/e7/splash/snow-village.png",
+      "relatedImages": [
+        "/e7/faces/luna.png",
+        "/e7/faces/yufine.png"
+      ],
+      "options": [
+        "Hai chị em sinh đôi cùng mang dòng máu rồng thuần chủng",
+        "Hai chị em cùng cha khác mẹ, đều là bán long (Half-Dragon)",
+        "Hai chị em cùng mẹ khác cha — Luna là bán long, còn Yufine là rồng thuần chủng",
+        "Không có quan hệ huyết thống, chỉ là hai kỵ sĩ rồng thân thiết từ nhỏ"
+      ],
+      "correctIndex": 2,
+      "points": 40,
+      "timeLimitSec": 10,
+      "funFact": "Mẹ của cả hai từng chung sống với cha con người của Luna, sau đó trở về Dragon Valley và sinh ra Yufine; còn Alencia là dì của hai chị em."
+    },
+    {
+      "id": "q4",
+      "prompt": "Homunculus Sigret được Vương quốc Taranor tạo ra dựa trên nguyên mẫu của nhân vật nào?",
+      "imageUrl": "/e7/splash/prequel-1.jpg",
+      "relatedImages": [
+        "/e7/faces/jkise.png",
+        "/e7/faces/diene.png",
+        "/e7/faces/mercedes.png",
+        "/e7/faces/ruele.png"
+      ],
+      "options": [
+        "Diene",
+        "Kise",
+        "Mercedes",
+        "Ruele"
+      ],
+      "correctIndex": 1,
+      "points": 40,
+      "timeLimitSec": 10,
+      "funFact": "Vua Taranor vì quá đau buồn sau khi bóng ảnh của Kise biến mất nên đã tiến hành thí nghiệm tạo ra Sigret giống hệt bà."
+    },
+    {
+      "id": "q5",
+      "prompt": "Mỗi Heir trong cốt truyện thường gắn kết với một Guardian (Hộ Thần). Cặp Heir – Guardian nào sau đây bị ghép SAI?",
+      "imageUrl": "/e7/splash/orbis-day.jpg",
+      "relatedImages": [
+        "/e7/faces/ras.png",
+        "/e7/faces/iseria.png",
+        "/e7/faces/krau.png",
+        "/e7/icons/arky.png"
+      ],
+      "options": [
+        "Ras – Arkasus (Arky)",
+        "Iseria – Zeaon",
+        "Ludwig – Kromcruz",
+        "Krau – Kazran"
+      ],
+      "correctIndex": 3,
+      "points": 50,
+      "timeLimitSec": 10,
+      "funFact": "Kazran (Hộ Thần Thời Gian) thực chất gắn kết với Yuna, còn Guardian đồng hành cùng Krau là Ziegfried."
+    },
+    {
+      "id": "q6",
+      "prompt": "Vì thói quen cờ bạc tiêu hoang nên Cermia bị cha mẹ cắt quyền quản lý tài sản gia đình và giao toàn bộ lại cho ai giữ?",
+      "imageUrl": "/e7/splash/r2-secret-shop.png",
+      "relatedImages": [
+        "/e7/faces/cermia.png"
+      ],
+      "options": [
+        "Iseria",
+        "Carrot (em gái ruột của Cermia)",
+        "Hazel",
+        "Angelica"
+      ],
+      "correctIndex": 1,
+      "points": 40,
+      "timeLimitSec": 10,
+      "funFact": "Cermia và Carrot là hai chị em ruột — hàng tháng Cermia đều phải xin tiền tiêu vặt nhỏ giọt từ cô em gái nghiêm khắc của mình."
+    },
+    {
+      "id": "q7",
+      "prompt": "Trong tính năng Moonlight Theater, bộ ba Conqueror Lilias, Mediator Kawerik và Remnant Violet thuộc vũ trụ song song nào?",
+      "imageUrl": "/e7/splash/ep-salome.jpg",
+      "relatedImages": [
+        "/e7/faces/clilias.png",
+        "/e7/faces/mlkawerik.png",
+        "/e7/faces/violet.png"
+      ],
+      "options": [
+        "Zero-Defects City",
+        "Fallen Land",
+        "Days of Piercing Cold",
+        "Runway Fighter"
+      ],
+      "correctIndex": 1,
+      "points": 50,
+      "timeLimitSec": 10,
+      "funFact": "Fallen Land khai thác bối cảnh đại lục Cidonia bị chiến tranh tàn phá nặng nề, đồng thời gắn với Moonlight's Blessing Season 2."
+    },
+    {
+      "id": "q8",
+      "prompt": "Trong bộ Tứ Đại Kiếm (Swords of the Four Seasons) của lục địa Natalon, thanh kiếm nào từng lưu lạc sang Ritania và nằm trong tay Vildred ở Episode 1?",
+      "imageUrl": "/e7/splash/forest-day.jpg",
+      "relatedImages": [
+        "/e7/faces/avildred.png",
+        "/e7/faces/ran.png"
+      ],
+      "options": [
+        "Kiếm Mùa Xuân (Blossom Spring)",
+        "Kiếm Mùa Hạ (Summer Twilight)",
+        "Kiếm Mùa Thu (Autumn Eclipse)",
+        "Kiếm Mùa Đông (Winter's Shadow)"
+      ],
+      "correctIndex": 1,
+      "points": 50,
+      "timeLimitSec": 10,
+      "funFact": "Đầu Episode 4, Ras vượt biển sang Natalon chính là để trả lại thanh Summer Twilight; còn Kiếm Mùa Xuân gắn với Adin, Mùa Thu do Arunka giữ và Mùa Đông thuộc về Ran."
+    },
+    {
+      "id": "q9",
+      "prompt": "Hiện tượng 'Speed RNG' khiến Hero chậm hơn đôi khi vẫn đi trước ở đầu trận xuất phát từ việc mỗi Hero nhận ngẫu nhiên lượng Combat Readiness (CR) khởi đầu trong khoảng nào?",
+      "imageUrl": "/e7/splash/epic-dash.jpg",
+      "relatedImages": [
+        "/e7/faces/ran.png",
+        "/e7/faces/peira.png",
+        "/e7/faces/zio.png"
+      ],
+      "options": [
+        "0% đến +5%",
+        "-5% đến +5%",
+        "0% đến +10%",
+        "-3% đến +3%"
+      ],
+      "correctIndex": 0,
+      "points": 50,
+      "timeLimitSec": 10,
+      "funFact": "Vì mỗi tướng được cộng ngẫu nhiên 0–5% CR ngay lúc vào trận, khi Speed Tuning đội hình PvP người chơi luôn phải chừa khoảng cách Speed an toàn để tránh bị chen lượt."
+    },
+    {
+      "id": "q10",
+      "prompt": "Debuff Decrease Defense (Phá giáp) làm giảm chính xác bao nhiêu phần trăm chỉ số Defense của mục tiêu?",
+      "imageUrl": "/e7/splash/r2-wyvern.jpg",
+      "relatedImages": [
+        "/e7/faces/bellona.png",
+        "/e7/faces/ssb.png"
+      ],
+      "options": [
+        "50%",
+        "60%",
+        "70%",
+        "80%"
+      ],
+      "correctIndex": 2,
+      "points": 50,
+      "timeLimitSec": 10,
+      "funFact": "Phá giáp giảm tới 70% Defense — mạnh hơn rất nhiều người lầm tưởng (50%), nên đây luôn là debuff quan trọng nhất game từ Hunt tới PvP."
+    },
+    {
+      "id": "q11",
+      "prompt": "Buff Increase Defense (Tăng thủ) giúp tăng chính xác bao nhiêu phần trăm chỉ số Defense của Hero?",
+      "imageUrl": "/e7/splash/winter-2023.png",
+      "relatedImages": [
+        "/e7/faces/krau.png",
+        "/e7/faces/brieg.png",
+        "/e7/icons/knight.png"
+      ],
+      "options": [
+        "30%",
+        "50%",
+        "60%",
+        "70%"
+      ],
+      "correctIndex": 2,
+      "points": 50,
+      "timeLimitSec": 10,
+      "funFact": "Rất nhiều người hay nhầm Increase Defense tăng 50% giống Increase Attack, nhưng thực tế nó tăng tới 60% Defense (còn Increase Speed tăng 30%)."
+    },
+    {
+      "id": "q12",
+      "prompt": "Cả Burn và Bleed đều bỏ qua 70% Defense của mục tiêu, nhưng xét theo chỉ số Attack của người tung chiêu thì sát thương giữa hai hiệu ứng này chênh nhau ra sao?",
+      "imageUrl": "/e7/splash/r2-wyvern.jpg",
+      "relatedImages": [
+        "/e7/icons/fire.png",
+        "/e7/faces/hwayoung.png",
+        "/e7/faces/cermia.png"
+      ],
+      "options": [
+        "Bằng nhau (cùng 50% Attack)",
+        "Burn gây sát thương gấp đôi Bleed (60% Attack so với 30% Attack)",
+        "Bleed mạnh hơn Burn (60% Attack so với 45% Attack)",
+        "Burn tính theo Attack, còn Bleed tính theo Max HP mục tiêu"
+      ],
+      "correctIndex": 1,
+      "points": 60,
+      "timeLimitSec": 10,
+      "funFact": "Burn nổ theo 60% Attack và Bleed theo 30% Attack (cùng xuyên 70% giáp), trong khi Poison mới là hiệu ứng tính theo 5% Max HP."
+    },
+    {
+      "id": "q13",
+      "prompt": "Trước khi lạc sang thế giới Orbis và mất trí nhớ, tên thật trên Trái Đất của nữ ca sĩ thần tượng Tamarinne là gì?",
+      "imageUrl": "/e7/splash/sweet-lobby.jpg",
+      "relatedImages": [
+        "/e7/faces/tamarinne.png",
+        "/e7/faces/yuna.png"
+      ],
+      "options": [
+        "Yuna Woo",
+        "Somi Choi",
+        "Ruri Kurosawa",
+        "Haeun Park"
+      ],
+      "correctIndex": 1,
+      "points": 50,
+      "timeLimitSec": 10,
+      "funFact": "Tamarinne là bạn thuở nhỏ của Yuna trên Trái Đất; mãi về sau tại lễ hội ở Reingar cô mới tìm lại được ký ức của mình."
+    },
+    {
+      "id": "q14",
+      "prompt": "Cô bé Fenne (bị thí nghiệm cùng con rắn Apophis tại phòng thí nghiệm Taranor) thực chất là em gái ruột bị thất lạc của Hero nào sau đây?",
+      "imageUrl": "/e7/splash/prequel-1.jpg",
+      "relatedImages": [
+        "/e7/faces/sez.png",
+        "/e7/faces/kayron.png",
+        "/e7/faces/krau.png"
+      ],
+      "options": [
+        "Kayron",
+        "Sez",
+        "Kawerik",
+        "Krau"
+      ],
+      "correctIndex": 1,
+      "points": 60,
+      "timeLimitSec": 10,
+      "funFact": "Cả hai anh em Sez và Fenne đều từng là vật thí nghiệm ở Taranor; khi Sez trốn thoát, Fenne bị bỏ lại và hiểu lầm rằng anh trai đã bỏ rơi mình."
+    },
+    {
+      "id": "q15",
+      "prompt": "Để nâng tối đa toàn bộ kỹ năng lên +15 cho một Hero 5★ gốc, người chơi cần tổng cộng bao nhiêu MolaGora?",
+      "imageUrl": "/e7/splash/r2-sanctuary.png",
+      "relatedImages": [
+        "/e7/icons/skystone.png",
+        "/e7/icons/bm.png"
+      ],
+      "options": [
+        "27 MolaGora",
+        "33 MolaGora",
+        "36 MolaGora",
+        "42 MolaGora"
+      ],
+      "correctIndex": 1,
+      "points": 60,
+      "timeLimitSec": 10,
+      "funFact": "Hero 5★ gốc tốn đúng 33 MolaGora để +15, Hero 4★ gốc tốn 27 MolaGora, còn Hero 3★ chỉ dùng Stigma."
+    },
+    {
+      "id": "q16",
+      "prompt": "Khi Senya còn nhỏ, ai là Vua Rồng đã ra lệnh đốt phá ngôi làng của cô (trước khi Mort thu nhận và uốn nắn Senya thành công cụ cho riêng mình)?",
+      "imageUrl": "/e7/splash/snow-village.png",
+      "relatedImages": [
+        "/e7/faces/senya.png",
+        "/e7/faces/dbsenya.png",
+        "/e7/faces/ysenya.png"
+      ],
+      "options": [
+        "Alencia",
+        "Uberius (cha ruột của Mort)",
+        "Yufine",
+        "Brieg"
+      ],
+      "correctIndex": 1,
+      "points": 60,
+      "timeLimitSec": 10,
+      "funFact": "Cha của Mort — Vua Rồng Uberius — ra lệnh tàn sát ngôi làng, còn Mort lợi dụng nỗi thù hận đó để biến Senya thành Dragon Knight mạnh nhất."
+    },
+    {
+      "id": "q17",
+      "prompt": "Để nâng tối đa (Max) toàn bộ Skill Tree cho một Hero 3★ sau khi hoàn thành Specialty Change, bạn cần tổng cộng bao nhiêu Greater Rune và Epic Rune cùng hệ?",
+      "imageUrl": "/e7/splash/alchemy-day.jpg",
+      "relatedImages": [
+        "/e7/icons/fire.png",
+        "/e7/icons/ice.png",
+        "/e7/icons/earth.png",
+        "/e7/icons/light.png",
+        "/e7/icons/dark.png"
+      ],
+      "options": [
+        "300 Greater Rune + 30 Epic Rune",
+        "410 Greater Rune + 40 Epic Rune",
+        "500 Greater Rune + 50 Epic Rune",
+        "250 Greater Rune + 25 Epic Rune"
+      ],
+      "correctIndex": 1,
+      "points": 60,
+      "timeLimitSec": 10,
+      "funFact": "Mọi Hero 3★ Specialty Change đều dùng chung mốc cố định 410 Greater Rune + 40 Epic Rune để mở full cây kỹ năng."
+    },
+    {
+      "id": "q18",
+      "prompt": "Theo Timeline ra mắt tướng trên server Global, ai là Hero Limited 5★ đầu tiên từng mở banner trong lịch sử Epic Seven (ngày 28/11/2018)?",
+      "imageUrl": "/e7/splash/anniv-5.jpg",
+      "relatedImages": [
+        "/e7/faces/diene.png",
+        "/e7/faces/luna.png",
+        "/e7/faces/ssb.png"
+      ],
+      "options": [
+        "Luna",
+        "Diene",
+        "Seaside Bellona",
+        "Cerise"
+      ],
+      "correctIndex": 1,
+      "points": 60,
+      "timeLimitSec": 10,
+      "funFact": "Diene mở banner cuối tháng 11/2018; còn Luna dù có sớm ở server Hàn nhưng phải đến đúng Valentine 14/02/2019 mới ra mắt banner trên Global."
+    },
+    {
+      "id": "q19",
+      "prompt": "Khi tính năng Mystic Summon lần đầu ra mắt cùng Guild War cuối tháng 1/2019, ai là Hero Moonlight 5★ đầu tiên xuất hiện trong bể Mystic Summon?",
+      "imageUrl": "/e7/splash/ep-salome.jpg",
+      "relatedImages": [
+        "/e7/icons/mystic.png",
+        "/e7/faces/sez.png",
+        "/e7/faces/avildred.png"
+      ],
+      "options": [
+        "Arbiter Vildred",
+        "Specimen Sez",
+        "Silver Blade Aramintha",
+        "Fallen Cecilia"
+      ],
+      "correctIndex": 1,
+      "points": 60,
+      "timeLimitSec": 10,
+      "funFact": "Specimen Sez ra mắt ngay ngày mở Mystic Summon (31/01/2019), còn Silver Blade Aramintha ra mắt ở đợt tiếp theo vào tháng 3/2019 — thời điểm đó Mystic vẫn chưa có mốc bảo hiểm 200 lượt."
+    },
+    {
+      "id": "q20",
+      "prompt": "Trong đợt cân bằng & Recall lịch sử tháng 9/2019 (cho phép đổi lấy ML5★ Selector), bộ ba Hero Moonlight 5★ nào đã bị điều chỉnh giảm sức mạnh và nằm trong danh sách được Recall?",
+      "imageUrl": "/e7/splash/orbis-night.jpg",
+      "relatedImages": [
+        "/e7/icons/galaxy.png",
+        "/e7/faces/avildred.png",
+        "/e7/faces/aravi.png",
+        "/e7/faces/stene.png"
+      ],
+      "options": [
+        "Fallen Cecilia, Apocalypse Ravi, Maid Chloe",
+        "Arbiter Vildred, Sage Baal & Sezan, Silver Blade Aramintha",
+        "Martial Artist Ken, Judge Kise, Ruele of Light",
+        "Specter Tenebria, Dark Corvus, Specimen Sez"
+      ],
+      "correctIndex": 1,
+      "points": 60,
+      "timeLimitSec": 10,
+      "funFact": "Đợt 05/09/2019: Sage Baal & Sezan và Silver Blade Aramintha bị giảm mạnh khống chế/tốc độ/xóa buff, Arbiter Vildred bị điều chỉnh lại nội tại hồi sinh (cùng ML4★ Crimson Armin cũng bị nerf giảm Crit Damage)."
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "obs1",
+      "title": "Chướng Ngại Vật #1: Trung Tâm Orbis",
+      "imageUrl": "/e7/splash/r2-sanctuary.png",
+      "mainKeyword": "SANCTUARY",
+      "acceptedKeywords": [
+        "sanctuary",
+        "thanh dia",
+        "thánh địa",
+        "sanctuary orbis"
+      ],
+      "mainBonusPoints": 300,
+      "rows": [
+        {
+          "id": "obs1-r1",
+          "question": "Đây là nhân vật nào trong game?",
+          "clueA": "Đứng sau các bản thiết kế trang bị.",
+          "clueB": "Tên riêng có hai đầu đối xứng.",
+          "answer": "ARTENA",
+          "acceptedAnswers": [
+            "artena",
+            "tho ren artena"
+          ],
+          "highlightIndex": 2,
+          "points": 80,
+          "timeLimitSec": 20
+        },
+        {
+          "id": "obs1-r2",
+          "question": "Đây là sinh vật nào trong game?",
+          "clueA": "Có thể sử dụng lên hero.",
+          "clueB": "Có thể đổi ra tài nguyên.",
+          "answer": "PENGUIN",
+          "acceptedAnswers": [
+            "penguin",
+            "chim canh cut",
+            "chim cánh cụt"
+          ],
+          "highlightIndex": 4,
+          "points": 80,
+          "timeLimitSec": 20
+        },
+        {
+          "id": "obs1-r3",
+          "question": "Đây là loại vật phẩm nào?",
+          "clueA": "Có thể mua được trong Member Shop ở Guild.",
+          "clueB": "Có hai loại chính.",
+          "answer": "CHARM",
+          "acceptedAnswers": [
+            "charm",
+            "charms",
+            "equipment charm"
+          ],
+          "highlightIndex": 0,
+          "points": 80,
+          "timeLimitSec": 20
+        },
+        {
+          "id": "obs1-r4",
+          "question": "Đây là loại tài nguyên nào?",
+          "clueA": "Màu đỏ.",
+          "clueB": "Có thể dùng để nâng skill.",
+          "answer": "STIGMA",
+          "acceptedAnswers": [
+            "stigma"
+          ],
+          "highlightIndex": 0,
+          "points": 80,
+          "timeLimitSec": 20
+        }
+      ]
+    },
+    {
+      "id": "obs2",
+      "title": "Chướng Ngại Vật #2: Góc Quán Quen",
+      "imageUrl": "/e7/splash/r2-secret-shop.png",
+      "mainKeyword": "SECRET SHOP",
+      "acceptedKeywords": [
+        "secret shop",
+        "shop bi mat",
+        "tiem bi mat",
+        "garo shop",
+        "roll shop"
+      ],
+      "mainBonusPoints": 300,
+      "rows": [
+        {
+          "id": "obs2-r1",
+          "question": "Đây là nhân vật nào trong game?",
+          "clueA": "Người từng chăm sóc Yufine.",
+          "clueB": "Có nguồn gốc bí ẩn.",
+          "answer": "GARO",
+          "acceptedAnswers": [
+            "garo",
+            "garo rils"
+          ],
+          "highlightIndex": 2,
+          "points": 80,
+          "timeLimitSec": 20
+        },
+        {
+          "id": "obs2-r2",
+          "question": "Đây là loại vật phẩm nào?",
+          "clueA": "Dùng theo đơn vị 5 cái mỗi lần.",
+          "clueB": "Không thể bán lại lấy Gold.",
+          "answer": "BOOKMARK",
+          "acceptedAnswers": [
+            "bookmark",
+            "bookmarks",
+            "covenant bookmark",
+            "bm"
+          ],
+          "highlightIndex": 1,
+          "points": 80,
+          "timeLimitSec": 20
+        },
+        {
+          "id": "obs2-r3",
+          "question": "Đây là loại tài nguyên nào?",
+          "clueA": "Tài nguyên hiếm dùng để summon.",
+          "clueB": "Có thể mua được bằng vàng.",
+          "answer": "MYSTIC",
+          "acceptedAnswers": [
+            "mystic",
+            "mystic medal",
+            "mystic medals"
+          ],
+          "highlightIndex": 5,
+          "points": 80,
+          "timeLimitSec": 20
+        },
+        {
+          "id": "obs2-r4",
+          "question": "Đây là loại tiền tệ nào?",
+          "clueA": "Liên quan đến bầu trời.",
+          "clueB": "Màu xanh nước biển.",
+          "answer": "SKYSTONE",
+          "acceptedAnswers": [
+            "skystone",
+            "skystones",
+            "ss"
+          ],
+          "highlightIndex": 0,
+          "points": 80,
+          "timeLimitSec": 20
+        }
+      ]
+    },
+    {
+      "id": "obs3",
+      "title": "Chướng Ngại Vật #3: Thử Thách Hằng Ngày",
+      "imageUrl": "/e7/splash/r2-wyvern.jpg",
+      "mainKeyword": "WYVERN",
+      "acceptedKeywords": [
+        "wyvern",
+        "wyvern 13",
+        "w13",
+        "wyvern hunt"
+      ],
+      "mainBonusPoints": 300,
+      "rows": [
+        {
+          "id": "obs3-r1",
+          "question": "Đây là nhân vật nào trong game?",
+          "clueA": "Hero 3★ hệ Ice thuộc lớp Thief, nổi tiếng làm sub-DPS chuyên trị Wyvern.",
+          "clueB": "Nội tại tự kích hoạt khi cả đội toàn tướng Ice, giúp đẩy CR và giảm công Boss.",
+          "answer": "MUWI",
+          "acceptedAnswers": [
+            "muwi"
+          ],
+          "points": 80,
+          "timeLimitSec": 20,
+          "highlightIndex": 2
+        },
+        {
+          "id": "obs3-r2",
+          "question": "Đây là nhân vật nào trong game?",
+          "clueA": "Được tạo ra từ nguyên mẫu một vị nữ vương.",
+          "clueB": "S3 có Extinction.",
+          "answer": "SIGRET",
+          "acceptedAnswers": [
+            "sigret"
+          ],
+          "highlightIndex": 3,
+          "points": 80,
+          "timeLimitSec": 20
+        },
+        {
+          "id": "obs3-r3",
+          "question": "Đây là nhân vật nào trong game?",
+          "clueA": "Soul Weaver hệ Ice gắn liền với con rắn Apophis — em gái thất lạc của Sez.",
+          "clueB": "Nổi tiếng solo Rift và Wyvern nhờ cơ chế tự gây Injury để tăng sát thương.",
+          "answer": "FENNE",
+          "acceptedAnswers": [
+            "fenne",
+            "fene"
+          ],
+          "highlightIndex": 1,
+          "points": 80,
+          "timeLimitSec": 20
+        },
+        {
+          "id": "obs3-r4",
+          "question": "Đây là nhân vật nào trong game?",
+          "clueA": "Từng giữ vị trí đứng đầu trong một giáo hội.",
+          "clueB": "Có 3 dạng với 3 element khác nhau.",
+          "answer": "ANGELICA",
+          "acceptedAnswers": [
+            "angelica"
+          ],
+          "highlightIndex": 1,
+          "points": 80,
+          "timeLimitSec": 20
+        }
+      ]
+    }
+  ],
+  "territory": {
+    "cols": 14,
+    "rows": 8,
+    "blitzDurationSec": 75,
+    "winningFactionBonus": 250,
+    "tilePoints": {
+      "NORMAL": 20,
+      "PINE": 45,
+      "SHRINE": 70,
+      "FORTRESS": 110
+    },
+    "questions": [
+      {
+        "id": "tq1",
+        "prompt": "Hunt nào rơi ra Attack Set, Health Set và Defense Set?",
+        "options": [
+          "Golem",
+          "Wyvern",
+          "Banshee",
+          "Caides"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "id": "tq2",
+        "prompt": "Angelic Montmorancy thuộc lớp nhân vật (Class) nào?",
+        "options": [
+          "Knight",
+          "Mage",
+          "Soul Weaver",
+          "Ranger"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq3",
+        "prompt": "Vildred (bản thường) thuộc hệ nguyên tố nào?",
+        "options": [
+          "Fire",
+          "Ice",
+          "Earth",
+          "Dark"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq4",
+        "prompt": "1 Leif dùng để hồi lại bao nhiêu Energy?",
+        "options": [
+          "50",
+          "80",
+          "100",
+          "120"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq5",
+        "prompt": "Buff Increase Attack (Tăng công) tăng bao nhiêu % Attack?",
+        "options": [
+          "30%",
+          "50%",
+          "60%",
+          "75%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq6",
+        "prompt": "Debuff Decrease Speed (Giảm tốc) làm giảm bao nhiêu % Speed của mục tiêu?",
+        "options": [
+          "20%",
+          "25%",
+          "30%",
+          "50%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq7",
+        "prompt": "Hiệu ứng Poison (Độc) gây sát thương mỗi lượt theo bao nhiêu % Max HP mục tiêu?",
+        "options": [
+          "3%",
+          "5%",
+          "7%",
+          "10%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq8",
+        "prompt": "Bộ trang bị Speed Set (4 mảnh) cộng thêm bao nhiêu % Speed?",
+        "options": [
+          "20%",
+          "25%",
+          "30%",
+          "35%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq9",
+        "prompt": "Tỉ lệ kích hoạt Dual Attack mặc định hiện nay là bao nhiêu %?",
+        "options": [
+          "1%",
+          "3%",
+          "5%",
+          "7%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq10",
+        "prompt": "Khi tấn công mục tiêu bị khắc hệ, đòn đánh được cộng thêm bao nhiêu % Crit Chance?",
+        "options": [
+          "10%",
+          "15%",
+          "20%",
+          "25%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq11",
+        "prompt": "Specialty Change của Kluri có tên là gì?",
+        "options": [
+          "Captain Kluri",
+          "Falconer Kluri",
+          "Commander Kluri",
+          "Crusader Kluri"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq12",
+        "prompt": "Trong 6 món trang bị, món nào có thể ra dòng chính (Main Stat) là Speed?",
+        "options": [
+          "Ring",
+          "Necklace",
+          "Boots",
+          "Helmet"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq13",
+        "prompt": "Để mua 1 Hero 5★ trong Covenant Coin Shop, bạn cần bao nhiêu Covenant Coins?",
+        "options": [
+          "40",
+          "50",
+          "64",
+          "80"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq14",
+        "prompt": "Mẹ của Aither (nữ hoàng quá cố của vương quốc Ezera) là ai?",
+        "options": [
+          "Kise",
+          "Diene",
+          "Iseria",
+          "Angelica"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq15",
+        "prompt": "Bộ trang bị Crit Set (2 mảnh) cộng thêm bao nhiêu % Crit Chance?",
+        "options": [
+          "10%",
+          "12%",
+          "15%",
+          "20%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq16",
+        "prompt": "Bộ trang bị Penetration Set (2 mảnh) xuyên bao nhiêu % giáp ở đòn đơn mục tiêu?",
+        "options": [
+          "10%",
+          "15%",
+          "20%",
+          "25%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq17",
+        "prompt": "Apocalypse Ravi thuộc hệ nguyên tố nào?",
+        "options": [
+          "Fire",
+          "Earth",
+          "Light",
+          "Dark"
+        ],
+        "correctIndex": 3
+      },
+      {
+        "id": "tq18",
+        "prompt": "Hero 5★ hệ Fire nào là thủ lĩnh đội Phantom CIC?",
+        "options": [
+          "Bellona",
+          "Aramintha",
+          "Sez",
+          "Cermia"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq19",
+        "prompt": "Buff Evasion (Né tránh) cộng thêm bao nhiêu % tỉ lệ né?",
+        "options": [
+          "30%",
+          "40%",
+          "50%",
+          "70%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq20",
+        "prompt": "Khi đòn đánh bị Miss (trượt), sát thương gây ra bị giảm bao nhiêu %?",
+        "options": [
+          "15%",
+          "25%",
+          "30%",
+          "50%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq21",
+        "prompt": "Hero 3★ Otillie thuộc hệ nguyên tố và Class nào?",
+        "options": [
+          "Dark Thief",
+          "Dark Mage",
+          "Light Mage",
+          "Earth Ranger"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq22",
+        "prompt": "Reforge trang bị Lv.85 lên Lv.90 cộng thêm tối đa bao nhiêu Speed cho 1 dòng substat Speed (kể cả penta roll)?",
+        "options": [
+          "+3 Speed",
+          "+4 Speed",
+          "+5 Speed",
+          "+6 Speed"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq23",
+        "prompt": "Lục địa diễn ra cốt truyện Episode 5 (Brieg, Kane, Harsetti) tên là gì?",
+        "options": [
+          "Ritania",
+          "Cidonia",
+          "Natalon",
+          "Erasia"
+        ],
+        "correctIndex": 3
+      },
+      {
+        "id": "tq24",
+        "prompt": "Bộ trang bị Counter Set (4 mảnh) có bao nhiêu % tỉ lệ phản đòn?",
+        "options": [
+          "20%",
+          "25%",
+          "30%",
+          "35%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq25",
+        "prompt": "Bộ trang bị Lifesteal Set (4 mảnh) hồi máu theo bao nhiêu % sát thương gây ra?",
+        "options": [
+          "15%",
+          "20%",
+          "25%",
+          "30%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq26",
+        "prompt": "Trong Secret Shop (Garo), giá mua 50 Mystic Medals là bao nhiêu Gold?",
+        "options": [
+          "184,000",
+          "240,000",
+          "280,000",
+          "320,000"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq27",
+        "prompt": "Artifact 5★ Cradle of Life chỉ trang bị được cho Class nào?",
+        "options": [
+          "Knight",
+          "Thief",
+          "Warrior",
+          "Mage"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq28",
+        "prompt": "Bán 1 Artifact 5★ sẽ nhận được bao nhiêu Powder of Knowledge?",
+        "options": [
+          "15",
+          "20",
+          "30",
+          "40"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq29",
+        "prompt": "Debuff Target (Đánh dấu) khiến mục tiêu chịu thêm bao nhiêu % sát thương?",
+        "options": [
+          "10%",
+          "15%",
+          "20%",
+          "25%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq30",
+        "prompt": "Bộ trang bị Torrent Set (2 mảnh) tăng 10% sát thương nhưng giảm bao nhiêu % Max HP?",
+        "options": [
+          "5%",
+          "10%",
+          "15%",
+          "20%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq31",
+        "prompt": "Hero 3★ Mucacha thuộc hệ nguyên tố nào?",
+        "options": [
+          "Fire",
+          "Ice",
+          "Earth",
+          "Dark"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq32",
+        "prompt": "Tổ chức sát thủ bí mật có Haste, Assassin Coli, Blood Blade Karin... tên là gì?",
+        "options": [
+          "Phantom CIC",
+          "Dagger Sicar",
+          "Shadow Rose",
+          "Covenant Order"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq33",
+        "prompt": "Bộ trang bị Injury Set có thể làm giảm tối đa bao nhiêu % Max HP của mục tiêu?",
+        "options": [
+          "30%",
+          "40%",
+          "50%",
+          "60%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq34",
+        "prompt": "Artifact 5★ Bloodstone chỉ trang bị được cho Class nào?",
+        "options": [
+          "Soul Weaver",
+          "Mage",
+          "Ranger",
+          "Thief"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq35",
+        "prompt": "Debuff Decrease Hit Chance (Mù) làm giảm bao nhiêu % tỉ lệ đánh trúng?",
+        "options": [
+          "30%",
+          "40%",
+          "50%",
+          "70%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq36",
+        "prompt": "Hero 3★ Enott thuộc hệ nguyên tố và lớp nhân vật (Class) nào?",
+        "options": [
+          "Ice Thief",
+          "Ice Warrior",
+          "Fire Warrior",
+          "Earth Knight"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq37",
+        "prompt": "Buff Vigor (không thể bị xóa) tăng 30% cho hai chỉ số nào?",
+        "options": [
+          "Attack & Speed",
+          "Attack & Defense",
+          "Defense & Health",
+          "Crit Chance & Crit Dmg"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq38",
+        "prompt": "Buff Increase Crit Damage cộng thêm bao nhiêu % Crit Damage?",
+        "options": [
+          "30%",
+          "40%",
+          "50%",
+          "60%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq39",
+        "prompt": "Artifact 5★ Etica's Scepter chỉ trang bị được cho Class nào?",
+        "options": [
+          "Mage",
+          "Soul Weaver",
+          "Ranger",
+          "Thief"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "id": "tq40",
+        "prompt": "Bộ trang bị Protection Set (4 mảnh) tạo Barrier đầu trận bằng bao nhiêu % Max HP?",
+        "options": [
+          "10%",
+          "12%",
+          "15%",
+          "20%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq41",
+        "prompt": "Để nâng tối đa kỹ năng lên +15 cho một Hero 4★ gốc cần tổng cộng bao nhiêu MolaGora?",
+        "options": [
+          "21",
+          "24",
+          "27",
+          "33"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq42",
+        "prompt": "Mỗi boss Expedition, một người chơi được tham gia đánh tối đa bao nhiêu lần?",
+        "options": [
+          "1 lần",
+          "2 lần",
+          "3 lần",
+          "Không giới hạn"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq43",
+        "prompt": "Buff Increase Crit Chance cộng thêm bao nhiêu % Crit Chance?",
+        "options": [
+          "25%",
+          "30%",
+          "50%",
+          "60%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq44",
+        "prompt": "Buff Greater Attack cộng thêm bao nhiêu % Attack?",
+        "options": [
+          "60%",
+          "75%",
+          "80%",
+          "100%"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq45",
+        "prompt": "Thành phố học viện nổi tiếng ở Ritania nơi Yuna theo học tên là gì?",
+        "options": [
+          "Ezera",
+          "Taranor",
+          "Reingar",
+          "Savara"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq46",
+        "prompt": "Hero có 200% Effect Resistance đấu với Hero có 100% Effectiveness thì tỉ lệ kháng debuff là bao nhiêu %?",
+        "options": [
+          "15%",
+          "50%",
+          "85%",
+          "100%"
+        ],
+        "correctIndex": 3
+      },
+      {
+        "id": "tq47",
+        "prompt": "Bộ trang bị Rage Set (4 mảnh) tăng bao nhiêu % sát thương lên mục tiêu dính debuff?",
+        "options": [
+          "20%",
+          "25%",
+          "30%",
+          "40%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq48",
+        "prompt": "Bộ trang bị Destruction Set (4 mảnh) cộng thêm bao nhiêu % Crit Damage?",
+        "options": [
+          "40%",
+          "50%",
+          "60%",
+          "65%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq49",
+        "prompt": "Lượng Combat Readiness (CR) khi bị đẩy lùi sẽ dừng tối thiểu ở mức nào?",
+        "options": [
+          "-100%",
+          "-50%",
+          "0%",
+          "10%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq50",
+        "prompt": "Cần bao nhiêu lượt quay trên banner Covenant Rate-Up thường để chạm mốc bảo hiểm (Pity)?",
+        "options": [
+          "100",
+          "120",
+          "121",
+          "200"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq51",
+        "prompt": "Trên trang bị Lv.85 cấp Đỏ (Epic), 1 lần nâng substat Speed có thể roll tối đa bao nhiêu?",
+        "options": [
+          "+3",
+          "+4",
+          "+5",
+          "+6"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq52",
+        "prompt": "Bộ trang bị Resist Set (2 mảnh) cộng thêm bao nhiêu % Effect Resistance?",
+        "options": [
+          "12%",
+          "15%",
+          "20%",
+          "25%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq53",
+        "prompt": "Debuff Decrease Attack (Giảm công) làm giảm bao nhiêu % Attack của mục tiêu?",
+        "options": [
+          "30%",
+          "40%",
+          "50%",
+          "60%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq54",
+        "prompt": "Nguyên liệu dùng để nâng cấp kỹ năng (Skill Enhance) cho Hero 3★ là gì?",
+        "options": [
+          "MolaGora",
+          "Stigma",
+          "Rune",
+          "Powder of Knowledge"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq55",
+        "prompt": "Mỗi khi quay trùng 1 Hero Moonlight 5★ (từ bản thứ 2), bạn nhận bao nhiêu Galaxy Coins?",
+        "options": [
+          "5",
+          "10",
+          "15",
+          "20"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq56",
+        "prompt": "Buff Increase Speed (Tăng tốc) cộng thêm bao nhiêu % Speed?",
+        "options": [
+          "20%",
+          "25%",
+          "30%",
+          "40%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq57",
+        "prompt": "Hiệu ứng Injury khác với sát thương thường ở điểm nào?",
+        "options": [
+          "Bỏ qua 100% giáp",
+          "Giảm giới hạn Max HP không hồi lại được",
+          "Cấm nhận Barrier",
+          "Giảm 50% lượng hồi máu"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "tq58",
+        "prompt": "Lục địa băng tuyết diễn ra cốt truyện Episode 3 (Politia, Wintenberg) tên là gì?",
+        "options": [
+          "Ritania",
+          "Cidonia",
+          "Eureka",
+          "Erasia"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq59",
+        "prompt": "Bộ trang bị Health Set (2 mảnh) cộng thêm bao nhiêu % Max HP?",
+        "options": [
+          "12%",
+          "15%",
+          "20%",
+          "25%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "tq60",
+        "prompt": "Khi bị dính đòn đánh diện rộng (AoE), Hero đang Stealth (Tàng hình) chịu sát thương ra sao?",
+        "options": [
+          "Đủ 100%",
+          "Giảm 50% và mất Stealth",
+          "Giảm 30% và giữ Stealth",
+          "Tự động Miss"
+        ],
+        "correctIndex": 1
+      }
+    ]
+  },
+  "videoRush": [
+    {
+      "id": "v1",
+      "title": "Tăng Tốc #1: Bí Ẩn Sân Khấu",
+      "prompt": "Xem video mở dần 4 manh mối tốc độ cao và đoán tên Hero nhanh nhất!",
+      "revealMode": "VIDEO",
+      "videoUrl": "/media/r4-v1-aekarina.mp4",
+      "answer": "ae-KARINA",
+      "acceptedAnswers": [
+        "ae-karina",
+        "ae karina",
+        "karina",
+        "aekarina"
+      ],
+      "durationSec": 24,
+      "tierPoints": [
+        300,
+        220,
+        150,
+        80
+      ],
+      "hint": "Memory Imprint DEF% và sát thương scale theo DEF!"
+    },
+    {
+      "id": "v2",
+      "title": "Tăng Tốc #2: Order of the Sword",
+      "prompt": "Xem video mở dần 4 manh mối tốc độ cao và đoán tên Hero nhanh nhất!",
+      "revealMode": "VIDEO",
+      "videoUrl": "/media/r4-v2-alexa.mp4",
+      "answer": "Alexa",
+      "acceptedAnswers": [
+        "alexa",
+        "summer's disciple alexa",
+        "sc alexa",
+        "summer alexa"
+      ],
+      "durationSec": 24,
+      "tierPoints": [
+        300,
+        220,
+        150,
+        80
+      ],
+      "hint": "Nhân vật trung tâm của sơ đồ quan hệ cùng Iseria, Azimanum, Cermia và Elson!"
+    },
+    {
+      "id": "v3",
+      "title": "Tăng Tốc #3: Búp Bê Politia",
+      "prompt": "Xem video mở dần 4 manh mối tốc độ cao và đoán tên Hero nhanh nhất!",
+      "revealMode": "VIDEO",
+      "videoUrl": "/media/r4-v3-kanna.mp4",
+      "answer": "Bomb Model Kanna",
+      "acceptedAnswers": [
+        "bomb model kanna",
+        "kanna",
+        "bm kanna"
+      ],
+      "durationSec": 24,
+      "tierPoints": [
+        300,
+        220,
+        150,
+        80
+      ],
+      "hint": "Nội tại có 2 dạng: Striking Stance và Shelling Stance!"
+    },
+    {
+      "id": "v4",
+      "title": "Tăng Tốc #4: Kẻ Du Hành Thời Gian",
+      "prompt": "Xem video mở dần 4 manh mối tốc độ cao và đoán tên nhân vật nhanh nhất!",
+      "revealMode": "VIDEO",
+      "videoUrl": "/media/r4-v4-kazran.mp4",
+      "answer": "Kazran",
+      "acceptedAnswers": [
+        "kazran",
+        "guardian kazran",
+        "kazran guardian"
+      ],
+      "durationSec": 24,
+      "tierPoints": [
+        300,
+        220,
+        150,
+        80
+      ],
+      "hint": "Cần dùng Soul để kích hoạt, gắn liền với sức mạnh bóp méo thời gian và Yuna ở Reingar!"
+    }
+  ],
+  "bombPass": {
+    "durationSec": 45,
+    "passReward": 150,
+    "explodePenalty": -350,
+    "survivorBonus": 250,
+    "questions": [
+      {
+        "id": "bp1",
+        "prompt": "Trong 4 Hero sau, ai có Base Speed cao nhất?",
+        "options": [
+          "Harsetti",
+          "Lidica",
+          "Celeste",
+          "Amid"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "bp2",
+        "prompt": "Trong 4 Artifact sau, cái nào VẪN kích hoạt hiệu ứng ngay cả khi đòn đánh bị Miss?",
+        "options": [
+          "Song of Stars",
+          "Abyssal Crown",
+          "Torn Sleeve",
+          "Ms. Confille"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "bp3",
+        "prompt": "Trong 4 Hero sau, ai có Base Speed cao nhất?",
+        "options": [
+          "Afternoon Soak Flan",
+          "Argent Waves Hwayoung",
+          "Abigail",
+          "Blooming Lidica"
+        ],
+        "correctIndex": 3
+      },
+      {
+        "id": "bp4",
+        "prompt": "Trong 4 Artifact 5★ sau, cái nào KHÔNG thuộc Class Thief?",
+        "options": [
+          "Discreet Hands",
+          "Flame Dragon's Jewel",
+          "An Assassin's Pledge",
+          "Beguiling Wings"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "bp5",
+        "prompt": "Khi Aurius +30 (20% Damage Sharing, +10% Defense toàn đội) đi cùng buff Escort (30% Damage Sharing), tổ hợp này hoạt động ra sao?",
+        "options": [
+          "Cộng dồn thành 50% Damage Sharing và +10% Defense",
+          "Aurius bị vô hiệu hóa hoàn toàn, chỉ còn Escort 30%",
+          "Tính Escort 30% và vẫn giữ +10% Defense của Aurius (bỏ 20% Damage Sharing)",
+          "Chỉ giữ +10% Defense cho Hero đứng Front Row"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "bp6",
+        "prompt": "Trong 4 Artifact 5★ sau, cái nào thuộc Class Knight?",
+        "options": [
+          "Sole Consolation",
+          "Rise of a Monarch",
+          "Touch of Rekos",
+          "Bastion of Hope"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "bp7",
+        "prompt": "Artifact Proof of Valor (mốc +30) giảm tối đa bao nhiêu % sát thương nhận vào ngay đầu trận?",
+        "options": [
+          "20%",
+          "25%",
+          "30%",
+          "35%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "bp8",
+        "prompt": "Trong 4 Hero 5★ sau, ai có Base Speed thấp nhất?",
+        "options": [
+          "Harsetti",
+          "Shepherd of the Dark Diene",
+          "Lady of the Scales",
+          "Hecate"
+        ],
+        "correctIndex": 3
+      },
+      {
+        "id": "bp9",
+        "prompt": "Dòng chỉ số chính Speed của một món Exclusive Equipment (EE) có thể roll tối đa bao nhiêu Speed?",
+        "options": [
+          "+8 Speed",
+          "+10 Speed",
+          "+12 Speed",
+          "+14 Speed"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "bp10",
+        "prompt": "Artifact Symbol of Unity (mốc +30) cộng thêm chính xác bao nhiêu Hit Chance và Damage Dealt?",
+        "options": [
+          "+15% Hit Chance và +16% Damage Dealt",
+          "+20% Hit Chance và +16% Damage Dealt",
+          "+20% Hit Chance và +20% Damage Dealt",
+          "+25% Hit Chance và +15% Damage Dealt"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "bp11",
+        "prompt": "Debuff Stigma gây ra tác dụng nào lên mục tiêu?",
+        "options": [
+          "Giảm 50% Healing và giảm 50% Combat Readiness (CR) tăng thêm",
+          "Giảm 50% Healing và giảm 30% Speed",
+          "Cấm nhận Healing và giảm 50% Combat Readiness (CR) tăng thêm",
+          "Giảm 50% Barrier nhận vào và giảm 50% Combat Readiness (CR) tăng thêm"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "id": "bp12",
+        "prompt": "Debuff Bind ngăn mục tiêu thực hiện nhóm hành động nào sau đây?",
+        "options": [
+          "Chỉ ngăn Counterattack",
+          "Ngăn Counterattack và Dual Attack",
+          "Ngăn Counterattack, Dual Attack và Extra Attack",
+          "Ngăn Counterattack, Extra Attack và Extra Turn"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "bp13",
+        "prompt": "Khi mục tiêu dính Fixed Damage (như S3 của Rimuru), yếu tố nào sau đây VẪN làm giảm lượng sát thương mục tiêu đó phải chịu?",
+        "options": [
+          "Buff Increased Defense",
+          "Damage Reduction (như Proof of Valor, nội tại Crimson Armin)",
+          "Damage Sharing (như Aurius, buff Escort)",
+          "Đòn đánh bị Miss"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "bp14",
+        "prompt": "Debuff Seal vô hiệu hóa Passive của Hero, nhưng KHÔNG khóa được hiệu ứng nào sau đây?",
+        "options": [
+          "Anti-Crit của Navy Captain Landy",
+          "Damage Sharing của Troublemaker Crozet",
+          "Hiệu ứng kích hoạt từ Artifact và Gear Set",
+          "Revive của Arbiter Vildred"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "bp15",
+        "prompt": "Ngoài việc tăng 15% sát thương nhận vào, debuff Target còn làm giảm bao nhiêu % Evasion của mục tiêu?",
+        "options": [
+          "10% Evasion",
+          "15% Evasion",
+          "20% Evasion",
+          "25% Evasion"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "bp16",
+        "prompt": "Debuff Redirected Provoke ép mục tiêu phải dùng S1 tấn công vào ai?",
+        "options": [
+          "Người vừa gây ra Redirected Provoke",
+          "Hero có Max HP cao nhất của phe gây debuff",
+          "Hero đứng ở vị trí Front Row của phe gây debuff",
+          "Hero có Defense cao nhất của phe gây debuff"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "bp17",
+        "prompt": "Khi một Hero đang có buff Skill Nullifier trúng đòn đánh có kèm Additional Damage (như Uberius's Tooth), điều gì xảy ra?",
+        "options": [
+          "Chặn sạch cả sát thương chính lẫn Additional Damage",
+          "Chỉ chặn sát thương đòn đánh chính, vẫn nhận Additional Damage",
+          "Chỉ chặn Additional Damage, vẫn nhận sát thương đòn đánh chính",
+          "Chỉ chặn cả hai nếu đòn đánh chính là AoE"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "bp18",
+        "prompt": "Debuff Restrict (cấm tăng CR) có ngăn được hiệu ứng Extra Turn không?",
+        "options": [
+          "Có, chặn toàn bộ Extra Turn",
+          "Không, mục tiêu vẫn nhận Extra Turn bình thường",
+          "Chỉ chặn nếu Extra Turn đến từ Soulburn",
+          "Chỉ chặn nếu Extra Turn đến từ Artifact"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "bp19",
+        "prompt": "Khi mục tiêu đang có buff Immortality (còn 1 HP) bị đánh bởi kỹ năng có hiệu ứng Extinction, kết quả ra sao?",
+        "options": [
+          "Xuyên Immortality và hạ gục mục tiêu ngay lập tức",
+          "Mục tiêu vẫn sống với 1 HP vì chưa thực sự bị hạ gục",
+          "Xóa Immortality trước rồi mới kích hoạt Extinction",
+          "Hạ gục mục tiêu nhưng vẫn cho phép Revive 1 lần"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "bp20",
+        "prompt": "Hiệu ứng Soulburn — Ignores Effect Resistance tương tác với 15% Innate Effect Resistance như thế nào?",
+        "options": [
+          "Bỏ qua hoàn toàn cả Effect Resistance lẫn 15% Innate Effect Resistance",
+          "Chỉ bỏ qua Effect Resistance từ trang bị, vẫn bị 15% Innate kháng",
+          "Giảm 15% Innate xuống còn 5%",
+          "Chỉ bỏ qua 15% Innate khi tấn công khắc hệ"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "id": "bp21",
+        "prompt": "Sau Balance Adjustment tháng 5/2026, S2 của Challenger Dominiel đổi từ Increased Critical Hit Chance sang cấp buff nào cho toàn đội trong 3 lượt?",
+        "options": [
+          "Increased Critical Hit Damage",
+          "Increased Attack",
+          "Increased Speed",
+          "Vigor"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "id": "bp22",
+        "prompt": "Sau Balance Adjustment tháng 5/2026, S2 (Oathkeeper) của Iseria ngoài Reset Cooldown và nhận Extra Turn còn cấp thêm buff nào cho đồng đội mục tiêu?",
+        "options": [
+          "Increased Attack (Greater) 2 turns",
+          "Increased Critical Hit Damage 2 turns",
+          "Vigor 2 turns",
+          "Increased Attack 2 turns và +25% CR"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "id": "bp23",
+        "prompt": "Bộ trang bị 4 mảnh Riposte Set (từ Otherworld Breach) có bao nhiêu % tỉ lệ Counterattack khi người mặc né tránh (Evade) thành công?",
+        "options": [
+          "50%",
+          "60%",
+          "70%",
+          "80%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "bp24",
+        "prompt": "Bộ trang bị 4 mảnh Reversal Set ngoài tăng +15% Speed còn kích hoạt hiệu ứng nào khi người mặc Revive?",
+        "options": [
+          "Nhận Immortality 1 turn",
+          "Tăng 50% Combat Readiness",
+          "Reset toàn bộ Skill Cooldown",
+          "Nhận Barrier bằng 30% Max HP"
+        ],
+        "correctIndex": 1
+      },
+      {
+        "id": "bp25",
+        "prompt": "Bộ trang bị 2 mảnh Fervor Set tăng bao nhiêu % sát thương cho đòn đánh tiếp theo khi bắt đầu Extra Turn?",
+        "options": [
+          "10%",
+          "15%",
+          "20%",
+          "25%"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "bp26",
+        "prompt": "Sau Balance Adjustment tháng 1/2026, nội tại của Beehoo đổi cặp chỉ số tăng +30% từ (Attack & Defense) sang cặp chỉ số nào?",
+        "options": [
+          "Attack & Speed",
+          "Attack & Health",
+          "Attack & Effectiveness",
+          "Attack & Effect Resistance"
+        ],
+        "correctIndex": 2
+      },
+      {
+        "id": "bp27",
+        "prompt": "Nội tại S2 (Death's Dominion) của Hecate ngăn toàn bộ Hero trên sân kích hoạt cặp hiệu ứng nào?",
+        "options": [
+          "Revive và Immortality",
+          "Counterattack và Dual Attack",
+          "Extra Turn và Combat Readiness Increase",
+          "Stealth và Evasion"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "id": "bp28",
+        "prompt": "Sau khi dùng S3 gây 7.000 Fixed Damage lên toàn bộ kẻ địch, Rinak tự chịu bất lợi nào?",
+        "options": [
+          "Tự Dispel hết Buff và tự dính Stun 1 turn",
+          "Tự mất 50% Current HP và dính Unhealable 2 turns",
+          "Tự giảm 50% CR và dính Seal 1 turn",
+          "Tự dính Decreased Defense 2 turns"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "id": "bp29",
+        "prompt": "Nội tại S2 (Noia's Guidance) của Shepherd of the Dark Diene tự động kích hoạt Dark Moon khi xảy ra điều kiện nào?",
+        "options": [
+          "Khi bất kỳ ai sử dụng Soulburn",
+          "Khi một đồng đội bị hạ gục",
+          "Khi phe địch sử dụng Non-attack Skill",
+          "Khi phe địch kích hoạt Counterattack"
+        ],
+        "correctIndex": 0
+      },
+      {
+        "id": "bp30",
+        "prompt": "Nội tại S2 (Scales of Equity) của Lady of the Scales cấp hiệu ứng Offering đầu trận cho đồng đội ở vị trí nào?",
+        "options": [
+          "Foremost (hàng trước)",
+          "Backmost (hàng sau)",
+          "Đồng đội có Attack cao nhất",
+          "Đồng đội có Max HP thấp nhất"
+        ],
+        "correctIndex": 0
+      }
+    ]
+  },
+  "greedFeast": {
+    "totalRounds": 4,
+    "discussDurationSec": 75,
+    "lockDurationSec": 15,
+    "revealDurationSec": 18,
+    "rounds": [
+      {
+        "pot": 1200,
+        "safeReward": 150,
+        "grinchReward": 350,
+        "label": "Hiệp 1"
+      },
+      {
+        "pot": 1200,
+        "safeReward": 150,
+        "grinchReward": 350,
+        "label": "Hiệp 2"
+      },
+      {
+        "pot": 1200,
+        "safeReward": 150,
+        "grinchReward": 350,
+        "label": "Hiệp 3"
+      },
+      {
+        "pot": 1800,
+        "safeReward": 200,
+        "grinchReward": 500,
+        "label": "Đêm Tiệc Cuối"
+      }
+    ]
+  },
+  "glassBridge": {
+    "totalSteps": 6,
+    "stepDurationSec": 8,
+    "stepRewards": [
+      80,
+      100,
+      140,
+      180,
+      250,
+      450
+    ]
+  },
+  "splitSteal": {
+    "debateDurationSec": 60,
+    "prizeTitle": "Hộp Quà Tối Thượng Của Huche",
+    "prizeDescription": "Cặp đôi Vô Địch có 60 giây tranh luận trước toàn thể otulowyet! Cả 2 bí mật bấm SPLIT (Chia đôi) hoặc STEAL (Cướp hết).",
+    "imageUrl": "/e7/splash/xmas-2026.webp",
+    "outcomes": {
+      "BOTH_SPLIT": {
+        "title": "COVENANT VĨNH CỬU! CẢ HAI CÙNG CHIA ĐÔI!",
+        "subtitle": "Niềm tin tuyệt đối đã chiến thắng! Hai bạn cùng chia đôi phần thưởng vô địch!"
+      },
+      "ONE_STEAL": {
+        "title": "DESCENDING BLADE! CÚ PHẢN BỘI ĐÊM GIÁNG SINH!",
+        "subtitle": "Kẻ chọn STEAL đã cướp sạch 100% phần thưởng ngay trước mắt người đồng đội!"
+      },
+      "BOTH_STEAL": {
+        "title": "HUCHE'S ULTIMATE CURSE! MẤT TRẮNG CẢ ĐÔI!",
+        "subtitle": "Cả hai đều chọn STEAL! Toàn bộ phần thưởng biến thành GIVEAWAY cho cả server otulowyet!"
+      }
+    }
+  },
+  "soulburnFinale": {
+    "questionsPerPair": 3,
+    "tierTimeLimitSec": {
+      "200": 12,
+      "400": 15,
+      "600": 18
+    },
+    "questions": [
+      {
+        "id": "sb-100-1",
+        "tier": 200,
+        "prompt": "Linh thú ham ăn bánh quy luôn đi theo Ras tên gì?",
+        "answer": "Arky (Arkasus)",
+        "acceptedAnswers": [
+          "arky",
+          "arkasus"
+        ]
+      },
+      {
+        "id": "sb-100-2",
+        "tier": 200,
+        "prompt": "Cần bao nhiêu lượt quay trên banner thường (Covenant Rate-Up) để chạm mốc bảo hiểm (Pity)?",
+        "answer": "121 lượt",
+        "acceptedAnswers": [
+          "121",
+          "121 luot"
+        ]
+      },
+      {
+        "id": "sb-100-3",
+        "tier": 200,
+        "prompt": "Tên chủ quán rượu (Lobby) nơi người chơi hay vào refresh Secret Shop mua vé?",
+        "answer": "Garo",
+        "acceptedAnswers": [
+          "garo"
+        ]
+      },
+      {
+        "id": "sb-100-4",
+        "tier": 200,
+        "prompt": "Tên con Rồng Hunt hệ Hỏa được farm nhiều nhất để lấy set Speed & Crit?",
+        "answer": "Wyvern",
+        "acceptedAnswers": [
+          "wyvern",
+          "w13",
+          "wyvern 13"
+        ]
+      },
+      {
+        "id": "sb-100-5",
+        "tier": 200,
+        "prompt": "Tỉ lệ Kháng Hiệu Ứng bẩm sinh tối thiểu không thể xóa bỏ trong Epic Seven là bao nhiêu %?",
+        "answer": "15%",
+        "acceptedAnswers": [
+          "15",
+          "15%"
+        ]
+      },
+      {
+        "id": "sb-100-6",
+        "tier": 200,
+        "prompt": "Tên vật phẩm hình củ sâm dùng để nâng cấp kỹ năng (Skill Enhance) cho tướng 4–5 sao?",
+        "answer": "MolaGora",
+        "acceptedAnswers": [
+          "molagora",
+          "mola"
+        ]
+      },
+      {
+        "id": "sb-100-7",
+        "tier": 200,
+        "prompt": "Idol hệ Hỏa nổi tiếng nhất PvE với kỹ năng hóa dạng ca sĩ buff công & hồi máu toàn đội là ai?",
+        "answer": "Tamarinne",
+        "acceptedAnswers": [
+          "tamarinne",
+          "tama"
+        ]
+      },
+      {
+        "id": "sb-100-8",
+        "tier": 200,
+        "prompt": "Cần tối đa bao nhiêu điểm Soul để đầy hoàn toàn thanh Soul trong trận đấu?",
+        "answer": "80 Souls (8 viên)",
+        "acceptedAnswers": [
+          "80",
+          "8",
+          "80 souls",
+          "8 vien"
+        ]
+      },
+      {
+        "id": "sb-100-9",
+        "tier": 200,
+        "prompt": "Thương gia goblin chuyên xuất hiện bán đồ giá chát trong Labyrinth và sảnh chờ tên gì?",
+        "answer": "Huche",
+        "acceptedAnswers": [
+          "huche"
+        ]
+      },
+      {
+        "id": "sb-100-10",
+        "tier": 200,
+        "prompt": "Tướng 5 sao Moonlight hệ Bóng Tối nổi tiếng với câu thoại \"Can you hear the approaching ruin?\" là ai?",
+        "answer": "Arbiter Vildred",
+        "acceptedAnswers": [
+          "arbiter vildred",
+          "avildred",
+          "arby",
+          "a vildred"
+        ]
+      },
+      {
+        "id": "sb-100-11",
+        "tier": 200,
+        "prompt": "Set trang bị 4 mảnh nào giúp tướng tăng +25% Speed?",
+        "answer": "Speed Set",
+        "acceptedAnswers": [
+          "speed",
+          "speed set",
+          "toc do"
+        ]
+      },
+      {
+        "id": "sb-100-12",
+        "tier": 200,
+        "prompt": "Tên lục địa chính nơi diễn ra toàn bộ câu chuyện của Episode 1?",
+        "answer": "Ritania",
+        "acceptedAnswers": [
+          "ritania"
+        ]
+      },
+      {
+        "id": "sb-200-1",
+        "tier": 400,
+        "prompt": "Artifact 4 sao của Mage giúp cả đội nhận sẵn 20 Souls ngay đầu trận (ở mốc +30) tên là gì?",
+        "answer": "Tagehel's Ancient Book",
+        "acceptedAnswers": [
+          "tagehel",
+          "tagehels ancient book",
+          "book",
+          "sach tagehel"
+        ]
+      },
+      {
+        "id": "sb-200-2",
+        "tier": 400,
+        "prompt": "Vũ trụ song song nào trong Moonlight Theater chứa bộ ba Conqueror Lilias, Mediator Kawerik và Remnant Violet?",
+        "answer": "Fallen Land",
+        "acceptedAnswers": [
+          "fallen land"
+        ]
+      },
+      {
+        "id": "sb-200-3",
+        "tier": 400,
+        "prompt": "Debuff Decrease Defense (Phá giáp) làm giảm chính xác bao nhiêu % Defense của mục tiêu?",
+        "answer": "70%",
+        "acceptedAnswers": [
+          "70",
+          "70%"
+        ]
+      },
+      {
+        "id": "sb-200-4",
+        "tier": 400,
+        "prompt": "Tên kỹ năng S3 trứ danh của Krau gây sát thương xuyên giáp dựa theo lượng máu đã mất?",
+        "answer": "Summon Ziegfried",
+        "acceptedAnswers": [
+          "summon ziegfried",
+          "ziegfried"
+        ]
+      },
+      {
+        "id": "sb-200-5",
+        "tier": 400,
+        "prompt": "Em gái ruột của Cermia — người nắm giữ tiền tiêu vặt của cô nàng cờ bạc này — là ai?",
+        "answer": "Carrot",
+        "acceptedAnswers": [
+          "carrot",
+          "researcher carrot"
+        ]
+      },
+      {
+        "id": "sb-200-6",
+        "tier": 400,
+        "prompt": "Tướng 5 sao Moonlight nào có nội tại khóa tốc độ cả trận, khiến không ai vượt quá 90% Speed của cô ta?",
+        "answer": "Harsetti",
+        "acceptedAnswers": [
+          "harsetti"
+        ]
+      },
+      {
+        "id": "sb-200-7",
+        "tier": 400,
+        "prompt": "Artifact 5 sao của Knight giúp gánh một phần sát thương cho cả đội (tối đa 20% ở +30) tên gì?",
+        "answer": "Aurius",
+        "acceptedAnswers": [
+          "aurius"
+        ]
+      },
+      {
+        "id": "sb-200-8",
+        "tier": 400,
+        "prompt": "Cần bao nhiêu lượt quay trên banner Mystic Summon để chạm mốc bảo hiểm (Pity) tướng ML 5 sao?",
+        "answer": "200 lượt",
+        "acceptedAnswers": [
+          "200",
+          "200 luot"
+        ]
+      },
+      {
+        "id": "sb-200-9",
+        "tier": 400,
+        "prompt": "Chủ tiệm rèn vũ khí tóc đỏ luôn đứng bên lò rèn ở Sanctuary tên là gì?",
+        "answer": "Artena",
+        "acceptedAnswers": [
+          "artena"
+        ]
+      },
+      {
+        "id": "sb-200-10",
+        "tier": 400,
+        "prompt": "Boss cuối Episode 3 phiên bản búp bê cơ khí thống trị Politia tên là gì?",
+        "answer": "Belian",
+        "acceptedAnswers": [
+          "belian"
+        ]
+      },
+      {
+        "id": "sb-200-11",
+        "tier": 400,
+        "prompt": "Buff Evasion (mũi tên xanh né) cộng thêm bao nhiêu % tỉ lệ né tránh?",
+        "answer": "50%",
+        "acceptedAnswers": [
+          "50",
+          "50%"
+        ]
+      },
+      {
+        "id": "sb-200-12",
+        "tier": 400,
+        "prompt": "Artifact 5 sao của Ranger giúp tướng tự động nhận Stealth (Tàng hình) ngay khi vào trận tên gì?",
+        "answer": "Guiding Light",
+        "acceptedAnswers": [
+          "guiding light",
+          "gl"
+        ]
+      },
+      {
+        "id": "sb-300-1",
+        "tier": 600,
+        "prompt": "Tên thanh kiếm huyền thoại mà Straze sử dụng để chém đôi các vị thần và hành tinh?",
+        "answer": "Fastus",
+        "acceptedAnswers": [
+          "fastus"
+        ]
+      },
+      {
+        "id": "sb-300-2",
+        "tier": 600,
+        "prompt": "Trong Tứ Đại Kiếm của Natalon, thanh kiếm mùa nào từng theo Vildred sang Ritania ở Episode 1?",
+        "answer": "Kiếm Mùa Hạ (Summer Twilight)",
+        "acceptedAnswers": [
+          "summer twilight",
+          "mua ha",
+          "kiem mua ha"
+        ]
+      },
+      {
+        "id": "sb-300-3",
+        "tier": 600,
+        "prompt": "Effect Resistance (ER) cần cao hơn Effectiveness (Eff) của đối thủ ít nhất bao nhiêu % để kháng tuyệt đối 100% debuff?",
+        "answer": "100%",
+        "acceptedAnswers": [
+          "100",
+          "100%",
+          "er hon eff 100"
+        ]
+      },
+      {
+        "id": "sb-300-4",
+        "tier": 600,
+        "prompt": "Tên vị thần sáng tạo đã dùng thân xác mình hóa thành thế giới trong Epic Seven?",
+        "answer": "Orbis",
+        "acceptedAnswers": [
+          "orbis"
+        ]
+      },
+      {
+        "id": "sb-300-5",
+        "tier": 600,
+        "prompt": "Trong Episode 2, tên hành tinh quê hương của Straze và Roana trước khi bị hủy diệt là gì?",
+        "answer": "Rekos",
+        "acceptedAnswers": [
+          "rekos"
+        ]
+      },
+      {
+        "id": "sb-300-6",
+        "tier": 600,
+        "prompt": "Một món trang bị Đỏ (Epic) nâng từ +0 lên +15 sẽ nhận tổng cộng bao nhiêu lần roll chỉ số phụ (substat)?",
+        "answer": "5 lần roll (+3, +6, +9, +12, +15)",
+        "acceptedAnswers": [
+          "5",
+          "5 lan"
+        ]
+      },
+      {
+        "id": "sb-300-7",
+        "tier": 600,
+        "prompt": "Tướng 5 sao Moonlight nào có S2 nội tại khiến đối thủ KHÔNG THỂ nhận Souls trong suốt trận đấu?",
+        "answer": "Belian",
+        "acceptedAnswers": [
+          "belian"
+        ]
+      },
+      {
+        "id": "sb-300-8",
+        "tier": 600,
+        "prompt": "Tên vị Guardian (Hộ Thần) của thời gian gắn kết với cô học sinh thiên tài Yuna?",
+        "answer": "Kazran",
+        "acceptedAnswers": [
+          "kazran"
+        ]
+      },
+      {
+        "id": "sb-300-9",
+        "tier": 600,
+        "prompt": "Ở trang bị cấp 85 chưa Reforge, chỉ số Speed cao nhất có thể ra trong 1 lần roll đơn lẻ là bao nhiêu?",
+        "answer": "5 Speed (cực hiếm, thường max 4)",
+        "acceptedAnswers": [
+          "5",
+          "4",
+          "5 speed",
+          "4 speed"
+        ]
+      },
+      {
+        "id": "sb-300-10",
+        "tier": 600,
+        "prompt": "Tên tổ chức sát thủ ngầm mà Assassin Cidd, Assassin Coli và Schuri từng trực thuộc ở Ritania?",
+        "answer": "Dagger Sicar",
+        "acceptedAnswers": [
+          "dagger sicar",
+          "sicar"
+        ]
+      },
+      {
+        "id": "sb-300-11",
+        "tier": 600,
+        "prompt": "Buff Vigor (của Conqueror Lilias) tăng bao nhiêu % Attack và bao nhiêu % Defense?",
+        "answer": "30% Attack và 30% Defense",
+        "acceptedAnswers": [
+          "30",
+          "30%",
+          "30% atk va 30% def",
+          "30 30"
+        ]
+      },
+      {
+        "id": "sb-300-12",
+        "tier": 600,
+        "prompt": "Tướng 5 sao Moonlight nào có nội tại luôn đi đầu trận nhờ nhận +20% Combat Readiness ngay khi vào trận?",
+        "answer": "Zio",
+        "acceptedAnswers": [
+          "zio"
+        ]
+      }
+    ]
+  }
+}

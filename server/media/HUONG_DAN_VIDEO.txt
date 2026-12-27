@@ -1,0 +1,23 @@
+HƯỚNG DẪN THÊM VIDEO CHO VÒNG 4 — TĂNG TỐC VIDEO OLYMPIA
+=======================================================
+
+1. Chép các file video `.mp4` hoặc `.webm` (khuyến nghị 720p, < 20MB để mọi người tải mượt trên mạng) vào chính thư mục này (`server/media/`).
+   Ví dụ: `server/media/skill-s3-ras.mp4`
+
+2. Mở file `server/data/content.json`, tìm mục `"videoRush"`, và cấu hình như sau:
+   {
+     "id": "v1",
+     "title": "Đoán Hero Qua Animation S3",
+     "prompt": "Xem clip chạy từ từ và đoán tên Hero này nhanh nhất có thể!",
+     "revealMode": "VIDEO",
+     "videoUrl": "/media/skill-s3-ras.mp4",
+     "answer": "Ras",
+     "acceptedAnswers": ["ras", "adventurer ras", "aras"],
+     "durationSec": 25,
+     "tierPoints": [400, 300, 200, 100],
+     "hint": "Nhân vật chính Episode 1!"
+   }
+
+3. Nếu chưa có video, bạn có thể dùng `"revealMode": "PIXEL_ZOOM"` kết hợp `"imageUrl": "/art/avildred.jpg"` — hệ thống sẽ tự tạo hiệu ứng phóng to, làm mờ pixel rồi lộ dần rõ nét như Olympia!
+
+4. Lưu `content.json`, vào `/host` bấm nút **RELOAD JSON** là dùng được ngay không cần tắt server!
