@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Monitor, Radio, Shield, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { PixelWinterBackdrop } from '../components/PixelWinterBackdrop';
 import { E7Icon, NpcAvatar } from '../components/E7Assets';
 import { soundFX } from '../lib/sound';
@@ -199,33 +199,8 @@ export function HomePage() {
             ))}
           </div>
         </section>
-        {/* Discreet Staff / MC Area — separated from player controls */}
-        <footer className="mt-1 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-[#223863] pt-2.5 text-[10px] font-bold uppercase text-slate-500">
+        <footer className="mt-1 flex items-center justify-center border-t border-dashed border-[#223863] pt-2.5 text-[10px] font-bold uppercase text-slate-500">
           <span>OUTLAWYER&apos;S WINTER DUO • 27.12</span>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-slate-600">KHU VỰC BTC:</span>
-            <button
-              type="button"
-              onClick={() => navigate('/broadcast')}
-              className="inline-flex items-center gap-1 border border-[#223863] bg-[#040710] px-2 py-0.5 text-slate-400 hover:border-[#00e5ff] hover:text-[#00e5ff]"
-            >
-              <Monitor className="h-3 w-3" /> SÂN KHẤU
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/control')}
-              className="inline-flex items-center gap-1 border border-[#223863] bg-[#040710] px-2 py-0.5 text-slate-400 hover:border-[#ffd166] hover:text-[#ffd166]"
-            >
-              <Shield className="h-3 w-3" /> MC PANEL
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/rehearsal')}
-              className="inline-flex items-center gap-1 border border-[#223863] bg-[#040710] px-2 py-0.5 text-slate-400 hover:border-[#ff2e74] hover:text-[#ff2e74]"
-            >
-              <Radio className="h-3 w-3" /> LIVE PREVIEW
-            </button>
-          </div>
         </footer>
       </div>
     </div>

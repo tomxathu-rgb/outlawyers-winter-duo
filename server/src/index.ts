@@ -269,7 +269,12 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
     const ackOk = (ack: unknown, res: AckResult<unknown>) => { if (typeof ack === 'function') ack(res); };
     const hg = (ack: unknown) => { if (!reqHost(socket)) { ackOk(ack, { ok: false, error: 'No host auth.' }); return false; } return true; };
 
-    socket.on('stage:join', (ack) => { sessions.set(socket.id, { role: 'stage' }); broadcastState(); ackOk(ack, { ok: true }); });
+    socket.on('stage:join', (p: { pin?: string } | ((r: AckResult<unknown>) => void), maybeAck?: unknown) => {
+      const ack = typeof p === 'function' ? p : maybeAck;
+      const pin = typeof p === 'object' && p?.pin ? p.pin : '';
+      if (!engine.verifyHostPin(pin)) { ackOk(ack, { ok: false, error: 'Sai mã PIN.' }); return; }
+      sessions.set(socket.id, { role: 'stage' }); broadcastState(); ackOk(ack, { ok: true });
+    });
     socket.on('spectator:join', (ack) => { sessions.set(socket.id, { role: 'spectator' }); broadcastState(); ackOk(ack, { ok: true }); });
     socket.on('host:auth', (p: { pin?: string }, ack) => {
       if (!engine.verifyHostPin(p?.pin ?? '')) { ackOk(ack, { ok: false, error: 'Sai mã PIN.' }); return; }

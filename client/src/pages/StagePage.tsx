@@ -31,7 +31,13 @@ import { AwardCeremonyStage } from '../components/AwardCeremonyStage';
 import { RoundVictoryOverlay, type RoundVictorySummary } from '../components/RoundVictoryOverlay';
 import { StageControlBar } from '../components/StageControlBar';
 
+const PIN_KEY = 'orbis_host_pin_v1';
+
 export function StagePage() {
+  const [pin, setPin] = useState(() => sessionStorage.getItem(PIN_KEY) || '');
+  const [stageAuthed, setStageAuthed] = useState(false);
+  const [pinErr, setPinErr] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
   const [state, setState] = useState<ClientGameState | null>(null);
   const [soundOn, setSoundOn] = useState(true);
   const [audioUnlocked, setAudioUnlocked] = useState(false);
@@ -192,7 +198,17 @@ export function StagePage() {
       setRulesOpen(false);
     };
     const joinStage = () => {
-      void emitWithAck('stage:join');
+      const saved = sessionStorage.getItem(PIN_KEY);
+      if (!saved) return;
+      void emitWithAck('stage:join', { pin: saved }).then((res) => {
+        if (res.ok) {
+          setStageAuthed(true);
+          setPinErr('');
+        } else {
+          sessionStorage.removeItem(PIN_KEY);
+          setStageAuthed(false);
+        }
+      });
     };
     socket.on('state:update', onState);
     socket.on('summon:reveal', onSummon);
@@ -419,6 +435,56 @@ export function StagePage() {
       soundFX.setExternalDuck(false);
     }
   }, [state?.round, state?.soulburnFinale.runtime.phase, activeEndsAt, countdown]);
+
+  if (!stageAuthed) {
+    return (
+      <div className="relative flex min-h-dvh items-center justify-center bg-[#050a14] p-4">
+        <PixelWinterBackdrop snowEnabled />
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const trimmed = pin.trim();
+            if (!trimmed) return;
+            setAuthBusy(true);
+            const res = await emitWithAck('stage:join', { pin: trimmed });
+            setAuthBusy(false);
+            if (!res.ok) {
+              setPinErr(res.error || 'Sai mật khẩu!');
+              return;
+            }
+            sessionStorage.setItem(PIN_KEY, trimmed);
+            setStageAuthed(true);
+            setPinErr('');
+          }}
+          className="arcade-panel-cyan relative z-10 w-full max-w-sm p-6 text-center"
+        >
+          <E7Icon id="legend" size={44} />
+          <h1 className="pixel-glitch-sm mt-2 font-display text-2xl font-bold uppercase">SÂN KHẤU // STAGE</h1>
+          <p className="mt-1 text-xs text-slate-400">Nhập mật khẩu BTC để mở màn hình chiếu.</p>
+          <input
+            type="password"
+            value={pin}
+            onChange={(e) => setPin(e.target.value)}
+            placeholder="Nhập mật khẩu..."
+            autoFocus
+            className="mt-4 w-full border-2 border-[#223863] bg-[#040710] px-4 py-3 text-center font-pixel text-xl text-[#ffd166] outline-none focus:border-[#00e5ff]"
+          />
+          {pinErr && (
+            <div className="mt-2 border border-[#ff2e74] bg-[#ff2e74]/20 px-2 py-1 text-xs font-bold text-white">
+              {pinErr}
+            </div>
+          )}
+          <button
+            type="submit"
+            disabled={authBusy}
+            className="kahoot-btn kahoot-cyan mt-4 w-full py-3 text-sm uppercase disabled:opacity-50"
+          >
+            {authBusy ? 'ĐANG MỞ...' : 'MỞ SÂN KHẤU'}
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   if (!state) {
     return <div className="flex min-h-screen items-center justify-center bg-[#050a14] font-pixel text-xs text-[#00e5ff]">CONNECTING STAGE...</div>;

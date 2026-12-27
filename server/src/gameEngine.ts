@@ -341,7 +341,7 @@ export class GameEngine {
     this.round8LoadedMtimeMs = getRound8MtimeMs();
     this.round8LastStatAt = Date.now();
     this.roomCode = (process.env.ROOM_CODE || this.content.meta.defaultRoomCode).trim().toUpperCase();
-    this.hostPin = process.env.HOST_PIN || this.content.meta.defaultHostPin || '2712';
+    this.hostPin = process.env.HOST_PIN || this.content.meta.defaultHostPin || '0406';
     this.initRoundStates();
 
     if (this.enablePersistence) {

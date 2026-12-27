@@ -41,7 +41,7 @@ async function run() {
     const host = connect(); const stage = connect(); const spec = connect(); const p1 = connect();
     await Promise.all([host, stage, spec, p1].map((c) => new Promise<void>((r) => c.socket.on('connect', r))));
     assert.equal((await emitAck(host.socket, 'host:auth', { pin: engine.hostPin })).ok, true);
-    assert.equal((await emitAck(stage.socket, 'stage:join')).ok, true);
+    assert.equal((await emitAck(stage.socket, 'stage:join', { pin: engine.hostPin })).ok, true);
     assert.equal((await emitAck(spec.socket, 'spectator:join')).ok, true);
 
     // 1. Test AutoPair + Shared Pair Avatar + Adaptive Color
