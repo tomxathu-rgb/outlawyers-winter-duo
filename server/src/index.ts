@@ -140,6 +140,7 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
       eventTitle: engine.content.meta.title,
       discordOAuthEnabled: oauth.enabled,
       players: engine.getPublicRosterStatus(),
+      takenAvatars: engine.getTakenAvatars(),
     });
   });
 
@@ -477,7 +478,12 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
 
     socket.on('disconnect', () => {
       const sess = sessions.get(socket.id); sessions.delete(socket.id);
-      if (sess?.role === 'player' && sess.playerId) engine.setPlayerConnected(sess.playerId, false);
+      if (sess?.role === 'player' && sess.playerId) {
+        const stillConnected = Array.from(sessions.values()).some(
+          (s) => s.role === 'player' && s.playerId === sess.playerId
+        );
+        if (!stillConnected) engine.setPlayerConnected(sess.playerId, false);
+      }
       else if (sess?.role === 'stage' || sess?.role === 'spectator') broadcastState();
     });
   });

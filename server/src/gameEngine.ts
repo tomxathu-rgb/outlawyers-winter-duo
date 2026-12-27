@@ -454,8 +454,30 @@ export class GameEngine {
     }, safeMs);
   }
 
-  private pickUniqueHeroAvatar(preferred?: HeroAvatarId): HeroAvatarId {
-    const used = new Set(Object.values(this.pairs).map((p) => p.avatar));
+  private getTakenAvatarSet(excludePlayerId?: string, excludePairId?: string): Set<HeroAvatarId> {
+    const used = new Set<HeroAvatarId>();
+    for (const pair of Object.values(this.pairs)) {
+      if (excludePairId && pair.id === excludePairId) continue;
+      used.add(pair.avatar);
+    }
+    for (const p of Object.values(this.players)) {
+      if (p.isBot || p.pairId || !p.connected) continue;
+      if (excludePlayerId && p.id === excludePlayerId) continue;
+      used.add(p.avatar);
+    }
+    return used;
+  }
+
+  public getTakenAvatars(): HeroAvatarId[] {
+    return Array.from(this.getTakenAvatarSet());
+  }
+
+  private pickUniqueHeroAvatar(
+    preferred?: HeroAvatarId,
+    excludePlayerId?: string,
+    excludePairId?: string
+  ): HeroAvatarId {
+    const used = this.getTakenAvatarSet(excludePlayerId, excludePairId);
     if (preferred && !used.has(preferred)) return preferred;
     const avail = HERO_AVATARS.find((h) => !used.has(h.id));
     return avail ? avail.id : preferred ?? HERO_AVATARS[Object.keys(this.pairs).length % HERO_AVATARS.length].id;
@@ -777,11 +799,14 @@ export class GameEngine {
           found.discordUsername = discord.username;
           if (discord.avatarUrl) found.discordAvatarUrl = discord.avatarUrl;
         }
-        if (avatar) {
-          found.avatar = avatar;
-          if (found.pairId && this.pairs[found.pairId]) {
-            this.pairs[found.pairId].avatar = avatar;
-            this.syncPairIdentity(this.pairs[found.pairId]);
+        if (avatar && avatar !== found.avatar) {
+          const taken = this.getTakenAvatarSet(found.id, found.pairId ?? undefined);
+          if (!taken.has(avatar)) {
+            found.avatar = avatar;
+            if (found.pairId && this.pairs[found.pairId]) {
+              this.pairs[found.pairId].avatar = avatar;
+              this.syncPairIdentity(this.pairs[found.pairId]);
+            }
           }
         }
         if (testMode?.pairName && !found.pairId) this.attachNamedTestPair(found.id, testMode.pairName);
@@ -812,23 +837,34 @@ export class GameEngine {
       if (preRegMatch.connected && (!discord?.id || preRegMatch.discordId !== discord.id)) {
         return { ok: false, error: `Slot "${preRegMatch.name}" đang có người online. Nếu là bạn, hãy tải lại tab cũ hoặc nhờ MC hỗ trợ.` };
       }
+      if (!preRegMatch.pairId) {
+        if (avatar) {
+          if (this.getTakenAvatarSet(preRegMatch.id).has(avatar)) {
+            return { ok: false, error: 'Avatar NPC này đã có người hoặc cặp khác chọn trước rồi! Hãy chọn NPC khác.' };
+          }
+          preRegMatch.avatar = avatar;
+        } else {
+          preRegMatch.avatar = this.pickUniqueHeroAvatar(preRegMatch.avatar, preRegMatch.id);
+        }
+      }
       preRegMatch.connected = true;
       if (discord) {
         preRegMatch.discordId = discord.id;
         preRegMatch.discordUsername = discord.username;
         if (discord.avatarUrl) preRegMatch.discordAvatarUrl = discord.avatarUrl;
       }
-      if (avatar && !preRegMatch.pairId) {
-        preRegMatch.avatar = avatar;
-      }
       this.emitChange();
       return { ok: true, data: { playerId: preRegMatch.id, token: preRegMatch.token, claimedPreRegistered: true } };
+    }
+
+    if (avatar && !autoPair && !testMode && this.getTakenAvatarSet().has(avatar)) {
+      return { ok: false, error: 'Avatar NPC này đã có người hoặc cặp khác chọn trước rồi! Hãy chọn NPC khác.' };
     }
 
     const id = genId('pl');
     const token = crypto.randomBytes(12).toString('hex');
     const pos = randomSpawn();
-    const chosenAvatar = avatar ?? this.pickUniqueHeroAvatar();
+    const chosenAvatar = avatar && !this.getTakenAvatarSet().has(avatar) ? avatar : this.pickUniqueHeroAvatar(avatar);
     this.players[id] = {
       id, token, name: cleanName, avatar: chosenAvatar, x: pos.x, y: pos.y, emote: null,
       pairId: null, slot: null, inSoloPool: false, connected: true,
@@ -964,6 +1000,9 @@ export class GameEngine {
     const p = this.players[playerId];
     if (!p) return { ok: false, error: 'Không tìm thấy.' };
     if (!HERO_AVATARS.some((h) => h.id === avatar)) return { ok: false, error: 'Avatar không hợp lệ.' };
+    if (this.getTakenAvatarSet(p.id, p.pairId ?? undefined).has(avatar)) {
+      return { ok: false, error: 'Avatar NPC này đã có người hoặc cặp khác chọn trước rồi!' };
+    }
     p.avatar = avatar;
     // Sync avatar + adaptive color across the whole pair!
     if (p.pairId && this.pairs[p.pairId]) {
@@ -977,6 +1016,7 @@ export class GameEngine {
   public playerMove(playerId: string, x: number, y: number, silent = false): AckResult<{ optionIndex?: number }> {
     const p = this.players[playerId];
     if (!p) return { ok: false, error: 'Không tìm thấy.' };
+    if (!p.connected && !p.isBot) p.connected = true;
     const nx = Number(x);
     const ny = Number(y);
     if (!Number.isFinite(nx) || !Number.isFinite(ny)) return { ok: false, error: 'Tọa độ không hợp lệ.' };
@@ -1052,11 +1092,20 @@ export class GameEngine {
     if (!player) return { ok: false, error: 'Không tìm thấy.' };
     const cleanName = pairName.trim().slice(0, 28);
     if (!cleanName) return { ok: false, error: 'Nhập tên cặp đôi.' };
+
+    const requestedAvatar = avatar ?? player.avatar;
+    const taken = this.getTakenAvatarSet(playerId, player.pairId ?? undefined);
+    if (avatar && taken.has(requestedAvatar)) {
+      return { ok: false, error: 'Avatar NPC này đã có người hoặc cặp khác chọn trước rồi!' };
+    }
+
     this.removePlayerFromCurrentPair(playerId);
     player.inSoloPool = false;
 
     const preset = PAIR_EMBLEMS[Object.keys(this.pairs).length % PAIR_EMBLEMS.length];
-    const sharedAvatar = avatar ?? player.avatar;
+    const sharedAvatar = taken.has(requestedAvatar)
+      ? this.pickUniqueHeroAvatar(requestedAvatar, playerId)
+      : requestedAvatar;
     const pal = getHeroPalette(sharedAvatar);
     const id = genId('pair');
     const pair: Pair = {

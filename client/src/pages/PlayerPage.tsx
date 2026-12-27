@@ -59,6 +59,7 @@ export function PlayerPage() {
     discordLinked: boolean;
     discordUsername?: string;
   }>>([]);
+  const [takenAvatars, setTakenAvatars] = useState<HeroAvatarId[]>([]);
   const [discordOAuthEnabled, setDiscordOAuthEnabled] = useState(false);
   const [discordTicket, setDiscordTicket] = useState<string | null>(searchParams.get('discordTicket'));
   const [discordProfile, setDiscordProfile] = useState<{
@@ -321,6 +322,14 @@ export function PlayerPage() {
       .then((data) => {
         if (data?.ok) {
           if (Array.isArray(data.players)) setRosterPlayers(data.players);
+          if (Array.isArray(data.takenAvatars)) {
+            const taken = data.takenAvatars as HeroAvatarId[];
+            setTakenAvatars(taken);
+            setPickedAvatar((cur) => {
+              if (!taken.includes(cur)) return cur;
+              return HERO_AVATARS.find((h) => !taken.includes(h.id))?.id ?? cur;
+            });
+          }
           setDiscordOAuthEnabled(Boolean(data.discordOAuthEnabled));
         }
       })
@@ -402,7 +411,18 @@ export function PlayerPage() {
                 discordTicket: discordTicket || undefined,
               });
               setJoining(false);
-              if (!res.ok || !res.data) return notify(res.error || 'Lỗi vào phòng.', true);
+              if (!res.ok || !res.data) {
+                fetch('/api/roster')
+                  .then((r) => r.json())
+                  .then((data) => {
+                    if (data?.ok) {
+                      if (Array.isArray(data.players)) setRosterPlayers(data.players);
+                      if (Array.isArray(data.takenAvatars)) setTakenAvatars(data.takenAvatars);
+                    }
+                  })
+                  .catch(() => {});
+                return notify(res.error || 'Lỗi vào phòng.', true);
+              }
               localStorage.setItem(tokenStorageKey, res.data.token);
             }}
             style={{ borderColor: pal.color, boxShadow: `0 6px 0 #040710, 0 0 32px ${pal.glow}` }}
@@ -457,7 +477,12 @@ export function PlayerPage() {
                         disabled={rp.connected}
                         onClick={() => {
                           setNickname(rp.name);
-                          setPickedAvatar(rp.avatar);
+                          if (rp.pairName || !takenAvatars.includes(rp.avatar)) {
+                            setPickedAvatar(rp.avatar);
+                          } else {
+                            const free = HERO_AVATARS.find((h) => !takenAvatars.includes(h.id))?.id;
+                            setPickedAvatar(free ?? rp.avatar);
+                          }
                         }}
                         className={`flex flex-col items-start border px-2 py-1.5 text-left transition-colors ${
                           rp.connected
@@ -499,22 +524,40 @@ export function PlayerPage() {
               {HERO_AVATARS.map((h) => {
                 const hp = getHeroPalette(h.id);
                 const active = pickedAvatar === h.id;
+                const selectedRoster = rosterPlayers.find(
+                  (rp) => rp.name.trim().toLowerCase() === nickname.trim().toLowerCase()
+                );
+                const isTaken =
+                  takenAvatars.includes(h.id) &&
+                  !(selectedRoster?.pairName && selectedRoster.avatar === h.id);
                 return (
                   <button
                     type="button"
                     key={h.id}
+                    disabled={isTaken}
                     onClick={() => setPickedAvatar(h.id)}
-                    title={h.name}
+                    title={isTaken ? `${h.name} (Đã có người chọn)` : h.name}
                     style={{
-                      borderColor: active ? '#ffffff' : hp.color,
+                      borderColor: active ? '#ffffff' : isTaken ? '#223863' : hp.color,
                       backgroundColor: active ? hp.bg : 'rgba(7, 18, 38, 0.9)',
                     }}
-                    className={`flex flex-col items-center gap-1 border-2 p-1.5 text-center transition-all ${active ? 'scale-[1.03] ring-1 ring-white' : 'opacity-85 hover:opacity-100'}`}
+                    className={`relative flex flex-col items-center gap-1 border-2 p-1.5 text-center transition-all ${
+                      isTaken
+                        ? 'cursor-not-allowed opacity-35 grayscale'
+                        : active
+                          ? 'scale-[1.03] ring-1 ring-white'
+                          : 'opacity-85 hover:opacity-100'
+                    }`}
                   >
-                    <HeroAvatar id={h.id} size={48} borderColor={active ? '#ffffff' : hp.color} />
+                    <HeroAvatar id={h.id} size={48} borderColor={active ? '#ffffff' : isTaken ? '#223863' : hp.color} />
                     <span className="w-full truncate text-[10px] font-bold leading-tight text-slate-100">
                       {h.name}
                     </span>
+                    {isTaken && (
+                      <span className="absolute right-0.5 top-0.5 bg-[#040710]/95 px-1 font-pixel text-[7px] text-[#ff2e74]">
+                        ĐÃ CHỌN
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -576,6 +619,15 @@ export function PlayerPage() {
     if (state.round === 'LOBBY' || !pair) {
       const openPairs = state.pairs.filter((p) => p.memberIds.length < 2);
       const lobbyMessages = state.allChat ?? [];
+      const lobbyTakenAvatars = new Set<HeroAvatarId>();
+      for (const pr of state.pairs) {
+        if (pair && pr.id === pair.id) continue;
+        lobbyTakenAvatars.add(pr.avatar);
+      }
+      for (const pl of state.players) {
+        if (pl.isBot || pl.pairId || !pl.connected || pl.id === self.id) continue;
+        lobbyTakenAvatars.add(pl.avatar);
+      }
       return (
         <div className="grid items-stretch gap-3 lg:grid-cols-12">
           {/* Dominant Full-Size Game Arena */}
@@ -628,26 +680,40 @@ export function PlayerPage() {
                     {HERO_AVATARS.map((h) => {
                       const hp = getHeroPalette(h.id);
                       const active = pair.avatar === h.id;
+                      const isTaken = !active && lobbyTakenAvatars.has(h.id);
                       return (
                         <button
                           key={h.id}
                           type="button"
-                          title={h.name}
+                          disabled={isTaken}
+                          title={isTaken ? `${h.name} (Đã có người/cặp khác chọn)` : h.name}
                           onClick={async () => {
-                            await emitWithAck('player:setAvatar', { avatar: h.id });
+                            const res = await emitWithAck('player:setAvatar', { avatar: h.id });
+                            if (!res.ok) return notify(res.error || 'Không thể đổi NPC.', true);
                             setChangingAvatar(false);
                             notify(`Đã đổi NPC ${h.name} & màu thích ứng cho cả cặp!`);
                           }}
                           style={{
-                            borderColor: active ? '#ffffff' : hp.color,
+                            borderColor: active ? '#ffffff' : isTaken ? '#223863' : hp.color,
                             backgroundColor: active ? hp.bg : '#040710',
                           }}
-                          className={`arcade-card-hover flex flex-col items-center gap-1 border p-1 text-center ${active ? 'ring-1 ring-white' : 'opacity-85 hover:opacity-100'}`}
+                          className={`relative flex flex-col items-center gap-1 border p-1 text-center ${
+                            isTaken
+                              ? 'cursor-not-allowed opacity-35 grayscale'
+                              : active
+                                ? 'arcade-card-hover ring-1 ring-white'
+                                : 'arcade-card-hover opacity-85 hover:opacity-100'
+                          }`}
                         >
-                          <HeroAvatar id={h.id} size={34} borderColor={active ? '#ffffff' : hp.color} />
+                          <HeroAvatar id={h.id} size={34} borderColor={active ? '#ffffff' : isTaken ? '#223863' : hp.color} />
                           <span className="w-full truncate text-[9px] font-bold leading-tight text-slate-100">
                             {h.name}
                           </span>
+                          {isTaken && (
+                            <span className="absolute right-0.5 top-0.5 bg-[#040710]/95 px-1 font-pixel text-[6px] text-[#ff2e74]">
+                              ĐÃ CHỌN
+                            </span>
+                          )}
                         </button>
                       );
                     })}
@@ -656,6 +722,68 @@ export function PlayerPage() {
               </div>
             ) : (
               <div className="arcade-panel-cyan shrink-0 space-y-2.5 p-3">
+                <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <HeroAvatar id={self.avatar} size={34} borderColor={myPairColor} />
+                    <div className="min-w-0">
+                      <div className="truncate font-pixel text-[8px] uppercase text-[#00e5ff]">SOLO • NPC CỦA BẠN</div>
+                      <div className="truncate text-xs font-bold text-white">
+                        {HERO_AVATARS.find((h) => h.id === self.avatar)?.name ?? self.avatar}
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setChangingAvatar((v) => !v)}
+                    className="shrink-0 border border-[#00e5ff] bg-[#040710] px-2 py-1 font-pixel text-[9px] uppercase text-[#00e5ff] hover:bg-[#00e5ff] hover:text-[#040710]"
+                  >
+                    {changingAvatar ? 'ĐÓNG' : 'ĐỔI NPC'}
+                  </button>
+                </div>
+                {changingAvatar && (
+                  <div className="grid max-h-44 grid-cols-3 gap-1.5 overflow-y-auto border border-white/15 bg-[#040710] p-1.5">
+                    {HERO_AVATARS.map((h) => {
+                      const hp = getHeroPalette(h.id);
+                      const active = self.avatar === h.id;
+                      const isTaken = !active && lobbyTakenAvatars.has(h.id);
+                      return (
+                        <button
+                          key={h.id}
+                          type="button"
+                          disabled={isTaken}
+                          title={isTaken ? `${h.name} (Đã có người/cặp khác chọn)` : h.name}
+                          onClick={async () => {
+                            const res = await emitWithAck('player:setAvatar', { avatar: h.id });
+                            if (!res.ok) return notify(res.error || 'Không thể đổi NPC.', true);
+                            setChangingAvatar(false);
+                            notify(`Đã đổi NPC ${h.name}!`);
+                          }}
+                          style={{
+                            borderColor: active ? '#ffffff' : isTaken ? '#223863' : hp.color,
+                            backgroundColor: active ? hp.bg : '#040710',
+                          }}
+                          className={`relative flex flex-col items-center gap-1 border p-1 text-center ${
+                            isTaken
+                              ? 'cursor-not-allowed opacity-35 grayscale'
+                              : active
+                                ? 'arcade-card-hover ring-1 ring-white'
+                                : 'arcade-card-hover opacity-85 hover:opacity-100'
+                          }`}
+                        >
+                          <HeroAvatar id={h.id} size={32} borderColor={active ? '#ffffff' : isTaken ? '#223863' : hp.color} />
+                          <span className="w-full truncate text-[8px] font-bold leading-tight text-slate-100">
+                            {h.name}
+                          </span>
+                          {isTaken && (
+                            <span className="absolute right-0.5 top-0.5 bg-[#040710]/95 px-1 font-pixel text-[6px] text-[#ff2e74]">
+                              ĐÃ CHỌN
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
@@ -687,22 +815,35 @@ export function PlayerPage() {
                       {HERO_AVATARS.map((h) => {
                         const hp = getHeroPalette(h.id);
                         const active = newPairAvatar === h.id;
+                        const isTaken = lobbyTakenAvatars.has(h.id);
                         return (
                           <button
                             type="button"
                             key={h.id}
+                            disabled={isTaken}
                             onClick={() => setNewPairAvatar(h.id)}
-                            title={h.name}
+                            title={isTaken ? `${h.name} (Đã có người/cặp khác chọn)` : h.name}
                             style={{
-                              borderColor: active ? '#ffffff' : hp.color,
+                              borderColor: active ? '#ffffff' : isTaken ? '#223863' : hp.color,
                               backgroundColor: active ? hp.bg : '#040710',
                             }}
-                            className={`flex flex-col items-center gap-0.5 border p-1 text-center ${active ? 'ring-1 ring-white' : 'opacity-85 hover:opacity-100'}`}
+                            className={`relative flex flex-col items-center gap-0.5 border p-1 text-center ${
+                              isTaken
+                                ? 'cursor-not-allowed opacity-35 grayscale'
+                                : active
+                                  ? 'ring-1 ring-white'
+                                  : 'opacity-85 hover:opacity-100'
+                            }`}
                           >
-                            <HeroAvatar id={h.id} size={32} borderColor={active ? '#ffffff' : hp.color} />
+                            <HeroAvatar id={h.id} size={32} borderColor={active ? '#ffffff' : isTaken ? '#223863' : hp.color} />
                             <span className="w-full truncate text-[8px] font-bold leading-tight text-slate-100">
                               {h.name}
                             </span>
+                            {isTaken && (
+                              <span className="absolute right-0.5 top-0.5 bg-[#040710]/95 px-1 font-pixel text-[6px] text-[#ff2e74]">
+                                ĐÃ CHỌN
+                              </span>
+                            )}
                           </button>
                         );
                       })}

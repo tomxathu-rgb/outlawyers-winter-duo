@@ -43,16 +43,6 @@
       ]
     },
     {
-      "id": "reg_pair_5",
-      "name": "Tenharu - Lờ Mờ Mờ",
-      "avatar": "npc1212",
-      "emblem": "crest_bunny",
-      "members": [
-        { "name": "Tenharu", "discordId": "", "discordUsername": "tenharu_quy" },
-        { "name": "Lờ Mờ Mờ", "discordId": "", "discordUsername": "" }
-      ]
-    },
-    {
       "id": "reg_pair_6",
       "name": "DukTayyy - Shinoko",
       "avatar": "npc1214",
@@ -135,6 +125,18 @@
       "avatar": "npc1223",
       "discordId": "",
       "discordUsername": "justtown"
+    },
+    {
+      "name": "Tenharu",
+      "avatar": "npc1212",
+      "discordId": "",
+      "discordUsername": "tenharu_quy"
+    },
+    {
+      "name": "Ila新",
+      "avatar": "npc1240",
+      "discordId": "",
+      "discordUsername": "otonashiyu"
     }
   ],
   "summonOrder": [
