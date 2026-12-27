@@ -436,7 +436,7 @@ export function StagePage() {
             <LiveArena state={state} heightClass="h-[clamp(400px,66vh,660px)]" />
             <div className="arcade-panel-cyan flex flex-wrap items-center justify-between gap-2 px-3.5 py-2">
               <div className="text-xs font-bold uppercase text-slate-200">
-                THAM GIA: <span className="font-mono text-[#00e5ff]">{origin}/play</span>
+                THAM GIA: <span className="font-mono text-[#00e5ff]">{origin}/arena</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <span className="text-xs font-bold text-[#10e58f]">{state.connectedPlayerCount} HERO ĐANG QUÂY QUẦN</span>

@@ -326,6 +326,15 @@ export function BombPassStage({
             })}
         </svg>
 
+        {/* Screen Flash anchored to arena container (not transformed center medallion!) */}
+        {rt.phase === 'EXPLODED' && (
+          <div
+            key={`flash-${rt.currentWave}-${rt.explodedPairIds?.join(',') ?? rt.explodedPairId}`}
+            className="animate-bomb-flash pointer-events-none absolute inset-0 z-[8]"
+            style={{ background: 'radial-gradient(circle, rgba(255,209,102,0.55) 0%, rgba(255,46,116,0.28) 45%, transparent 75%)' }}
+          />
+        )}
+
         {/* Center Reactor Core Medallion */}
         <div className="pointer-events-none absolute left-1/2 top-[52%] z-[9] -translate-x-1/2 -translate-y-1/2 text-center">
           {rt.phase === 'IDLE' && (
@@ -356,11 +365,7 @@ export function BombPassStage({
           )}
           {rt.phase === 'EXPLODED' && (
             <div key={`blast-${rt.currentWave}-${rt.explodedPairIds?.join(',') ?? rt.explodedPairId}`} className="relative flex items-center justify-center">
-              {/* Screen Flash & Shockwave Rings */}
-              <div
-                className="animate-bomb-flash pointer-events-none fixed inset-0 z-0"
-                style={{ background: 'radial-gradient(circle, rgba(255,209,102,0.55) 0%, rgba(255,46,116,0.28) 45%, transparent 75%)' }}
-              />
+              {/* Shockwave Rings */}
               <div className="animate-bomb-shockwave pointer-events-none absolute left-1/2 top-1/2 h-36 w-36 border-4 border-[#ffd166] shadow-[0_0_28px_#ffd166]" />
               <div
                 className="animate-bomb-shockwave pointer-events-none absolute left-1/2 top-1/2 h-28 w-28 border-4 border-[#ff2e74] shadow-[0_0_32px_#ff2e74]"
@@ -443,14 +448,15 @@ export function BombPassStage({
         </div>
 
         {/* All Pairs' Chibi Characters Standing Around the Volatile Vault */}
-        {state.pairs.map((p) => {
+        {(() => {
+          const goldenHolderIds = new Set(bombs.filter((b) => b.kind === 'GOLDEN').map((b) => b.holderPairId));
+          return state.pairs.map((p) => {
           const pos = pairPositions[p.id];
           if (!pos) return null;
           const isBombHolder = bombHolderIds.has(p.id) && rt.phase !== 'IDLE';
           const isGoldenHolder = goldenBomb?.holderPairId === p.id && rt.phase !== 'IDLE';
           const isVictim = rt.phase === 'EXPLODED' && explodedSet.has(p.id);
-          const goldenHolderIds = new Set(bombs.filter((b) => b.kind === 'GOLDEN').map((b) => b.holderPairId));
-  const isGoldenWin = rt.phase === 'EXPLODED' && (goldenHolderIds.has(p.id) || rt.goldenWinnerPairId === p.id);
+          const isGoldenWin = rt.phase === 'EXPLODED' && (goldenHolderIds.has(p.id) || rt.goldenWinnerPairId === p.id);
           const isSelfPair = selfPairId === p.id;
           const passes = rt.passesByPair[p.id] ?? 0;
           const clickableTarget = Boolean(canSelectTarget && !isSelfPair && onSelectTarget);
@@ -529,7 +535,8 @@ export function BombPassStage({
               />
             </div>
           );
-        })}
+          });
+        })()}
 
         {/* Animated Flying Bombs & Golden Gift (ALL simultaneous bombs!) */}
         {rt.phase !== 'IDLE' &&
@@ -659,7 +666,7 @@ export function BombPassStage({
                 .sort((a, b) => (rt.passesByPair[b.id] ?? 0) - (rt.passesByPair[a.id] ?? 0))
                 .slice(0, 6)
                 .map((p) => {
-                  const isHolder = rt.holderPairId === p.id && rt.phase !== 'IDLE';
+                  const isHolder = bombHolderIds.has(p.id) && rt.phase !== 'IDLE';
                   const passes = rt.passesByPair[p.id] ?? 0;
                   return (
                     <div

@@ -300,36 +300,41 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
     });
 
     // Live Avatar Movement, Emote, & Spectator Cheer
-    socket.on('player:move', (p: { x?: number; y?: number }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerMove(id, Number(p?.x ?? 50), Number(p?.y ?? 50))); });
-    socket.on('player:setAvatar', (p: { avatar?: HeroAvatarId }, ack) => { const id = reqPlayer(socket); if (!id || !p?.avatar) return; ackOk(ack, engine.playerSetAvatar(id, p.avatar)); });
-    socket.on('player:emote', (p: { text?: string }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerEmote(id, p?.text ?? '')); });
+    const pg = (ack: unknown): string | null => {
+      const id = reqPlayer(socket);
+      if (!id) { ackOk(ack, { ok: false, error: 'Chưa kết nối tài khoản người chơi.' }); return null; }
+      return id;
+    };
+    socket.on('player:move', (p: { x?: number; y?: number }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerMove(id, Number(p?.x ?? 50), Number(p?.y ?? 50))); });
+    socket.on('player:setAvatar', (p: { avatar?: HeroAvatarId }, ack) => { const id = pg(ack); if (!id) return; if (!p?.avatar) { ackOk(ack, { ok: false, error: 'Thiếu avatar.' }); return; } ackOk(ack, engine.playerSetAvatar(id, p.avatar)); });
+    socket.on('player:emote', (p: { text?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerEmote(id, p?.text ?? '')); });
     socket.on('spectator:cheer', (p: { text?: string; color?: string }, ack) => { ackOk(ack, engine.spectatorCheer(p?.text ?? '', p?.color)); });
 
     // Pairing & Chat
-    socket.on('pair:create', (p: { name?: string; emblem?: GuildCrestId; color?: string; avatar?: HeroAvatarId }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.createPair(id, p?.name ?? '', p?.emblem, p?.color, p?.avatar)); });
-    socket.on('pair:join', (p: { pairId?: string }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.joinPair(id, p?.pairId ?? '')); });
-    socket.on('pair:leave', (ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.leavePair(id)); });
-    socket.on('pair:soloPool', (p: { join?: boolean }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.toggleSoloPool(id, Boolean(p?.join))); });
-    socket.on('pair:chat', (p: { text?: string }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.sendPairChat(id, p?.text ?? '')); });
-    socket.on('chat:all', (p: { text?: string }, ack) => { const id = reqPlayer(socket); if (!id) { ackOk(ack, { ok: false, error: 'Chưa kết nối tài khoản người chơi.' }); return; } ackOk(ack, engine.sendAllChat(id, p?.text ?? '')); });
+    socket.on('pair:create', (p: { name?: string; emblem?: GuildCrestId; color?: string; avatar?: HeroAvatarId }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.createPair(id, p?.name ?? '', p?.emblem, p?.color, p?.avatar)); });
+    socket.on('pair:join', (p: { pairId?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.joinPair(id, p?.pairId ?? '')); });
+    socket.on('pair:leave', (ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.leavePair(id)); });
+    socket.on('pair:soloPool', (p: { join?: boolean }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.toggleSoloPool(id, Boolean(p?.join))); });
+    socket.on('pair:chat', (p: { text?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.sendPairChat(id, p?.text ?? '')); });
+    socket.on('chat:all', (p: { text?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.sendAllChat(id, p?.text ?? '')); });
 
     // Player Actions
-    socket.on('quiz:submit', (p: { optionIndex?: number }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerSubmitQuiz(id, Number(p?.optionIndex))); });
-    socket.on('obstacle:submitRow', (p: { rowIndex?: number; text?: string }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerSubmitObstacleRow(id, Number(p?.rowIndex), p?.text ?? '')); });
-    socket.on('obstacle:buzzKeyword', (p: { guessText?: string }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerBuzzObstacleKeyword(id, p?.guessText)); });
-    socket.on('territory:answer', (p: { optionIndex?: number }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerAnswerTerritoryBlitz(id, Number(p?.optionIndex))); });
-    socket.on('video:submit', (p: { text?: string }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerSubmitVideoAnswer(id, p?.text ?? '')); });
-    socket.on('bomb:target', (p: { targetPairId?: string }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerSelectBombTarget(id, String(p?.targetPairId ?? ''))); });
-    socket.on('bomb:answer', (p: { optionIndex?: number; targetPairId?: string }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerAnswerBomb(id, Number(p?.optionIndex), p?.targetPairId)); });
-    socket.on('greed:choose', (p: { choice?: GreedFeastChoice }, ack) => { const id = reqPlayer(socket); if (!id || !p?.choice) return; ackOk(ack, engine.playerChooseGreedFeast(id, p.choice)); });
-    socket.on('bridge:choose', (p: { side?: 0 | 1 }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerChooseBridgeSide(id, p?.side === 1 ? 1 : 0)); });
-    socket.on('survival:submit', (p: { text?: string }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerSurvivalSubmit(id, p?.text ?? '')); });
+    socket.on('quiz:submit', (p: { optionIndex?: number }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSubmitQuiz(id, Number(p?.optionIndex))); });
+    socket.on('obstacle:submitRow', (p: { rowIndex?: number; text?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSubmitObstacleRow(id, Number(p?.rowIndex), p?.text ?? '')); });
+    socket.on('obstacle:buzzKeyword', (p: { guessText?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerBuzzObstacleKeyword(id, p?.guessText)); });
+    socket.on('territory:answer', (p: { optionIndex?: number }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerAnswerTerritoryBlitz(id, Number(p?.optionIndex))); });
+    socket.on('video:submit', (p: { text?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSubmitVideoAnswer(id, p?.text ?? '')); });
+    socket.on('bomb:target', (p: { targetPairId?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSelectBombTarget(id, String(p?.targetPairId ?? ''))); });
+    socket.on('bomb:answer', (p: { optionIndex?: number; targetPairId?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerAnswerBomb(id, Number(p?.optionIndex), p?.targetPairId)); });
+    socket.on('greed:choose', (p: { choice?: GreedFeastChoice }, ack) => { const id = pg(ack); if (!id) return; if (!p?.choice) { ackOk(ack, { ok: false, error: 'Thiếu lựa chọn.' }); return; } ackOk(ack, engine.playerChooseGreedFeast(id, p.choice)); });
+    socket.on('bridge:choose', (p: { side?: 0 | 1 }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerChooseBridgeSide(id, p?.side === 1 ? 1 : 0)); });
+    socket.on('survival:submit', (p: { text?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSurvivalSubmit(id, p?.text ?? '')); });
     socket.on('survival:draft', (p: { text?: string }) => { const id = reqPlayer(socket); if (!id) return; engine.playerSurvivalDraft(id, p?.text ?? ''); });
-    socket.on('soulburn:setPack', (p: { pack?: SoulburnTier[]; confirm?: boolean }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.setSoulburnPack(p?.pack ?? [200, 400, 600], Boolean(p?.confirm), id)); });
-    socket.on('soulburn:toggleArm', (p: { armed?: boolean }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.toggleSoulburnArm(Boolean(p?.armed), id)); });
-    socket.on('soulburn:submit', (p: { text?: string }, ack) => { const id = reqPlayer(socket); if (!id) return; ackOk(ack, engine.playerSubmitSoulburnAnswer(id, p?.text ?? '')); });
-    socket.on('splitSteal:choice', (p: { choice?: SplitStealChoice }, ack) => { const id = reqPlayer(socket); if (!id || (p?.choice !== 'SPLIT' && p?.choice !== 'STEAL')) return; ackOk(ack, engine.playerSubmitSplitStealChoice(id, p.choice)); });
-    socket.on('splitSteal:audienceVote', (p: { prediction?: AudiencePrediction }, ack) => { const id = reqPlayer(socket); if (!id || !p?.prediction) return; ackOk(ack, engine.playerAudienceVote(id, p.prediction)); });
+    socket.on('soulburn:setPack', (p: { pack?: SoulburnTier[]; confirm?: boolean }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.setSoulburnPack(p?.pack ?? [200, 400, 600], Boolean(p?.confirm), id)); });
+    socket.on('soulburn:toggleArm', (p: { armed?: boolean }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.toggleSoulburnArm(Boolean(p?.armed), id)); });
+    socket.on('soulburn:submit', (p: { text?: string }, ack) => { const id = pg(ack); if (!id) return; ackOk(ack, engine.playerSubmitSoulburnAnswer(id, p?.text ?? '')); });
+    socket.on('splitSteal:choice', (p: { choice?: SplitStealChoice }, ack) => { const id = pg(ack); if (!id) return; if (p?.choice !== 'SPLIT' && p?.choice !== 'STEAL') { ackOk(ack, { ok: false, error: 'Lựa chọn không hợp lệ.' }); return; } ackOk(ack, engine.playerSubmitSplitStealChoice(id, p.choice)); });
+    socket.on('splitSteal:audienceVote', (p: { prediction?: AudiencePrediction }, ack) => { const id = pg(ack); if (!id) return; if (!p?.prediction) { ackOk(ack, { ok: false, error: 'Thiếu dự đoán.' }); return; } ackOk(ack, engine.playerAudienceVote(id, p.prediction)); });
 
     // Host & Bot
     socket.on('host:setRound', (p: { round?: RoundType }, ack) => { if (!hg(ack)) return; ackOk(ack, engine.hostSetRound(p?.round ?? 'LOBBY')); });

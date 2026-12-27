@@ -82,10 +82,25 @@ export function SurvivalCircleStage({
   const [correctFlashPairId, setCorrectFlashPairId] = useState<string | null>(null);
   const [elimBurstPairId, setElimBurstPairId] = useState<string | null>(null);
 
+  const timersRef = useRef<number[]>([]);
+  const schedule = (fn: () => void, ms: number) => {
+    const id = window.setTimeout(() => {
+      timersRef.current = timersRef.current.filter((t) => t !== id);
+      fn();
+    }, ms);
+    timersRef.current.push(id);
+  };
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+      timersRef.current = [];
+    };
+  }, []);
+
   const showTopBanner = (kind: BannerKind, text: string, durationMs = 2200) => {
     const id = `${kind}_${Date.now()}`;
     setTopBanner({ id, kind, text });
-    window.setTimeout(() => {
+    schedule(() => {
       setTopBanner((cur) => (cur?.id === id ? null : cur));
     }, durationMs);
   };
@@ -99,13 +114,12 @@ export function SurvivalCircleStage({
     if (prev === 'IDLE' && rt.phase === 'RUNNING') {
       if (!compact) {
         soundFX.roundStart();
-        soundFX.bombEvent();
       }
       showTopBanner('REVEAL', `⚡ CHỦ ĐỀ #${topic?.index ?? 1}: ${topic?.title ?? ''}`, 2600);
     } else if (prev !== 'FINISHED' && rt.phase === 'FINISHED') {
       if (!compact) {
         soundFX.roundVictoryFanfare();
-        window.setTimeout(() => soundFX.fireworkPop(), 320);
+        schedule(() => soundFX.fireworkPop(), 320);
       }
       showTopBanner('VICTORY', rt.summaryText ?? '🏆 KẾT THÚC CHỦ ĐỀ!', 3500);
     }
@@ -127,10 +141,10 @@ export function SurvivalCircleStage({
       setArenaShake(false);
       requestAnimationFrame(() => {
         setArenaShake(true);
-        window.setTimeout(() => setArenaShake(false), 480);
+        schedule(() => setArenaShake(false), 480);
       });
       setElimBurstPairId(newlyElimId);
-      window.setTimeout(() => setElimBurstPairId((c) => (c === newlyElimId ? null : c)), 1400);
+      schedule(() => setElimBurstPairId((c) => (c === newlyElimId ? null : c)), 1400);
       showTopBanner('ELIM', `💀 ${elimPair?.name ?? 'ĐỘI'} BỊ LOẠI!`, 2200);
     }
   }, [rt.eliminatedPairIds, pairMap, compact]);
@@ -145,11 +159,11 @@ export function SurvivalCircleStage({
     if (att.status === 'ACCEPTED' || att.status === 'OVERRIDE') {
       const pairStreak = streakByPair[att.pairId] ?? 1;
       setCorrectFlashPairId(att.pairId);
-      window.setTimeout(() => setCorrectFlashPairId((c) => (c === att.pairId ? null : c)), 1100);
+      schedule(() => setCorrectFlashPairId((c) => (c === att.pairId ? null : c)), 1100);
 
       if (pairStreak >= 2) {
         setFireBurstPairId(att.pairId);
-        window.setTimeout(() => setFireBurstPairId((c) => (c === att.pairId ? null : c)), 1700);
+        schedule(() => setFireBurstPairId((c) => (c === att.pairId ? null : c)), 1700);
         if (!compact) {
           if (pairStreak >= 3) soundFX.soulburn();
           else soundFX.dualAttack();
@@ -291,7 +305,7 @@ export function SurvivalCircleStage({
               {topic?.title ?? 'Vòng Tròn Sinh Tồn'}
             </h2>
             <p className="mt-0.5 text-xs font-semibold text-[#bae6fd] sm:text-sm">
-              Gõ tên tướng đúng chủ đề • {topic?.rule ?? 'Hết 12 giây bị loại!'}
+              Gõ tên tướng đúng chủ đề • {topic?.rule ?? `Hết ${rt.turnDurationSec} giây bị loại!`}
             </p>
           </div>
         ) : (

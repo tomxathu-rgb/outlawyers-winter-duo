@@ -49,7 +49,7 @@ export function OlympiaObstacleBoard({ state, selfPairId = null }: OlympiaObstac
       <CountdownHUD
         endsAt={activeRow?.status === 'OPEN' ? obs.endsAt : null}
         startedAt={obs.startedAt}
-        durationSec={obs.durationSec ?? 25}
+        durationSec={obs.durationSec ?? 20}
         serverTime={state.serverTime}
         label={
           activeRow
@@ -63,7 +63,7 @@ export function OlympiaObstacleBoard({ state, selfPairId = null }: OlympiaObstac
             ? '⏱️ HẾT GIỜ — CHỜ MC CHẤM & LẬT Ô!'
             : activeRow?.status === 'REVEALED'
             ? '✓ ĐÃ LẬT HÀNG — CHỜ MỞ HÀNG TIẾP'
-            : 'CHỜ MC MỞ HÀNG NGANG (1 → 4) • 25S/HÀNG'
+            : 'CHỜ MC MỞ HÀNG NGANG (1 → 4) • 20S/HÀNG'
         }
         size="normal"
       />

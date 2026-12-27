@@ -47,7 +47,7 @@ export function LeaderboardPage() {
                 PHÒNG #{state.roomCode}
               </span>
             )}
-            <Link to="/play" className="kahoot-btn kahoot-red px-3 py-1 text-[10px] uppercase">
+            <Link to="/arena" className="kahoot-btn kahoot-red px-3 py-1 text-[10px] uppercase">
               VÀO CHƠI »
             </Link>
           </div>

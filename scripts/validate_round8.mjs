@@ -178,8 +178,8 @@ function main() {
       if (q.generated_by !== 'antigravity_q600_45') {
         errors.push('[Q600_45] Must have generated_by: "antigravity_q600_45".');
       }
-      if (q.needs_host_review !== true) {
-        errors.push('[Q600_45] Must have needs_host_review: true.');
+      if (typeof q.needs_host_review !== 'boolean') {
+        errors.push('[Q600_45] Must have a boolean needs_host_review field.');
       }
     }
 

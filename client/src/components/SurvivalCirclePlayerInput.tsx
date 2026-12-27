@@ -112,7 +112,7 @@ export function SurvivalCirclePlayerInput({
           💀 ĐỘI BẠN ĐÃ BỊ LOẠI KHỎI CHỦ ĐỀ NÀY
         </div>
         <div className="mt-1 text-xs font-bold text-slate-300">
-          Hết 12 giây (1 mạng duy nhất). Theo dõi các đội còn lại đến khi sang chủ đề tiếp theo!
+          Hết {rt.turnDurationSec} giây (1 mạng duy nhất). Theo dõi các đội còn lại đến khi sang chủ đề tiếp theo!
         </div>
       </div>
     );
@@ -189,7 +189,7 @@ export function SurvivalCirclePlayerInput({
       )}
 
       <div className="border-2 border-dashed border-[#223863] bg-[#040710] px-3 py-2 text-[11px] font-medium text-slate-300">
-        Gõ tên tướng và nhấn <strong className="text-white">Enter</strong> hoặc bấm <strong className="text-white">GỬI</strong>. Gõ sai hoặc trùng vẫn được gõ tiếp trong 12 giây!
+        Gõ tên tướng và nhấn <strong className="text-white">Enter</strong> hoặc bấm <strong className="text-white">GỬI</strong>. Gõ sai hoặc trùng vẫn được gõ tiếp trong {rt.turnDurationSec} giây!
       </div>
     </div>
   );

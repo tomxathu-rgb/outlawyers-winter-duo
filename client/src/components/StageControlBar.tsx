@@ -116,6 +116,10 @@ export function StageControlBar({ state, open, onOpenChange, onAuthedChange }: S
       if (saved) {
         sock.emit('host:auth', { pin: saved }, (res: AckResult<unknown>) => {
           if (res?.ok) setAuthed(true);
+          else if (res && !res.ok && res.error !== 'Kết nối quá thời gian (timeout).') {
+            sessionStorage.removeItem(PIN_KEY);
+            setAuthed(false);
+          }
         });
       }
     });
@@ -142,19 +146,7 @@ export function StageControlBar({ state, open, onOpenChange, onAuthedChange }: S
   useEffect(() => {
     const saved = sessionStorage.getItem(PIN_KEY);
     if (!saved || authed) return;
-    let cancelled = false;
-    void emitHost('host:auth', { pin: saved }).then((res) => {
-      if (cancelled) return;
-      if (res.ok) {
-        setAuthed(true);
-      } else {
-        hostSocketRef.current?.disconnect();
-        hostSocketRef.current = null;
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
+    ensureHostSocket();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -880,9 +872,10 @@ export function StageControlBar({ state, open, onOpenChange, onAuthedChange }: S
         <>
           <select
             value={ss.championPairId || ''}
-            onChange={(e) => void callHost('host:splitStealChampion', { pairId: e.target.value })}
+            onChange={(e) => e.target.value && void callHost('host:splitStealChampion', { pairId: e.target.value })}
             className="max-w-[140px] border-2 border-[#223863] bg-[#040710] px-2 py-1 text-[10px] font-bold text-white"
           >
+            <option value="">-- Cặp Vô Địch --</option>
             {s.pairs.map((p, idx) => (
               <option key={p.id} value={p.id}>
                 #{idx + 1} {p.name}

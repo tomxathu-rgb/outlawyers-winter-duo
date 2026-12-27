@@ -254,9 +254,11 @@ export function LiveArena({
     >
       {/* Official 16:9 Epic Seven Splash Art Backdrop */}
       <img
+        key={bg}
         src={bg}
         alt="Arena Background"
         onError={(e) => { e.currentTarget.style.opacity = '0'; }}
+        onLoad={(e) => { e.currentTarget.style.opacity = ''; }}
         className="absolute inset-0 h-full w-full object-cover object-center opacity-72 contrast-[1.04] transition-opacity duration-500"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-[#040710]/38 via-[#040710]/18 to-[#040710]/68" />

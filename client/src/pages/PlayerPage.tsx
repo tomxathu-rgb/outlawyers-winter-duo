@@ -951,7 +951,7 @@ export function PlayerPage() {
           <CountdownHUD
             endsAt={row?.status === 'OPEN' ? obs.endsAt : null}
             startedAt={obs.startedAt}
-            durationSec={obs.durationSec ?? 25}
+            durationSec={obs.durationSec ?? 20}
             serverTime={state.serverTime}
             label={
               row
@@ -965,7 +965,7 @@ export function PlayerPage() {
                 ? '⏱️ HẾT GIỜ — CHỜ MC CHẤM!'
                 : row?.status === 'REVEALED'
                 ? `ĐÁP ÁN: ${row.answer}`
-                : 'CHỜ MC MỞ HÀNG NGANG (1 → 4) • 25S'
+                : 'CHỜ MC MỞ HÀNG NGANG (1 → 4) • 20S'
             }
             size="normal"
           />
@@ -1544,18 +1544,25 @@ export function PlayerPage() {
                     ))}
                   </div>
                 </div>
+              ) : isHolder && isGolden ? (
+                <div className="arcade-panel-gold space-y-2 p-4 text-center shadow-[0_6px_0_#040710,0_0_28px_rgba(255,209,102,0.45)]">
+                  <div className="font-pixel text-xs uppercase text-[#ffd166]">
+                    🎁 HỘP QUÀ HOÀNG KIM (+400 <SSIcon size={12} />)
+                  </div>
+                  <div className="font-display text-sm font-extrabold text-white sm:text-base">
+                    Đội bạn đang giữ Hộp Quà Vàng — KHÔNG cần ném đi!
+                  </div>
+                  <div className="text-xs font-bold text-[#ffd166]/90">
+                    Cẩn thận canh chừng: Hộp Quà có thể bất ngờ biến lại thành Bom nổ bất cứ lúc nào!
+                  </div>
+                </div>
               ) : isHolder && rt.currentQuestion ? (
-                <div className={`${isGolden ? 'arcade-panel-gold' : 'arcade-panel-pink'} space-y-2.5 p-3.5 shadow-[0_6px_0_#040710,0_0_28px_rgba(255,46,116,0.5)]`}>
-                  {isGolden && (
-                    <div className="border-2 border-[#ffd166] bg-[#2a1d05] px-3 py-1.5 text-center text-xs font-bold text-[#ffd166]">
-                      🎁 ĐANG LÀ HỘP QUÀ HOÀNG KIM (+400 <SSIcon size={12} /> lúc hết giờ) — Nhưng có thể bất ngờ biến lại thành BOM! Bạn có thể giữ hoặc giải chốt để ném đi!
-                    </div>
-                  )}
+                <div className="arcade-panel-pink space-y-2.5 p-3.5 shadow-[0_6px_0_#040710,0_0_28px_rgba(255,46,116,0.5)]">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="animate-pulse border-2 border-[#ffd166] bg-[#ff2e74] px-3 py-1 font-pixel text-[10px] font-bold text-white">
-                      {isGolden ? '🎁' : '💣'} ĐỘI BẠN ĐANG ÔM {isGolden ? 'HỘP VÀNG' : 'BOM'}! GỠ CHỐT ({rt.locksDone ?? 0}/{rt.locksRequired ?? 1}) ĐỂ NÉM (+{bp.passReward} <SSIcon size={12} />)
+                      💣 ĐỘI BẠN ĐANG ÔM BOM! GỠ CHỐT ({rt.locksDone ?? 0}/{rt.locksRequired ?? 1}) ĐỂ NÉM (+{bp.passReward} <SSIcon size={12} />)
                     </div>
-                    {!isGolden && rt.myBombHoldExpiresAt && (
+                    {rt.myBombHoldExpiresAt && (
                       <div className="border-2 border-[#ffd166] bg-[#040710] px-2.5 py-1 font-pixel text-[10px] font-bold text-[#ffd166]">
                         ⏱️ QUÁ {rt.maxHoldSec ?? 10}S NỔ NGAY: {Math.max(0, Math.ceil((rt.myBombHoldExpiresAt - approxServerNow) / 1000))}S!
                       </div>

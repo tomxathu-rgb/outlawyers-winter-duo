@@ -70,14 +70,16 @@ async function run() {
 
     // 3. Test R1 Run-to-Zone Quiz + Countdown + Anti-cheat
     await emitAck(host.socket, 'host:quizSelect', { index: 0 });
-    await emitAck(host.socket, 'host:quizOpen');
     const spPre = await waitState(spec.getState, (s) => s.quiz.runtime.status === 'OPEN' && Boolean(s.quiz.runtime.endsAt), 'quiz open');
     assert.equal(spPre.quiz.question?.correctIndex, undefined, 'Spectator must NOT see answer before reveal');
-    const mv = await emitAck<{ optionIndex: number }>(p1.socket, 'player:move', { x: 75, y: 25 });
-    assert.equal(mv.data?.optionIndex, 1);
+    const q0Correct = engine.content.quizQuestions[0].correctIndex;
+    const quadCoords: [number, number][] = [[25, 25], [75, 25], [25, 75], [75, 75]];
+    const [tx, ty] = quadCoords[q0Correct];
+    const mv = await emitAck<{ optionIndex: number }>(p1.socket, 'player:move', { x: tx, y: ty });
+    assert.equal(mv.data?.optionIndex, q0Correct);
     const p1PairForQuiz = engine.pairs[engine.players[j1.data!.playerId].pairId!];
     const p1PartnerForQuiz = Object.values(engine.players).find((pl) => pl.pairId === p1PairForQuiz.id && pl.id !== j1.data!.playerId)!;
-    engine.playerSubmitQuiz(p1PartnerForQuiz.id, engine.content.quizQuestions[0].correctIndex);
+    engine.playerSubmitQuiz(p1PartnerForQuiz.id, q0Correct);
     await emitAck(host.socket, 'host:quizReveal');
     assert(
       (p1PairForQuiz.stats.dualAttacks ?? 0) >= 1,
@@ -86,7 +88,6 @@ async function run() {
     const totalER = Object.values(engine.pairs).reduce((s, p) => s + (p.stats.fifteenPercentER ?? 0), 0);
     // Test 1 right 1 wrong updates fifteenPercentER stat
     await emitAck(host.socket, 'host:quizSelect', { index: 1 });
-    await emitAck(host.socket, 'host:quizOpen');
     const q1Correct = engine.content.quizQuestions[1].correctIndex;
     engine.playerSubmitQuiz(j1.data!.playerId, q1Correct);
     engine.playerSubmitQuiz(p1PartnerForQuiz.id, (q1Correct + 1) % 4);

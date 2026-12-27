@@ -291,6 +291,9 @@ export class GameEngine {
   private pausedAt: number | null = null;
   private pausedRoundRemainingMs: number | null = null;
   private pausedRoundCb: (() => void) | null = null;
+  private pausedTerritoryRemainingMs: number | null = null;
+  private pausedBombRemainingMs: number | null = null;
+  private pausedBombTargetRemainingMs = new Map<string, { fromPairId: string; remainingMs: number }>();
   public roomCode: string;
   public hostPin: string;
   public webhookUrl = '';
@@ -335,6 +338,8 @@ export class GameEngine {
   constructor(options: { enablePersistence?: boolean } = {}) {
     this.enablePersistence = options.enablePersistence ?? true;
     this.content = loadContent();
+    this.round8LoadedMtimeMs = getRound8MtimeMs();
+    this.round8LastStatAt = Date.now();
     this.roomCode = (process.env.ROOM_CODE || this.content.meta.defaultRoomCode).trim().toUpperCase();
     this.hostPin = process.env.HOST_PIN || this.content.meta.defaultHostPin || '2712';
     this.initRoundStates();
@@ -571,6 +576,8 @@ export class GameEngine {
   public reloadContentFromDisk(): AckResult<{ quiz: number; territory: number; videoRush: number }> {
     try {
       this.content = loadContent();
+    this.round8LoadedMtimeMs = getRound8MtimeMs();
+    this.round8LastStatAt = Date.now();
       this.round8LoadedMtimeMs = getRound8MtimeMs();
       this.round8LastStatAt = Date.now();
       if (this.quiz.questionIndex >= this.content.quizQuestions.length) this.quiz.questionIndex = 0;
@@ -1359,17 +1366,25 @@ export class GameEngine {
     return { ok: true, data: msg };
   }
 
+  private clearPause(): void {
+    this.paused = false;
+    this.pausedAt = null;
+    this.pausedRoundCb = null;
+    this.pausedRoundRemainingMs = null;
+    this.pausedTerritoryRemainingMs = null;
+    this.pausedBombRemainingMs = null;
+    this.pausedBombTargetRemainingMs.clear();
+  }
+
   public hostSetRound(round: RoundType): AckResult {
     this.clearTerritoryTimer();
     this.clearBombTimer();
     this.clearRoundTimer();
-    this.pausedAt = null;
-    this.pausedRoundCb = null;
-    this.pausedRoundRemainingMs = null;
+    this.clearPause();
     if (this.round !== round) {
       this.recentToast = null;
     }
-    this.round = round; this.paused = false;
+    this.round = round;
     if (round === 'TERRITORY' && !Object.values(this.pairs).some((p) => p.faction) && Object.keys(this.pairs).length > 0) {
       this.hostAssignFactions('snake');
     }
@@ -1407,6 +1422,30 @@ export class GameEngine {
         this.roundTimerCb = null;
         this.roundTimerEndsAt = null;
       }
+      if (this.territoryEndTimer && this.territory.phase === 'BLITZ' && this.territory.endsAt) {
+        this.pausedTerritoryRemainingMs = Math.max(500, this.territory.endsAt - now);
+        clearTimeout(this.territoryEndTimer);
+        this.territoryEndTimer = null;
+      }
+      if (this.bombEndTimer && this.bombPass.phase === 'ACTIVE' && this.bombPass.endsAt) {
+        this.pausedBombRemainingMs = Math.max(500, this.bombPass.endsAt - now);
+        clearTimeout(this.bombEndTimer);
+        this.bombEndTimer = null;
+      }
+      if (this.bombPass.phase === 'ACTIVE') {
+        this.pausedBombTargetRemainingMs.clear();
+        for (const [bombId, t] of this.bombTargetTimers.entries()) {
+          const b = this.bombPass.bombs.find((x) => x.id === bombId);
+          if (b && b.targetSelectEndsAt) {
+            this.pausedBombTargetRemainingMs.set(bombId, {
+              fromPairId: b.holderPairId,
+              remainingMs: Math.max(300, b.targetSelectEndsAt - now),
+            });
+          }
+          clearTimeout(t);
+        }
+        this.bombTargetTimers.clear();
+      }
       this.pushToast('warning', '⏸️ MC ĐÃ TẠM DỪNG', 'Đang tạm khóa đồng hồ vòng chơi.', 'lock');
     } else {
       const delta = this.pausedAt ? Math.max(0, now - this.pausedAt) : 0;
@@ -1414,7 +1453,18 @@ export class GameEngine {
       if (delta > 0) {
         if (this.quiz.status === 'OPEN' && this.quiz.endsAt) { this.quiz.endsAt += delta; if (this.quiz.startedAt) this.quiz.startedAt += delta; }
         if (this.obstacle.activeRowIndex !== null && this.obstacle.endsAt) { this.obstacle.endsAt += delta; if (this.obstacle.startedAt) this.obstacle.startedAt += delta; }
+        if (this.territory.phase === 'BLITZ' && this.territory.endsAt) { this.territory.endsAt += delta; if (this.territory.startedAt) this.territory.startedAt += delta; }
         if (this.videoRush.status === 'PLAYING' && this.videoRush.endsAt) { this.videoRush.endsAt += delta; if (this.videoRush.startedAt) this.videoRush.startedAt += delta; }
+        if (this.bombPass.phase === 'ACTIVE') {
+          if (this.bombPass.endsAt) this.bombPass.endsAt += delta;
+          if (this.bombPass.startedAt) this.bombPass.startedAt += delta;
+          for (const b of this.bombPass.bombs) {
+            if (b.holdExpiresAt) b.holdExpiresAt += delta;
+            if (b.heldSince) b.heldSince += delta;
+            if (b.targetSelectEndsAt) b.targetSelectEndsAt += delta;
+          }
+          this.syncBombLegacyFields();
+        }
         if (this.greedFeast.endsAt) { this.greedFeast.endsAt += delta; if (this.greedFeast.startedAt) this.greedFeast.startedAt += delta; }
         if (this.survivalCircle.phase === 'RUNNING' && this.survivalCircle.turnEndsAt) { this.survivalCircle.turnEndsAt += delta; if (this.survivalCircle.turnStartedAt) this.survivalCircle.turnStartedAt += delta; }
         if (this.soulburnFinale.phase === 'QUESTION_OPEN' && this.soulburnFinale.endsAt) { this.soulburnFinale.endsAt += delta; if (this.soulburnFinale.startedAt) this.soulburnFinale.startedAt += delta; }
@@ -1427,6 +1477,30 @@ export class GameEngine {
         this.pausedRoundCb = null;
         this.pausedRoundRemainingMs = null;
         this.scheduleRoundTimeout(rem, cb);
+      }
+      if (this.pausedTerritoryRemainingMs !== null) {
+        const rem = this.pausedTerritoryRemainingMs;
+        this.pausedTerritoryRemainingMs = null;
+        if (this.round === 'TERRITORY' && this.territory.phase === 'BLITZ') {
+          this.territoryEndTimer = setTimeout(() => { if (this.territory.phase === 'BLITZ') this.hostTerritoryFinishBlitz(); }, rem + 250);
+        }
+      }
+      if (this.pausedBombRemainingMs !== null) {
+        const rem = this.pausedBombRemainingMs;
+        this.pausedBombRemainingMs = null;
+        if (this.round === 'BOMB_PASS' && this.bombPass.phase === 'ACTIVE') {
+          this.bombEndTimer = setTimeout(() => { if (this.round === 'BOMB_PASS' && this.bombPass.phase === 'ACTIVE') this.hostBombFinish(); }, rem + 250);
+        }
+      }
+      if (this.pausedBombTargetRemainingMs.size > 0) {
+        for (const [bombId, info] of this.pausedBombTargetRemainingMs.entries()) {
+          const t = setTimeout(() => {
+            this.bombTargetTimers.delete(bombId);
+            this.finalizeBombPass(bombId, info.fromPairId, null);
+          }, info.remainingMs);
+          this.bombTargetTimers.set(bombId, t);
+        }
+        this.pausedBombTargetRemainingMs.clear();
       }
       this.pushToast('success', '▶️ TIẾP TỤC TRÒ CHƠI', undefined, 'start');
     }
@@ -1445,7 +1519,7 @@ export class GameEngine {
   }
 
   public hostResetGame(keepPlayersAndPairs: boolean): AckResult {
-    this.round = 'LOBBY'; this.paused = false; this.pausedAt = null; this.pausedRoundCb = null; this.pausedRoundRemainingMs = null;
+    this.round = 'LOBBY'; this.clearPause();
     this.lastSummon = null; this.recentToast = null; this.cheers = []; this.undoStack = [];
     if (keepPlayersAndPairs) {
       for (const pair of Object.values(this.pairs)) { pair.score = 0; pair.faction = null; pair.stats = this.emptyStats(); }
@@ -1479,6 +1553,7 @@ export class GameEngine {
     if (!q) return { ok: false, error: 'Không có câu.' };
     const now = Date.now();
     const durMs = Math.max(5, q.timeLimitSec) * 1000;
+    this.clearPause();
     this.round = 'QUIZ'; this.quiz.status = 'OPEN'; this.quiz.startedAt = now;
     this.quiz.endsAt = now + durMs; this.quiz.submissions = {}; this.quiz.results = []; this.quiz.optionCounts = [0, 0, 0, 0];
     this.pushToast('info', `CÂU #${this.quiz.questionIndex + 1} BẮT ĐẦU!`, `Chạy vào ô A / B / C / D trong ${q.timeLimitSec}s!`, 'start');
@@ -1612,6 +1687,7 @@ export class GameEngine {
     const now = Date.now();
     const limitSec = rc.timeLimitSec ?? 25;
     const durMs = limitSec * 1000;
+    this.clearPause();
     this.round = 'OBSTACLE';
     this.obstacle.activeRowIndex = rowIndex;
     rs.status = 'OPEN';
@@ -1890,6 +1966,7 @@ export class GameEngine {
   public hostTerritoryStartBlitz(): AckResult {
     this.clearTerritoryTimer();
     this.clearRoundTimer();
+    this.clearPause();
     this.round = 'TERRITORY';
     if (!Object.values(this.pairs).some((p) => p.faction) && Object.keys(this.pairs).length > 0) this.hostAssignFactions('snake');
     const now = Date.now();
@@ -2042,6 +2119,7 @@ export class GameEngine {
     const item = this.content.videoRush[this.videoRush.itemIndex]; if (!item) return { ok: false, error: 'Lỗi.' };
     const now = Date.now();
     const durMs = Math.max(5, item.durationSec) * 1000;
+    this.clearPause();
     this.round = 'VIDEO_RUSH'; this.videoRush.status = 'PLAYING'; this.videoRush.startedAt = now;
     this.videoRush.endsAt = now + durMs; this.videoRush.submissions = {}; this.videoRush.drafts = {}; this.videoRush.rankedResults = []; this.videoRush.revealedAnswer = undefined;
     this.pushToast('info', `TĂNG TỐC #${this.videoRush.itemIndex + 1}!`, `${item.durationSec}s — Nhập nhanh đáp án để về đích sớm!`, 'start');
@@ -2149,6 +2227,7 @@ export class GameEngine {
   public hostBombStart(): AckResult {
     this.clearBombTimer();
     this.clearRoundTimer();
+    this.clearPause();
     const pairList = Object.values(this.pairs);
     if (!pairList.length) return { ok: false, error: 'Chưa có cặp đôi nào!' };
     const cfg = this.content.bombPass;
@@ -2517,7 +2596,7 @@ export class GameEngine {
 
     const victimIds = [...allVictimSet];
     const victimNames = victimIds.map((id) => this.pairs[id]?.name ?? '?');
-    const goldenWinner = goldenWinnerId ? this.pairs[goldenWinnerId] : null;
+    const goldenWinnerNames = [...goldenWinnerIds].map((id) => this.pairs[id]?.name ?? '?');
 
     this.bombPass.phase = 'EXPLODED';
     this.bombPass.targetSelectPairId = null;
@@ -2531,7 +2610,7 @@ export class GameEngine {
     const waveStr = `Đợt ${this.bombPass.currentWave}/${this.bombPass.totalWaves}`;
     this.bombPass.summaryText =
       victimNames.length > 0
-        ? `💥 ${waveStr}: Bom nổ trên tay ${victimNames.join(', ')} (-${penalty} SS)! Sống sót +${survBonus} SS!${goldenWinner ? ` 🎁 ${goldenWinner.name} ôm Hộp Vàng +400 SS!` : ''}`
+        ? `💥 ${waveStr}: Bom nổ trên tay ${victimNames.join(', ')} (-${penalty} SS)! Sống sót +${survBonus} SS!${goldenWinnerNames.length > 0 ? ` 🎁 ${goldenWinnerNames.join(', ')} ôm Hộp Vàng +400 SS!` : ''}`
         : `${waveStr} đã kết thúc!`;
     this.pushToast('danger', `💥 BÙM!! ${victimNames.length} BOM PHÁT NỔ!`, this.bombPass.summaryText, 'boom');
     this.emitChange();
@@ -2544,6 +2623,7 @@ export class GameEngine {
 
   private openGreedDiscussRound(roundIndex: number): AckResult {
     this.clearRoundTimer();
+    this.clearPause();
     const cfg = this.getGreedFeastConfig();
     const rCfg = cfg.rounds[roundIndex] ?? cfg.rounds[cfg.rounds.length - 1] ?? DEFAULT_GREED_FEAST_CONFIG.rounds[0];
     const now = Date.now();
@@ -2618,6 +2698,7 @@ export class GameEngine {
       return { ok: false, error: 'Chỉ có thể chốt thẻ từ pha Thương lượng (DISCUSS).' };
     }
     this.clearRoundTimer();
+    this.clearPause();
     const cfg = this.getGreedFeastConfig();
     const now = Date.now();
     const durSec = Math.max(3, cfg.lockDurationSec);
@@ -2690,6 +2771,7 @@ export class GameEngine {
       return { ok: false, error: 'Không ở pha chọn thẻ để lật kết quả.' };
     }
     this.clearRoundTimer();
+    this.clearPause();
     const cfg = this.getGreedFeastConfig();
     const now = Date.now();
     const roundIdx = this.greedFeast.currentRound;
@@ -2779,6 +2861,7 @@ export class GameEngine {
 
   public hostGreedNext(): AckResult {
     this.clearRoundTimer();
+    this.clearPause();
     const cfg = this.getGreedFeastConfig();
     if (this.round !== 'GREED_FEAST' || this.greedFeast.phase === 'IDLE') {
       return this.hostGreedStart();
@@ -2870,6 +2953,7 @@ export class GameEngine {
   }
 
   public playerChooseBridgeSide(playerId: string, side: 0 | 1): AckResult {
+    if (this.paused) return { ok: false, error: 'Trò chơi đang tạm dừng.' };
     if (this.round !== 'GLASS_BRIDGE' || this.glassBridge.phase !== 'CHOOSING') return { ok: false, error: 'Chưa mở bước nhảy.' };
     const p = this.players[playerId];
     if (!p?.pairId) return { ok: false, error: 'Chưa vào cặp.' };
@@ -3267,6 +3351,7 @@ export class GameEngine {
   }
 
   public playerSurvivalDraft(playerId: string, text: string): void {
+    if (this.paused) return;
     if (this.round !== 'GLASS_BRIDGE' || this.survivalCircle.phase !== 'RUNNING') return;
     const p = this.players[playerId];
     if (!p?.pairId || p.pairId !== this.survivalCircle.currentTurnPairId) return;
@@ -3592,6 +3677,7 @@ export class GameEngine {
     if (targetId === this.soulburnFinale.activePairId) {
       this.soulburnFinale.soulburnUsed = false;
       this.soulburnFinale.soulburnArmed = false;
+      this.soulburnFinale.soulburnVoteBy = [];
     }
     this.pushToast('info', `🔄 ĐÃ RESET LƯỢT SOULBURN`, `${pair.name} có lại 1 lượt Soulburn.`);
     this.emitChange();
@@ -3678,6 +3764,7 @@ export class GameEngine {
     const limitSec = chosen.timeLimitSec ?? cfg.tierTimeLimitSec[tier] ?? 12;
     const now = Date.now();
     const durMs = Math.max(5, limitSec) * 1000;
+    this.clearPause();
     const isSb = this.soulburnFinale.soulburnArmed;
     if (isSb) {
       this.soulburnFinale.soulburnUsed = true;
@@ -3974,6 +4061,7 @@ export class GameEngine {
 
   /** Bấm chuông cướp điểm: đội khác nhanh nhất giành quyền trả lời. */
   public playerSoulburnStealBuzz(playerId: string): AckResult {
+    if (this.paused) return { ok: false, error: 'Trò chơi đang tạm dừng.' };
     if (this.round !== 'SOULBURN_FINALE' || this.soulburnFinale.phase !== 'STEAL') {
       return { ok: false, error: 'Chưa đến pha cướp điểm.' };
     }
@@ -4231,6 +4319,7 @@ export class GameEngine {
       this.splitSteal.championPairId = top.id;
     }
     this.clearRoundTimer();
+    this.clearPause();
     const now = Date.now();
     const durMs = Math.max(10, this.content.splitSteal.debateDurationSec) * 1000;
     this.round = 'SPLIT_STEAL';
@@ -4564,6 +4653,7 @@ export class GameEngine {
         puzzleIndex: this.obstacle.puzzleIndex,
         puzzleTitle: obsContent.title,
         imageUrl: obsContent.imageUrl,
+        hintCategory: obsContent.hintCategory,
         mainKeywordLength: obsContent.mainKeyword.replace(/\s+/g, '').length,
         mainKeywordMask: maskKeyword(obsContent.mainKeyword),
         mainBonusPoints: obsContent.mainBonusPoints,

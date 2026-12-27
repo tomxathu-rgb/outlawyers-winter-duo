@@ -37,7 +37,7 @@ export const ROUND_RULES: Record<RoundType, RoundRuleSpec> = {
     panelClass: 'arcade-panel-pink',
     goal: '20 câu trắc nghiệm Epic Seven — chạy vào ô A/B/C/D.',
     bullets: [
-      '10s mỗi câu, tự động công bố đáp án khi hết giờ.',
+      '10–15s mỗi câu, tự động công bố đáp án khi hết giờ.',
       'Bấm nút A/B/C/D hoặc chạy nhân vật vào ô.',
       'Thống nhất đáp án: 1 đúng 1 sai chỉ nhận 50% điểm câu!',
     ],
@@ -54,7 +54,7 @@ export const ROUND_RULES: Record<RoundType, RoundRuleSpec> = {
     panelClass: 'arcade-panel-cyan',
     goal: 'Giải 4 hàng ngang lật ảnh & tìm Từ Khóa trung tâm.',
     bullets: [
-      '20–25s/hàng. Slot A & B có gợi ý riêng — nhập CÙNG đáp án để chốt!',
+      '20s/hàng. Slot A & B có gợi ý riêng — nhập CÙNG đáp án để chốt!',
       'Hết giờ tự lật hàng & mở mảnh ảnh gợi ý.',
       'Bấm chuông giải Từ Khóa bất cứ lúc nào (2/2 xác nhận).',
     ],

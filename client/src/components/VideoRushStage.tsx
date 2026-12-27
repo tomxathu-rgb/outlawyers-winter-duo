@@ -106,15 +106,16 @@ export function VideoRushStage({
 
     if (status === 'PLAYING' && startedAt) {
       const elapsedSec = Math.max(0, (Date.now() + offsetRef.current - startedAt) / 1000);
-      if (Math.abs(vid.currentTime - elapsedSec) > 1.2) {
-        vid.currentTime = Math.min(elapsedSec, vid.duration || elapsedSec);
+      if (vid.readyState >= 1 && Math.abs(vid.currentTime - elapsedSec) > 1.2) {
+        vid.currentTime = Math.min(elapsedSec, Number.isFinite(vid.duration) ? vid.duration : elapsedSec);
       }
       playWithAudioFallback();
     } else if (status === 'REVEALED') {
-      if (vid.currentTime < item.durationSec) {
-        vid.currentTime = Math.min(item.durationSec, vid.duration || item.durationSec);
+      const targetEnd = Number.isFinite(vid.duration) ? Math.min(item.durationSec, vid.duration) : item.durationSec;
+      if (vid.readyState >= 1 && vid.currentTime < targetEnd) {
+        vid.currentTime = targetEnd;
       }
-      if (vid.paused) {
+      if (vid.paused && (!Number.isFinite(vid.duration) || vid.currentTime < vid.duration - 0.1)) {
         playWithAudioFallback();
       }
     } else if (status === 'LOCKED') {

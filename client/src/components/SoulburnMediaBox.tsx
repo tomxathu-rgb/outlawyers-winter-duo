@@ -263,7 +263,7 @@ export function SoulburnMediaBox({
     return () => window.clearTimeout(t);
   }, [canZoomReveal, questionId, revealUrl, revealReplayKey]);
 
-  // Auto-play on QUESTION_OPEN (for Stage) and HARD AUTO-STOP when time expires or phase leaves QUESTION_OPEN
+  // Auto-play on QUESTION_OPEN (for Stage) and stop when leaving QUESTION_OPEN (split from endsAt timer so updates never restart media!)
   useEffect(() => {
     if (!isAudio && !isVideo) return;
     const el = isVideo ? videoRef.current : audioRef.current;
@@ -297,16 +297,27 @@ export function SoulburnMediaBox({
           notifyAudioPlaying(false);
         });
     }
-
-    if (endsAt) {
-      const remainingMs = Math.max(0, endsAt - (Date.now() + serverOffsetRef.current));
-      const timer = window.setTimeout(() => {
-        stopMedia();
-      }, remainingMs);
-      return () => window.clearTimeout(timer);
-    }
     return undefined;
-  }, [isAudio, isVideo, phase, endsAt, autoPlayOnOpen, mediaUrl, questionId]);
+  }, [isAudio, isVideo, phase, autoPlayOnOpen, mediaUrl, questionId]);
+
+  // Hard auto-stop when endsAt expires without restarting playback when endsAt changes
+  useEffect(() => {
+    if ((!isAudio && !isVideo) || phase !== 'QUESTION_OPEN' || !endsAt) return undefined;
+    const remainingMs = Math.max(0, endsAt - (Date.now() + serverOffsetRef.current));
+    const timer = window.setTimeout(() => {
+      const el = isVideo ? videoRef.current : audioRef.current;
+      if (!el) return;
+      try {
+        el.pause();
+        el.currentTime = 0;
+      } catch {
+        // ignore media element errors
+      }
+      setCurrentTime(0);
+      notifyAudioPlaying(false);
+    }, remainingMs);
+    return () => window.clearTimeout(timer);
+  }, [isAudio, isVideo, phase, endsAt, questionId]);
 
   if (!mediaType || mediaType === 'none' || !mediaUrl) return null;
 
@@ -414,10 +425,12 @@ export function SoulburnMediaBox({
       } else {
         el.currentTime = 0;
         el.play()
-          .then(() => notifyAudioPlaying(true))
-          .catch(() => {
+          .then(() => { setAutoplayBlocked(false); notifyAudioPlaying(true); })
+          .catch((err: unknown) => {
             notifyAudioPlaying(false);
-            setAudioError(true);
+            const name = err instanceof DOMException ? err.name : '';
+            if (name === 'NotAllowedError' || name === 'AbortError') setAutoplayBlocked(true);
+            else setAudioError(true);
           });
       }
     };
@@ -493,7 +506,11 @@ export function SoulburnMediaBox({
                 if (!el) return;
                 el.play()
                   .then(() => { setAutoplayBlocked(false); notifyAudioPlaying(true); })
-                  .catch(() => setAudioError(true));
+                  .catch((err: unknown) => {
+                    const name = err instanceof DOMException ? err.name : '';
+                    if (name === 'NotAllowedError' || name === 'AbortError') setAutoplayBlocked(true);
+                    else setAudioError(true);
+                  });
               }}
               className="animate-pulse border-2 border-[#ff2e74] bg-[#2a0716] px-2.5 py-1.5 font-pixel text-[9px] uppercase text-[#ffd166]"
             >
@@ -600,10 +617,12 @@ export function SoulburnMediaBox({
       } else {
         el.currentTime = 0;
         el.play()
-          .then(() => notifyAudioPlaying(true))
-          .catch(() => {
+          .then(() => { setAutoplayBlocked(false); notifyAudioPlaying(true); })
+          .catch((err: unknown) => {
             notifyAudioPlaying(false);
-            setAudioError(true);
+            const name = err instanceof DOMException ? err.name : '';
+            if (name === 'NotAllowedError' || name === 'AbortError') setAutoplayBlocked(true);
+            else setAudioError(true);
           });
       }
     };
@@ -630,6 +649,15 @@ export function SoulburnMediaBox({
         </div>
 
         <div className="border-2 border-[#223863] bg-black">
+          {autoplayBlocked && !isPlaying && phase === 'QUESTION_OPEN' && (
+            <button
+              type="button"
+              onClick={handleToggleVideo}
+              className="w-full animate-pulse border-b-2 border-[#ff2e74] bg-[#2a0716] px-2.5 py-1.5 font-pixel text-[9px] uppercase text-[#ffd166]"
+            >
+              🔇 TRÌNH DUYỆT CHẶN AUTOPLAY — BẤM ĐỂ PHÁT VIDEO!
+            </button>
+          )}
           <video
             ref={videoRef}
             src={mediaUrl}

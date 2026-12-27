@@ -119,8 +119,8 @@
         "green bellona",
         "earth bellona"
       ],
-      "host_note": "Hero 5★ Ranger hệ Earth cầm quạt. Slot bổ sung chờ Host duyệt.",
-      "needs_host_review": true,
+      "host_note": "Hero 5★ Ranger hệ Earth cầm quạt.",
+      "needs_host_review": false,
       "reveal_file": "media/round8/reveal/q200_05_c1071.webp",
       "reveal_focus": {
         "xPct": 69.8,
@@ -142,8 +142,8 @@
         "green celine",
         "earth celine"
       ],
-      "host_note": "Hero 5★ Thief hệ Earth, cô của Karin. Slot bổ sung chờ Host duyệt.",
-      "needs_host_review": true,
+      "host_note": "Hero 5★ Thief hệ Earth, cô của Karin.",
+      "needs_host_review": false,
       "reveal_file": "media/round8/reveal/q200_06_c1103.webp",
       "reveal_focus": {
         "xPct": 32.5,
@@ -165,8 +165,8 @@
         "ice luna",
         "blue luna"
       ],
-      "host_note": "Hero 5★ Limited Warrior hệ Ice. Slot bổ sung chờ Host duyệt.",
-      "needs_host_review": true,
+      "host_note": "Hero 5★ Limited Warrior hệ Ice.",
+      "needs_host_review": false,
       "reveal_file": "media/round8/reveal/q200_07_c1066.webp",
       "reveal_focus": {
         "xPct": 75.5,
@@ -188,8 +188,8 @@
         "green iseria",
         "earth iseria"
       ],
-      "host_note": "Hero 5★ Ranger hệ Earth, reset cooldown đồng đội. Slot bổ sung chờ Host duyệt.",
-      "needs_host_review": true,
+      "host_note": "Hero 5★ Ranger hệ Earth, reset cooldown đồng đội.",
+      "needs_host_review": false,
       "reveal_file": "media/round8/reveal/q200_08_c1024.webp",
       "reveal_focus": {
         "xPct": 25.9,
@@ -363,8 +363,8 @@
         "sigret",
         "ice sigret"
       ],
-      "host_note": "EE của Sigret (cặp kính / Glass of Severance). Slot bổ sung chờ Host duyệt.",
-      "needs_host_review": true
+      "host_note": "EE của Sigret (cặp kính / Glass of Severance).",
+      "needs_host_review": false
     },
     {
       "id": "Q200_17",
@@ -380,8 +380,8 @@
         "green yufine",
         "earth yufine"
       ],
-      "host_note": "EE của Yufine (vòng cổ / Dragon's Necklace). Slot bổ sung chờ Host duyệt.",
-      "needs_host_review": true
+      "host_note": "EE của Yufine (vòng cổ / Dragon's Necklace).",
+      "needs_host_review": false
     },
     {
       "id": "Q200_18",
@@ -396,8 +396,8 @@
         "luluca",
         "ice luluca"
       ],
-      "host_note": "EE của Luluca. Slot bổ sung chờ Host duyệt.",
-      "needs_host_review": true
+      "host_note": "EE của Luluca.",
+      "needs_host_review": false
     },
     {
       "id": "Q200_19",
@@ -413,8 +413,8 @@
         "green pavel",
         "earth pavel"
       ],
-      "host_note": "EE của Pavel. Slot bổ sung chờ Host duyệt.",
-      "needs_host_review": true
+      "host_note": "EE của Pavel.",
+      "needs_host_review": false
     },
     {
       "id": "Q200_20",
@@ -1126,8 +1126,8 @@
         "ml senya",
         "bride senya"
       ],
-      "host_note": "ML 5★ Light Knight. Slot bổ sung chờ Host duyệt. | Quote: \"Like I promised, I'll stand by your side until death do us part.\"",
-      "needs_host_review": true
+      "host_note": "ML 5★ Light Knight. | Quote: \"Like I promised, I'll stand by your side until death do us part.\"",
+      "needs_host_review": false
     },
     {
       "id": "Q400_14",
@@ -1145,8 +1145,8 @@
         "fire flan",
         "summer flan"
       ],
-      "host_note": "Limited 5★ Fire Ranger. Slot bổ sung chờ Host duyệt. | Quote: \"There's no use fighting it. You've already been reeled in.\"",
-      "needs_host_review": true
+      "host_note": "Limited 5★ Fire Ranger. | Quote: \"There's no use fighting it. You've already been reeled in.\"",
+      "needs_host_review": false
     },
     {
       "id": "Q400_15",
@@ -1581,8 +1581,8 @@
         "natalon",
         "luc dia natalon"
       ],
-      "host_note": "Lục địa Natalon ở Episode 4. Slot bổ sung chờ Host duyệt.",
-      "needs_host_review": true
+      "host_note": "Lục địa Natalon ở Episode 4.",
+      "needs_host_review": false
     },
     {
       "id": "Q400_42",
@@ -2260,7 +2260,13 @@
         "khawana ml"
       ],
       "host_note": "Hero ML 4★ Dark Warrior — Great Chief Khawana (zoom góc cực khó).",
-      "needs_host_review": false
+      "needs_host_review": false,
+      "reveal_file": "media/round8/reveal/q600_32_c2086.webp",
+      "reveal_focus": {
+        "xPct": 51.5,
+        "yPct": 78.5,
+        "zoom": 4.8
+      }
     },
     {
       "id": "Q600_33",
@@ -2458,7 +2464,7 @@
       ],
       "host_note": "Artifact 5★ (Master of the Nightmare) — zoom góc cực nhỏ (18%) từ e7codex.",
       "generated_by": "antigravity_q600_45",
-      "needs_host_review": true,
+      "needs_host_review": false,
       "reveal_file": "media/round8/reveal/q600_45_art0232.webp",
       "reveal_focus": {
         "xPct": 76.5,

@@ -125,7 +125,8 @@ export class BotSimulator {
       const picks = [...ready].sort(() => Math.random() - 0.5).slice(0, batch);
       for (const b of picks) {
         const qs = e.content.territory.questions;
-        const cur = e.territory.playerProgress[b.id]?.questionCursor ?? 0;
+        const seedOffset = Math.abs(b.id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)) % Math.max(1, qs.length);
+        const cur = e.territory.playerProgress[b.id]?.questionCursor ?? seedOffset;
         const q = qs[cur % qs.length]; if (!q) continue;
         const opt = Math.random() < 0.76 ? q.correctIndex : (q.correctIndex + 1 + Math.floor(Math.random() * 3)) % 4;
         e.playerAnswerTerritoryBlitz(b.id, opt);
