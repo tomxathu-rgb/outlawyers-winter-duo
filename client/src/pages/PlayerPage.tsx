@@ -306,7 +306,7 @@ export function PlayerPage() {
     };
 
     socket.on('connect', syncSession);
-    syncSession();
+    if (socket.connected) syncSession();
 
     return () => {
       socket.off('state:update', onState);
@@ -589,7 +589,7 @@ export function PlayerPage() {
   const myDisplayAvatar = pair?.avatar ?? self.avatar;
 
   const handleMove = (x: number, y: number) => {
-    void emitWithAck('player:move', { x, y });
+    getSocket().emit('player:move', { x, y });
   };
 
   const handleSendAllChat = async (e: React.FormEvent) => {

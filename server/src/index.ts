@@ -100,17 +100,47 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
     };
   };
 
-  const broadcastState = () => {
+  // Coalesce high-frequency state updates (e.g. player:move / emote / cheer) so 20-30 players
+  // moving simultaneously never saturate the Node.js event loop or cause join timeouts.
+  const VOLATILE_BROADCAST_MS = 120;
+  const URGENT_BROADCAST_MS = 35;
+  let broadcastTimer: NodeJS.Timeout | null = null;
+  let broadcastDueAt = 0;
+
+  const flushBroadcastState = () => {
+    broadcastTimer = null;
+    broadcastDueAt = 0;
     let stageCount = 0; let spectatorCount = 0;
     for (const s of sessions.values()) { if (s.role === 'stage') stageCount++; if (s.role === 'spectator') spectatorCount++; }
     engine.stageCount = stageCount; engine.spectatorCount = spectatorCount;
+    let cachedStage: ReturnType<typeof engine.sanitizeStateForClient> | null = null;
+    let cachedSpectator: ReturnType<typeof engine.sanitizeStateForClient> | null = null;
     for (const [socketId, socket] of io.sockets.sockets) {
       const sess = sessions.get(socketId);
       if (!sess?.role) continue;
-      socket.emit('state:update', engine.sanitizeStateForClient(sess.role, sess.playerId));
+      if (sess.role === 'stage') {
+        if (!cachedStage) cachedStage = engine.sanitizeStateForClient('stage');
+        socket.emit('state:update', cachedStage);
+      } else if (sess.role === 'spectator') {
+        if (!cachedSpectator) cachedSpectator = engine.sanitizeStateForClient('spectator');
+        socket.emit('state:update', cachedSpectator);
+      } else {
+        socket.emit('state:update', engine.sanitizeStateForClient(sess.role, sess.playerId));
+      }
     }
   };
-  engine.setOnChange(broadcastState);
+
+  const broadcastState = (urgent = true) => {
+    const delay = urgent ? URGENT_BROADCAST_MS : VOLATILE_BROADCAST_MS;
+    const dueAt = Date.now() + delay;
+    if (broadcastTimer) {
+      if (dueAt >= broadcastDueAt) return;
+      clearTimeout(broadcastTimer);
+    }
+    broadcastDueAt = dueAt;
+    broadcastTimer = setTimeout(flushBroadcastState, delay);
+  };
+  engine.setOnChange((urgent = true) => broadcastState(urgent));
 
   const emitOne = (socket: Socket) => {
     const sess = sessions.get(socket.id); if (!sess?.role) return;
@@ -493,7 +523,7 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
         );
         if (!stillConnected) engine.setPlayerConnected(sess.playerId, false);
       }
-      else if (sess?.role === 'stage' || sess?.role === 'spectator') broadcastState();
+      else if (sess?.role === 'stage' || sess?.role === 'spectator') broadcastState(false);
     });
   });
 

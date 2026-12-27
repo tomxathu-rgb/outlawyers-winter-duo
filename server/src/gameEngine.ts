@@ -333,7 +333,7 @@ export class GameEngine {
   private bombTargetTimers = new Map<string, NodeJS.Timeout>();
   private roundTimer: NodeJS.Timeout | null = null;
   private undoStack: UndoSnapshot[] = [];
-  private onChange?: () => void;
+  private onChange?: (urgent?: boolean) => void;
 
   constructor(options: { enablePersistence?: boolean } = {}) {
     this.enablePersistence = options.enablePersistence ?? true;
@@ -382,12 +382,12 @@ export class GameEngine {
     }
   }
 
-  public setOnChange(cb: () => void): void { this.onChange = cb; }
+  public setOnChange(cb: (urgent?: boolean) => void): void { this.onChange = cb; }
   public notifyStateChanged(persist = true): void { this.emitChange(persist); }
 
   private emitChange(persist = true): void {
     if (persist && this.enablePersistence) this.scheduleSave();
-    this.onChange?.();
+    this.onChange?.(persist);
   }
 
   private scheduleSave(): void {
@@ -4867,7 +4867,7 @@ export class GameEngine {
         tilePoints: this.content.territory.tilePoints,
         runtime: {
           phase: this.territory.phase, startedAt: this.territory.startedAt, endsAt: this.territory.endsAt,
-          grid: this.territory.grid, feed: this.territory.feed, summary: this.territory.summary, scored: this.territory.scored,
+          grid: this.round === 'TERRITORY' ? this.territory.grid : [], feed: this.territory.feed, summary: this.territory.summary, scored: this.territory.scored,
           ...(role === 'player' ? { currentQuestion: myTerrQ, myStreak: tProg?.streak ?? 0, myCorrectCount: tProg?.correctCount ?? 0, myWrongCount: tProg?.wrongCount ?? 0, myCooldownUntil: tProg?.cooldownUntil ?? 0 } : {}),
         },
       },
