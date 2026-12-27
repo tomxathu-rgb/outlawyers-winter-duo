@@ -607,10 +607,10 @@ export function PreviewPage() {
             }`}
           >
             <div className="flex items-center justify-between bg-[#0a1224] px-4 py-1.5 text-[10px] font-bold uppercase text-[#00e5ff]">
-              <span>MÀN HÌNH CHIẾU (/stage)</span>
-              <a href="/stage" target="_blank" rel="noreferrer" className="hover:underline">MỞ RIÊNG ↗</a>
+              <span>MÀN HÌNH CHIẾU (/broadcast)</span>
+              <a href="/broadcast" target="_blank" rel="noreferrer" className="hover:underline">MỞ RIÊNG ↗</a>
             </div>
-            <iframe key={`stage-${iframeKey}`} title="Stage Preview" src="/stage" allowFullScreen className="w-full flex-1 border-0 bg-[#050a14]" />
+            <iframe key={`stage-${iframeKey}`} title="Stage Preview" src="/broadcast" allowFullScreen className="w-full flex-1 border-0 bg-[#050a14]" />
           </div>
         )}
 
@@ -619,7 +619,7 @@ export function PreviewPage() {
             <div className="flex items-center justify-between bg-[#0a1224] px-4 py-1.5 text-[10px] font-bold uppercase text-[#10e58f]">
               <span>TEST CÁ NHÂN — SOLO 1 NGƯỜI (#{state?.roomCode ?? '...'})</span>
               <a
-                href={`/play?room=${encodeURIComponent(state?.roomCode || 'OTLYCHRISTMAS')}&name=SoloTest&autoJoin=1&solo=1&storageKey=solo`}
+                href={`/arena?room=${encodeURIComponent(state?.roomCode || 'OTLYCHRISTMAS')}&name=SoloTest&autoJoin=1&solo=1&storageKey=solo`}
                 target="_blank"
                 rel="noreferrer"
                 className="hover:underline"
@@ -631,7 +631,7 @@ export function PreviewPage() {
               <iframe
                 key={`solo-${iframeKey}-${state.roomCode}`}
                 title="Solo Player POV"
-                src={`/play?room=${encodeURIComponent(state.roomCode)}&name=SoloTest&autoJoin=1&solo=1&storageKey=solo&muteToasts=1`}
+                src={`/arena?room=${encodeURIComponent(state.roomCode)}&name=SoloTest&autoJoin=1&solo=1&storageKey=solo&muteToasts=1`}
                 className="w-full flex-1 border-0 bg-[#050a14]"
                 allowFullScreen
               />
@@ -649,7 +649,7 @@ export function PreviewPage() {
               <div className="flex items-center justify-between bg-[#0a1224] px-3 py-1.5 text-[10px] font-bold uppercase text-[#00e5ff]">
                 <span>POV SLOT A • TEAM TEST</span>
                 <a
-                  href={`/play?room=${encodeURIComponent(state?.roomCode || 'OTLYCHRISTMAS')}&name=PlayerA&autoJoin=1&pairName=TeamTest&storageKey=slotA&avatar=npc1212`}
+                  href={`/arena?room=${encodeURIComponent(state?.roomCode || 'OTLYCHRISTMAS')}&name=PlayerA&autoJoin=1&pairName=TeamTest&storageKey=slotA&avatar=npc1212`}
                   target="_blank"
                   rel="noreferrer"
                   className="hover:underline"
@@ -661,7 +661,7 @@ export function PreviewPage() {
                 <iframe
                   key={`slotA-${iframeKey}-${state.roomCode}`}
                   title="Player Slot A POV"
-                  src={`/play?room=${encodeURIComponent(state.roomCode)}&name=PlayerA&autoJoin=1&pairName=TeamTest&storageKey=slotA&avatar=npc1212&muteToasts=1`}
+                  src={`/arena?room=${encodeURIComponent(state.roomCode)}&name=PlayerA&autoJoin=1&pairName=TeamTest&storageKey=slotA&avatar=npc1212&muteToasts=1`}
                   className="w-full flex-1 border-0 bg-[#050a14]"
                   allowFullScreen
                 />
@@ -676,7 +676,7 @@ export function PreviewPage() {
               <div className="flex items-center justify-between bg-[#0a1224] px-3 py-1.5 text-[10px] font-bold uppercase text-[#ff2e74]">
                 <span>POV SLOT B • TEAM TEST</span>
                 <a
-                  href={`/play?room=${encodeURIComponent(state?.roomCode || 'OTLYCHRISTMAS')}&name=PlayerB&autoJoin=1&pairName=TeamTest&storageKey=slotB&avatar=npc1214`}
+                  href={`/arena?room=${encodeURIComponent(state?.roomCode || 'OTLYCHRISTMAS')}&name=PlayerB&autoJoin=1&pairName=TeamTest&storageKey=slotB&avatar=npc1214`}
                   target="_blank"
                   rel="noreferrer"
                   className="hover:underline"
@@ -688,7 +688,7 @@ export function PreviewPage() {
                 <iframe
                   key={`slotB-${iframeKey}-${state.roomCode}`}
                   title="Player Slot B POV"
-                  src={`/play?room=${encodeURIComponent(state.roomCode)}&name=PlayerB&autoJoin=1&pairName=TeamTest&storageKey=slotB&avatar=npc1214&muteToasts=1`}
+                  src={`/arena?room=${encodeURIComponent(state.roomCode)}&name=PlayerB&autoJoin=1&pairName=TeamTest&storageKey=slotB&avatar=npc1214&muteToasts=1`}
                   className="w-full flex-1 border-0 bg-[#050a14]"
                   allowFullScreen
                 />

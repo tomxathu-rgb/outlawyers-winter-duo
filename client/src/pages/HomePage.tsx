@@ -54,7 +54,7 @@ export function HomePage() {
     const p = new URLSearchParams();
     if (roomCode.trim()) p.set('room', roomCode.trim().toUpperCase());
     if (nickname.trim()) p.set('name', nickname.trim());
-    navigate(`/play?${p.toString()}`);
+    navigate(`/arena?${p.toString()}`);
   };
 
   return (

@@ -239,8 +239,8 @@ export function HostPage() {
             <button onClick={() => callHost('host:reloadContent', undefined, 'Reload OK!')} title="Nạp lại câu hỏi từ JSON" className="flex items-center gap-1 border border-[#223863] px-2 py-1 text-[10px] font-bold hover:border-[#00e5ff]">
               <RefreshCw className="h-3 w-3" /> JSON
             </button>
-            <a href="/stage" target="_blank" rel="noreferrer" className="border border-[#00e5ff] bg-[#00e5ff]/10 px-2 py-1 text-[10px] font-bold text-[#00e5ff]">STAGE ↗</a>
-            <Link to="/preview" className="border border-[#ffd166] bg-[#ffd166]/10 px-2 py-1 text-[10px] font-bold text-[#ffd166]">PREVIEW ↗</Link>
+            <a href="/broadcast" target="_blank" rel="noreferrer" className="border border-[#00e5ff] bg-[#00e5ff]/10 px-2 py-1 text-[10px] font-bold text-[#00e5ff]">STAGE ↗</a>
+            <Link to="/rehearsal" className="border border-[#ffd166] bg-[#ffd166]/10 px-2 py-1 text-[10px] font-bold text-[#ffd166]">PREVIEW ↗</Link>
           </div>
         </div>
       </header>

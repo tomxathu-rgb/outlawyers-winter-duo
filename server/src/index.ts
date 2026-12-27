@@ -75,6 +75,7 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
   const bots = new BotSimulator(engine);
 
   const app = express();
+  app.set('trust proxy', 1);
   app.use(cors());
   app.use(express.json());
 
@@ -185,7 +186,7 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
       // fallback to engine.roomCode
     }
     if (!oauth.enabled || !code) {
-      res.redirect(`/play?room=${encodeURIComponent(room)}&discordErr=1`);
+      res.redirect(`/arena?room=${encodeURIComponent(room)}&discordErr=1`);
       return;
     }
     try {
@@ -201,19 +202,19 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
         }),
       });
       if (!tokenRes.ok) {
-        res.redirect(`/play?room=${encodeURIComponent(room)}&discordErr=token`);
+        res.redirect(`/arena?room=${encodeURIComponent(room)}&discordErr=token`);
         return;
       }
       const tokenJson = (await tokenRes.json()) as { access_token?: string };
       if (!tokenJson.access_token) {
-        res.redirect(`/play?room=${encodeURIComponent(room)}&discordErr=token`);
+        res.redirect(`/arena?room=${encodeURIComponent(room)}&discordErr=token`);
         return;
       }
       const userRes = await fetch('https://discord.com/api/users/@me', {
         headers: { Authorization: `Bearer ${tokenJson.access_token}` },
       });
       if (!userRes.ok) {
-        res.redirect(`/play?room=${encodeURIComponent(room)}&discordErr=user`);
+        res.redirect(`/arena?room=${encodeURIComponent(room)}&discordErr=user`);
         return;
       }
       const user = (await userRes.json()) as { id: string; username: string; global_name?: string | null; avatar?: string | null };
@@ -232,9 +233,9 @@ export function createAppServer(options?: { enablePersistence?: boolean }) {
         avatarUrl,
         expiresAt: now + 5 * 60 * 1000,
       });
-      res.redirect(`/play?room=${encodeURIComponent(room)}&discordTicket=${encodeURIComponent(ticket)}`);
+      res.redirect(`/arena?room=${encodeURIComponent(room)}&discordTicket=${encodeURIComponent(ticket)}`);
     } catch {
-      res.redirect(`/play?room=${encodeURIComponent(room)}&discordErr=network`);
+      res.redirect(`/arena?room=${encodeURIComponent(room)}&discordErr=network`);
     }
   });
 

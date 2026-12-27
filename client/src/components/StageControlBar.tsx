@@ -1166,7 +1166,7 @@ export function StageControlBar({ state, open, onOpenChange, onAuthedChange }: S
                   <Send className="h-3 w-3" /> BẮN DISCORD
                 </button>
                 <a
-                  href="/host"
+                  href="/control"
                   target="_blank"
                   rel="noreferrer"
                   className="flex w-full items-center gap-1.5 border border-[#223863] bg-[#040710] px-2 py-1 text-[10px] font-bold uppercase text-slate-200 hover:border-[#00e5ff]"

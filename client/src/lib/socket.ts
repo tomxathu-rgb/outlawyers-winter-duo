@@ -8,6 +8,10 @@ export function getSocket(): Socket {
     socketInstance = io({
       transports: ['websocket', 'polling'],
       autoConnect: true,
+      reconnection: true,
+      reconnectionAttempts: Infinity,
+      reconnectionDelay: 1000,
+      reconnectionDelayMax: 5000,
     });
   }
   return socketInstance;
@@ -18,7 +22,7 @@ export function emitWithAck<T = undefined>(event: string, payload?: unknown): Pr
   return new Promise((resolve) => {
     const timer = setTimeout(() => {
       resolve({ ok: false, error: 'Kết nối quá thời gian (timeout).' });
-    }, 6000);
+    }, 10000);
 
     const cb = (res: AckResult<T>) => {
       clearTimeout(timer);

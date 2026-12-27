@@ -46,8 +46,8 @@
 
 | Duyệt | ID | Thể Loại | Media File | Câu Hỏi | Đáp Án | Ghi Chú Host |
 | :---: | --- | --- | --- | --- | --- | --- |
-| [ ] | `Q400_13` | Nghe Audio S3 | `media/round8/tier400/s3_db_senya.mp3` | Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: "Like I promised, I'll stand by your side until death do us part.") | **Dragon Bride Senya** | ML 5★ Light Knight. Slot bổ sung chờ Host duyệt. |
-| [ ] | `Q400_14` | Nghe Audio S3 | `media/round8/tier400/s3_as_flan.mp3` | Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: "There's no use fighting it. You've already been reeled in.") | **Afternoon Soak Flan** | Limited 5★ Fire Ranger. Slot bổ sung chờ Host duyệt. |
+| [ ] | `Q400_13` | Nghe Audio S3 | `media/round8/tier400/s3_db_senya.mp3` | Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! | **Dragon Bride Senya** | ML 5★ Light Knight. Slot bổ sung chờ Host duyệt. \| Quote: "Like I promised, I'll stand by your side until death do us part." |
+| [ ] | `Q400_14` | Nghe Audio S3 | `media/round8/tier400/s3_as_flan.mp3` | Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! | **Afternoon Soak Flan** | Limited 5★ Fire Ranger. Slot bổ sung chờ Host duyệt. \| Quote: "There's no use fighting it. You've already been reeled in." |
 | [ ] | `Q400_41` | Lore Orbis | _(none)_ | Lục địa phương Đông — bối cảnh chính của Episode 4 với các kiếm khách và Tứ Mùa Kiếm — có tên là gì? | **Natalon** | Lục địa Natalon ở Episode 4. Slot bổ sung chờ Host duyệt. |
 
 ### Tier 600 SS (1 câu)

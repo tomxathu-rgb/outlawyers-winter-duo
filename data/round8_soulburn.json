@@ -258,7 +258,7 @@
       "reveal_focus": {
         "xPct": 51.7,
         "yPct": 61.8,
-        "zoom": 14.12
+        "zoom": 4.2
       }
     },
     {
@@ -666,7 +666,16 @@
         "rage unity immunity",
         "unity, immunity, rage",
         "unity immunity rage",
-        "unity, rage, immunity"
+        "unity, rage, immunity",
+        "immu rage unity",
+        "immu, rage, unity",
+        "imu rage unity",
+        "imu, rage, unity",
+        "immunity/rage/unity",
+        "immunity - rage - unity",
+        "rage/immunity/unity",
+        "unity/rage/immunity",
+        "immunity / rage / unity"
       ],
       "host_note": "Phải kể đủ cả 3 set: Immunity, Rage và Unity (không phân biệt thứ tự)."
     },
@@ -802,7 +811,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier200/s3_clarissa.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero 4★ này!",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero này!",
       "answer": "Clarissa",
       "accepted_answers": [
         "clarissa"
@@ -907,14 +916,14 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_singelica.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"It's time to tear them to pieces.\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero này!",
       "answer": "Sinful Angelica",
       "accepted_answers": [
         "sinful angelica",
         "singelica",
         "ml angelica"
       ],
-      "host_note": "Hero ML 4★ Dark Soul Weaver — Sinful Angelica (không trùng vòng trước).",
+      "host_note": "Hero ML 4★ Dark Soul Weaver — Sinful Angelica (không trùng vòng trước). | Quote: \"It's time to tear them to pieces.\"",
       "needs_host_review": false
     },
     {
@@ -924,12 +933,12 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_taeyou.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Your interruption will grant you eternal sleep!\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Taeyou",
       "accepted_answers": [
         "taeyou"
       ],
-      "host_note": "Hero 5★ Ice Warrior — voice S3 clean từ e7codex."
+      "host_note": "Hero 5★ Ice Warrior — voice S3 clean từ e7codex. | Quote: \"Your interruption will grant you eternal sleep!\""
     },
     {
       "id": "Q400_03",
@@ -938,14 +947,14 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_lp_karin.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"Those who wish to surpass themselves must be willing to pay the price.\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero này!",
       "answer": "Last Piece Karin",
       "accepted_answers": [
         "last piece karin",
         "lp karin",
         "lpk"
       ],
-      "host_note": "Hero ML 4★ Light Thief — Last Piece Karin (không trùng vòng trước).",
+      "host_note": "Hero ML 4★ Light Thief — Last Piece Karin (không trùng vòng trước). | Quote: \"Those who wish to surpass themselves must be willing to pay the price.\"",
       "needs_host_review": false
     },
     {
@@ -955,7 +964,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_b_hwayoung.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Are you the punk who chased Tora away? Huh?\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Bystander Hwayoung",
       "accepted_answers": [
         "bystander hwayoung",
@@ -964,7 +973,7 @@
         "ml hwayoung",
         "bhwayoung"
       ],
-      "host_note": "Phiên bản ML 5★ Dark Warrior của Hwayoung."
+      "host_note": "Phiên bản ML 5★ Dark Warrior của Hwayoung. | Quote: \"Are you the punk who chased Tora away? Huh?\""
     },
     {
       "id": "Q400_05",
@@ -973,14 +982,14 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_ih_achates.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"This whole plastic world is just waiting to be reshaped.\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero này!",
       "answer": "Infinite Horizon Achates",
       "accepted_answers": [
         "infinite horizon achates",
         "ih achates",
         "light achates"
       ],
-      "host_note": "Hero ML 4★ Light Soul Weaver — Infinite Horizon Achates (không trùng vòng trước).",
+      "host_note": "Hero ML 4★ Light Soul Weaver — Infinite Horizon Achates (không trùng vòng trước). | Quote: \"This whole plastic world is just waiting to be reshaped.\"",
       "needs_host_review": false
     },
     {
@@ -990,7 +999,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_opsig.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Initiating protocol. Beginning extermination.\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Operator Sigret",
       "accepted_answers": [
         "operator sigret",
@@ -998,7 +1007,7 @@
         "opsig",
         "ml sigret"
       ],
-      "host_note": "ML 5★ Dark Ranger (OpSig) — voice S3 clean từ e7codex."
+      "host_note": "ML 5★ Dark Ranger (OpSig) — voice S3 clean từ e7codex. | Quote: \"Initiating protocol. Beginning extermination.\""
     },
     {
       "id": "Q400_07",
@@ -1007,7 +1016,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_tmluluca.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"This is just perfect! I've been waiting to try out these new clothes!\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Top Model Luluca",
       "accepted_answers": [
         "top model luluca",
@@ -1015,7 +1024,7 @@
         "tomoca",
         "ml luluca"
       ],
-      "host_note": "ML 5★ Dark Mage (Tomoca) — voice S3 clean từ e7codex."
+      "host_note": "ML 5★ Dark Mage (Tomoca) — voice S3 clean từ e7codex. | Quote: \"This is just perfect! I've been waiting to try out these new clothes!\""
     },
     {
       "id": "Q400_08",
@@ -1024,14 +1033,14 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_ccharles.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"The end is a new beginning!\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Closer Charles",
       "accepted_answers": [
         "closer charles",
         "c charles",
         "ml charles"
       ],
-      "host_note": "ML 5★ Dark Thief — voice S3 clean từ e7codex."
+      "host_note": "ML 5★ Dark Thief — voice S3 clean từ e7codex. | Quote: \"The end is a new beginning!\""
     },
     {
       "id": "Q400_09",
@@ -1040,7 +1049,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_dilibet.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Let me give you a makeover! You'll look prettier after this!\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Designer Lilibet",
       "accepted_answers": [
         "designer lilibet",
@@ -1048,7 +1057,7 @@
         "d lilibet",
         "ml lilibet"
       ],
-      "host_note": "ML 5★ Dark Warrior (Dilibet) — voice S3 clean từ e7codex."
+      "host_note": "ML 5★ Dark Warrior (Dilibet) — voice S3 clean từ e7codex. | Quote: \"Let me give you a makeover! You'll look prettier after this!\""
     },
     {
       "id": "Q400_10",
@@ -1057,7 +1066,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_flidica.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"I'm never going back! Stop chasing me!\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Faithless Lidica",
       "accepted_answers": [
         "faithless lidica",
@@ -1065,7 +1074,7 @@
         "f lidica",
         "ml lidica"
       ],
-      "host_note": "ML 5★ Light Ranger (FLidica) — voice S3 clean từ e7codex."
+      "host_note": "ML 5★ Light Ranger (FLidica) — voice S3 clean từ e7codex. | Quote: \"I'm never going back! Stop chasing me!\""
     },
     {
       "id": "Q400_11",
@@ -1074,14 +1083,14 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_pm_furious.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"You're not getting out of here alive.\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero này!",
       "answer": "Peacemaker Furious",
       "accepted_answers": [
         "peacemaker furious",
         "pm furious",
         "ml furious"
       ],
-      "host_note": "Hero ML 4★ Light Ranger — Peacemaker Furious (không trùng vòng trước).",
+      "host_note": "Hero ML 4★ Light Ranger — Peacemaker Furious (không trùng vòng trước). | Quote: \"You're not getting out of here alive.\"",
       "needs_host_review": false
     },
     {
@@ -1091,7 +1100,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_ssvivian.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"By the majesty of nature, be humbled!\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Sylvan Sage Vivian",
       "accepted_answers": [
         "sylvan sage vivian",
@@ -1099,7 +1108,7 @@
         "s vivian",
         "ml vivian"
       ],
-      "host_note": "ML 5★ Light Mage (S.Vivian) — voice S3 clean từ e7codex."
+      "host_note": "ML 5★ Light Mage (S.Vivian) — voice S3 clean từ e7codex. | Quote: \"By the majesty of nature, be humbled!\""
     },
     {
       "id": "Q400_13",
@@ -1108,7 +1117,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_db_senya.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Like I promised, I'll stand by your side until death do us part.\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Dragon Bride Senya",
       "accepted_answers": [
         "dragon bride senya",
@@ -1117,7 +1126,7 @@
         "ml senya",
         "bride senya"
       ],
-      "host_note": "ML 5★ Light Knight. Slot bổ sung chờ Host duyệt.",
+      "host_note": "ML 5★ Light Knight. Slot bổ sung chờ Host duyệt. | Quote: \"Like I promised, I'll stand by your side until death do us part.\"",
       "needs_host_review": true
     },
     {
@@ -1127,7 +1136,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_as_flan.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"There's no use fighting it. You've already been reeled in.\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Afternoon Soak Flan",
       "accepted_answers": [
         "afternoon soak flan",
@@ -1136,7 +1145,7 @@
         "fire flan",
         "summer flan"
       ],
-      "host_note": "Limited 5★ Fire Ranger. Slot bổ sung chờ Host duyệt.",
+      "host_note": "Limited 5★ Fire Ranger. Slot bổ sung chờ Host duyệt. | Quote: \"There's no use fighting it. You've already been reeled in.\"",
       "needs_host_review": true
     },
     {
@@ -1146,7 +1155,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_bmhaste.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Is that all you're capable of? Then you're better off dead.\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Blood Moon Haste",
       "accepted_answers": [
         "blood moon haste",
@@ -1154,7 +1163,7 @@
         "bmh",
         "ml haste"
       ],
-      "host_note": "ML 5★ Dark Soul Weaver (BM Haste) — voice S3 clean từ e7codex."
+      "host_note": "ML 5★ Dark Soul Weaver (BM Haste) — voice S3 clean từ e7codex. | Quote: \"Is that all you're capable of? Then you're better off dead.\""
     },
     {
       "id": "Q400_16",
@@ -1163,7 +1172,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_c_zerato.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"I'll do everything I can.\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero này!",
       "answer": "Champion Zerato",
       "accepted_answers": [
         "champion zerato",
@@ -1171,7 +1180,7 @@
         "czerato",
         "ml zerato"
       ],
-      "host_note": "Hero ML 4★ Dark Mage — Champion Zerato (không trùng vòng trước).",
+      "host_note": "Hero ML 4★ Dark Mage — Champion Zerato (không trùng vòng trước). | Quote: \"I'll do everything I can.\"",
       "needs_host_review": false
     },
     {
@@ -1259,7 +1268,11 @@
       "question": "Kỹ năng S3 mang tên \"Busted!\" thuộc về Hero nào?",
       "answer": "Moro",
       "accepted_answers": [
-        "moro"
+        "moro",
+        "bunny girl great detective moro",
+        "great detective moro",
+        "detective moro",
+        "bunny moro"
       ],
       "host_note": "S3 \"Busted!\" của Moro (theo danh sách chốt của Host)."
     },
@@ -1530,7 +1543,7 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_g_purrgis.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero ML 4★ này! (Gợi ý quote: \"Charge!\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero này!",
       "answer": "General Purrgis",
       "accepted_answers": [
         "general purrgis",
@@ -1538,7 +1551,7 @@
         "gpurrgis",
         "ml purrgis"
       ],
-      "host_note": "Hero ML 4★ Light Warrior — General Purrgis (không trùng vòng trước).",
+      "host_note": "Hero ML 4★ Light Warrior — General Purrgis (không trùng vòng trước). | Quote: \"Charge!\"",
       "needs_host_review": false
     },
     {
@@ -1624,12 +1637,12 @@
       "category": "Nghe Audio S3",
       "media_type": "audio_s3",
       "media_file": "media/round8/tier400/s3_zahhak.mp3",
-      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero! (Gợi ý quote: \"Death comes at unexpected moments.\")",
+      "question": "Nghe đoạn âm thanh kỹ năng S3 và gọi tên Hero!",
       "answer": "Zahhak",
       "accepted_answers": [
         "zahhak"
       ],
-      "host_note": "Hero 5★ Earth Warrior — voice S3 clean từ e7codex."
+      "host_note": "Hero 5★ Earth Warrior — voice S3 clean từ e7codex. | Quote: \"Death comes at unexpected moments.\""
     },
     {
       "id": "Q600_01",
@@ -2346,14 +2359,18 @@
       "category": "Bẫy Thực Chiến RTA",
       "media_type": "none",
       "media_file": "",
-      "question": "Trong Epic Seven, để đạt trần tối đa 85% xác suất gây debuff lên mục tiêu có đúng 100% Effect Resistance (ví dụ Boss Expedition Lv.3 / Nightmare Raid), Hero tấn công chỉ cần tối thiểu bao nhiêu % Effectiveness?",
-      "answer": "85%",
+      "question": "Khi tấn công vào Hero đối thủ có buff Skill Nullifier và đòn đánh đó gây kèm 1 hiệu ứng debuff (từ chính kỹ năng đó), debuff có còn khả năng dính lên mục tiêu không?",
+      "answer": "Có",
       "accepted_answers": [
-        "85",
-        "85%",
-        "85 phan tram"
+        "co",
+        "có",
+        "yes",
+        "van dinh",
+        "vẫn dính",
+        "co the",
+        "có thể"
       ],
-      "host_note": "Công thức chuẩn: Eff cần = Target ER - 15% = 100% - 15% = 85% (bẫy đoán 100% hoặc 115%!)."
+      "host_note": "Skill Nullifier chỉ chặn sát thương của đòn đánh (chuyển thành 0), KHÔNG ngăn hiệu ứng debuff hoặc hiệu ứng xóa buff của kỹ năng đó (trừ khi đòn đánh bị Miss)."
     },
     {
       "id": "Q600_40",
